@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Journey prototype · Dr. Sumreen Asim</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- the web font never blocks first paint: loaded as print, switched to all when it arrives (system serif until then) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="journey.css">
+  <link rel="preload" href="journey.json" as="fetch" crossorigin>
+  <link rel="preload" href="gl.js" as="script">
+  <link rel="preload" href="journey.js" as="script">
+  <link rel="preload" href="live3d/realms.json" as="fetch" crossorigin>
+</head>
+<body class="is-loading">
+  <div class="loader" id="loader" role="progressbar" aria-label="Loading the journey" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <p class="loader__name">Dr. Sumreen Asim</p>
+    <div class="loader__bar" aria-hidden="true"><span></span></div>
+    <p class="loader__pct"><span id="loader-pct">0</span><i>%</i></p>
+  </div>
+  <canvas id="world" hidden aria-hidden="true"></canvas>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <canvas id="bf" aria-hidden="true"></canvas>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+  <header class="mark"><a href="#top" id="top-link">Dr. Sumreen Asim</a></header>
+  <p class="cue" id="cue" aria-hidden="true">Scroll to begin the walk</p>
+  <p class="badge" id="badge" hidden>Placeholder frames</p>
+  <pre class="hud" id="hud" hidden></pre>
+
+  <main id="panels" aria-label="Sections"></main>
+
+  <nav class="timeline" id="timeline" aria-label="Journey stations">
+    <p class="timeline__now" id="now" aria-hidden="true"></p>
+    <div class="timeline__track">
+      <div class="timeline__line" aria-hidden="true"><div class="timeline__fill" id="fill"></div></div>
+      <ol class="timeline__stations" id="stations"></ol>
+    </div>
+  </nav>
+
+  <div id="spacer" aria-hidden="true"></div>
+  <p class="sr-only" id="live" aria-live="polite"></p>
+  <noscript><p class="noscript">This journey needs JavaScript.</p></noscript>
+
+  <script src="gl.js" defer></script>
+  <script src="butterflies.js" defer onerror="void 0"></script>
+  <script src="journey.js" defer></script>
+  <script src="../sw-register.js" defer></script>
+</body>
+</html>

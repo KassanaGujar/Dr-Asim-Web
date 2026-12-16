@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Placeholder domain: replace YOUR-DOMAIN with the custom domain (node tools/set-domain.mjs your-domain.com does it for index.html, robots.txt and this file). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://YOUR-DOMAIN/</loc></url>
+</urlset>

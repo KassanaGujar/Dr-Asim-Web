@@ -1,0 +1,10 @@
+{
+ "realms": {
+  "lavender": {
+   "realm": "dist/lavender/realm.59f0e2c1.json",
+   "version": "59f0e2c1",
+   "wireBytes": 2067734,
+   "srcBytes": 7022284
+  }
+ }
+}

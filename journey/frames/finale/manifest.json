@@ -1,0 +1,66 @@
+{
+  "realm": "finale",
+  "frames": 121,
+  "holdStart": 0.85,
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "holdAnchor": [
+    0.5,
+    0.5
+  ],
+  "variants": [
+    {
+      "id": "d",
+      "width": 1600,
+      "height": 900,
+      "video": {
+        "file": "d.ivf",
+        "codec": "vp09.00.31.08",
+        "gop": 12,
+        "bytes": 1606556
+      },
+      "fallback": {
+        "dir": "fb/d/",
+        "step": 4,
+        "count": 31,
+        "prefix": "f",
+        "digits": 4,
+        "ext": "webp",
+        "bytes": 1044824
+      }
+    },
+    {
+      "id": "p",
+      "width": 720,
+      "height": 1280,
+      "portrait": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "holdAnchor": [
+        0.5,
+        0.5
+      ],
+      "video": {
+        "file": "p.ivf",
+        "codec": "vp09.00.31.08",
+        "gop": 12,
+        "bytes": 951103
+      },
+      "fallback": {
+        "dir": "fb/p/",
+        "step": 4,
+        "count": 31,
+        "prefix": "f",
+        "digits": 4,
+        "ext": "webp",
+        "bytes": 582812
+      }
+    }
+  ],
+  "placeholder": false,
+  "source": "Godot render.gd sequence (space realm)"
+}

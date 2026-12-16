@@ -1,3 +1,31 @@
 .DS_Store
 .vercel
 node_modules
+# compressed siblings (Vercel compresses on its own; tools/precompress.mjs only for the lab servers)
+*.br
+*.gz
+*.orig
+# scratch / generated
+_shots/
+_perf*/
+.claude/worktrees/
+.claude/settings.local.json
+.remember/
+# lab: heavy working data that never ships (keep the runtime source: js, json, frames d.ivf/p.ivf/fb, live3d/dist)
+_lab/**/_live_src/
+_lab/**/_baseline/
+_lab/**/_shots/
+_lab/**/_perf/
+_lab/_perf_opt/
+_lab/hero/src/
+_lab/hero/_shots/
+_lab/cutout/
+_lab/journey/live3d/realms/
+_lab/journey/frames/*/live_src/*.webp
+_lab/journey/frames/*/live_src/wind/
+_lab/journey/frames/*/live_src/aux/
+# lab frame binaries duplicate the shipped /journey/frames copy (tools/assemble.mjs copies from here)
+_lab/journey/frames/*/*.ivf
+_lab/journey/frames/*/fb/
+_lab/journey/live3d/dist/
+_lab/hero/*.webp

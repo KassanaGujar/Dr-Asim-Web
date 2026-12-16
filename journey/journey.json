@@ -1,0 +1,81 @@
+{
+  "content": "../content/site-content.json",
+  "framesBase": "frames/",
+  "transitionVh": 70,
+  "realms": [
+    {
+      "id": "lavender",
+      "section": "home",
+      "label": "Home",
+      "lengthVh": 380,
+      "textSide": "left",
+      "butterfly": "Golden Sulphur",
+      "dot": {
+        "wing": "#F3C433"
+      }
+    },
+    {
+      "id": "sunflower",
+      "section": "teaching",
+      "label": "Teaching",
+      "lengthVh": 380,
+      "textSide": "left",
+      "butterfly": "Dusk Violet",
+      "dot": {
+        "wing": "#7B55E0"
+      }
+    },
+    {
+      "id": "delphinium",
+      "section": "research",
+      "label": "Research & Grants",
+      "lengthVh": 380,
+      "textSide": "left",
+      "butterfly": "Crimson Rosewing",
+      "dot": {
+        "wing": "#141414",
+        "spot": "#D21F3C"
+      }
+    },
+    {
+      "id": "sunset",
+      "section": "consulting",
+      "label": "Work with me",
+      "lengthVh": 400,
+      "textSide": "left",
+      "butterfly": "Ember Wanderer",
+      "dot": {
+        "wing": "#F47B20"
+      }
+    },
+    {
+      "id": "holo",
+      "section": "awards",
+      "label": "Awards",
+      "lengthVh": 380,
+      "textSide": "left",
+      "butterfly": "Ink Magpie",
+      "dot": {
+        "wing": "#141414",
+        "half": "#F4F4F2"
+      }
+    },
+    {
+      "id": "finale",
+      "section": "leadership",
+      "label": "Leadership & Contact",
+      "lengthVh": 360,
+      "textSide": "left",
+      "butterfly": "to be decided",
+      "dot": {
+        "wing": "#AEB4BB"
+      },
+      "tbd": true
+    }
+  ],
+  "contact": {
+    "email": "sasim@iu.edu",
+    "label": "Email Dr. Asim"
+  },
+  "version": "3c4ca52e"
+}

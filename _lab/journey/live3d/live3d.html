@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live lavender realm (three.js proof of concept)</title>
+<style>
+  html,body{margin:0;background:#0b0a10;color:#e9e2d6;font:12px/1.4 ui-monospace,Consolas,monospace}
+  #scroller{height:700vh}
+  canvas#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+  #hud{position:fixed;left:10px;top:8px;white-space:pre;pointer-events:none;text-shadow:0 1px 2px #000;opacity:.85}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="scroller"></div>
+<div id="hud"></div>
+<script src="../../sw-register.js" defer></script>
+<script type="module">
+  import './live3d.js';
+  const Q = new URLSearchParams(location.search);
+  const world = window.LiveWorld.init(document.getElementById('gl'));
+  window.__liveReady = false;
+  await world.loadRealm('lavender');
+  const fixed = Q.has('p');
+  if (fixed) world.setProgress('lavender', parseFloat(Q.get('p')), true);
+  else {
+    const upd = () => { const m = document.documentElement.scrollHeight - innerHeight; world.setProgress('lavender', m > 0 ? scrollY / m : 0); };
+    addEventListener('scroll', upd, { passive: true }); upd();
+    world.impl.progress = world.impl.target;
+  }
+  const hud = document.getElementById('hud');
+  if (Q.has('hud') || !fixed) setInterval(() => {
+    const s = world.stats, i = world.impl;
+    hud.textContent = `p ${i.progress.toFixed(3)}   ${s.fps.toFixed(0)} fps (${s.frameMs.toFixed(1)} ms)   pr ${s.pixelRatio.toFixed(2)}\n` +
+      `draw calls ${s.calls}   triangles ${(s.triangles / 1000).toFixed(0)}k   download ${(s.downloadBytes / 1048576).toFixed(2)} MB`;
+  }, 500);
+</script>
+</body>
+</html>

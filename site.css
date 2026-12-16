@@ -1,0 +1,78 @@
+/* Site shell: mode switch (live journey vs the readable static page), the "Read more" sheet, the static document.
+   Loaded after hero.css and journey.css. The live look is in those two; this file only adds what the combined page needs. */
+html { background: #0b0c0e; color-scheme: dark; }
+body { background: #0b0c0e; color: var(--ink, #f6f1e6); font-family: var(--text, Georgia, serif); }
+.skip { position: fixed; z-index: 60; left: 12px; top: -80px; padding: .8rem 1.1rem; background: #f6f1e6; color: #14110c; font: 600 .8rem/1 var(--ui, system-ui, sans-serif); letter-spacing: .08em; border-radius: 8px; text-decoration: none; }
+.skip:focus { top: 12px; outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ---------- mode switch ---------- */
+html:not(.live) .live-only { display: none !important; }
+html.live #static { display: none; }
+html.live body { overflow-x: hidden; }
+/* live: the hero layer holds the painting, its text and the scroll hint above the journey */
+#hero-layer { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+#hero-layer #hero-canvas { pointer-events: none; }
+#hero-layer .hero-text, #hero-layer .scroll-hint { position: fixed; }
+#hero-layer #lqip { z-index: 2; }
+.live-only.journey-slot { z-index: 1; background: #0b0c0e; }
+.sheet-open-lock { overflow: hidden; }
+
+/* ---------- reading sheet (dialog) ---------- */
+.sheet { border: 0; padding: 0; margin: 0; max-width: none; max-height: none; width: 100%; height: 100%; background: transparent; color: var(--ink); overflow: hidden; }
+.sheet::backdrop { background: rgba(5, 6, 8, .78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.sheet__panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(46rem, 100%); background: #0e0f12; border-left: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; box-shadow: -30px 0 80px rgba(0,0,0,.5); }
+.sheet__bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1.4rem; border-bottom: 1px solid rgba(255,255,255,.1); font: 600 .72rem/1 var(--ui); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); }
+.sheet__close { appearance: none; cursor: pointer; font: 600 .72rem/1 var(--ui); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1px solid rgba(246,241,230,.45); border-radius: 999px; padding: .7rem 1.1rem; min-height: 44px; }
+.sheet__close:hover { background: rgba(246,241,230,.12); }
+.sheet__close:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.sheet__body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 1.8rem clamp(1.2rem, 4vw, 2.6rem) 4rem; }
+@media (max-width: 760px) { .sheet__panel { border-left: 0; } }
+
+/* ---------- the document (static mode, the sheet, search engines) ---------- */
+.doc { font-size: 1.04rem; line-height: 1.68; color: rgba(246, 241, 230, .92); }
+.doc > :first-child { margin-top: 0; }
+.doc h2 { font: 400 clamp(1.9rem, 5vw, 3rem)/1.06 var(--display); letter-spacing: -.01em; margin: 0 0 1.1rem; color: var(--ink); text-wrap: balance; }
+.doc h3 { font: 400 clamp(1.3rem, 2.6vw, 1.7rem)/1.2 var(--display); margin: 2.3rem 0 .7rem; color: var(--ink); text-wrap: balance; }
+.doc h4 { font: 600 .74rem/1.4 var(--ui); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); margin: 1.8rem 0 .5rem; }
+.doc p { margin: 0 0 1rem; max-width: 38rem; text-wrap: pretty; }
+.doc a { color: var(--ink); text-decoration-color: rgba(246,241,230,.5); text-underline-offset: 3px; }
+.doc a:hover { text-decoration-color: var(--ink); }
+.doc a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.doc .links { font: 500 .88rem/1.5 var(--ui); display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; }
+.doc .lede { font-size: 1.18rem; color: var(--ink); }
+.doc ul.items { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 1.15rem; max-width: 38rem; }
+.doc ul.items li { padding-left: 1rem; border-left: 1px solid rgba(246,241,230,.3); }
+.doc ul.items strong { font-weight: 400; font-size: 1.06rem; color: var(--ink); }
+.doc ul.items .meta { display: block; font: 500 .72rem/1.6 var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); margin: .15rem 0 .3rem; }
+.doc ul.items p { margin: .3rem 0 0; font-size: .98rem; }
+.doc blockquote { margin: 1.4rem 0; padding: .2rem 0 .2rem 1.2rem; border-left: 2px solid rgba(246,241,230,.4); max-width: 38rem; font-style: italic; }
+.doc blockquote p { margin: 0 0 .8rem; }
+.doc blockquote footer { font: normal 500 .78rem/1.5 var(--ui); letter-spacing: .06em; color: var(--ink-soft); }
+.doc .cite { font-size: .9rem; color: var(--ink-soft); }
+.doc .note { font-size: .92rem; color: var(--ink-soft); font-style: italic; }
+.doc .btn { margin: .4rem 0 1rem; }
+.doc address { font-style: normal; }
+
+/* ---------- static page ---------- */
+#static { background: #0b0c0e; }
+.st-hero { position: relative; min-height: min(86vh, 760px); display: grid; align-items: end; isolation: isolate; overflow: hidden; }
+.st-hero picture, .st-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.st-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(11,12,14,.96) 0%, rgba(11,12,14,.55) 38%, rgba(11,12,14,.1) 70%); }
+.st-hero__text { padding: clamp(5rem, 14vh, 9rem) clamp(1.25rem, 6vw, 5rem) clamp(2rem, 6vh, 4rem); max-width: 60rem; }
+.st-hero h1 { font: 400 clamp(2.4rem, 7vw, 5rem)/1.02 var(--display); margin: 0 0 .5rem; letter-spacing: -.012em; text-shadow: 0 2px 24px rgba(0,0,0,.6); }
+.st-hero p { margin: 0 0 1.6rem; font: italic 400 clamp(1.05rem, 2.2vw, 1.4rem)/1.4 var(--text); color: var(--ink-soft); text-shadow: 0 1px 14px rgba(0,0,0,.6); }
+.st-nav { display: flex; flex-wrap: wrap; gap: .4rem .5rem; margin: 0; padding: 0; list-style: none; }
+.st-nav a { display: inline-block; padding: .7rem 1rem; min-height: 44px; font: 600 .72rem/1.2 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); text-decoration: none; border: 1px solid rgba(246,241,230,.4); border-radius: 999px; background: rgba(11,12,14,.4); }
+.st-nav a:hover { background: rgba(246,241,230,.14); border-color: var(--ink); }
+.st-nav a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.st { position: relative; border-top: 1px solid rgba(255,255,255,.08); }
+.st figure { margin: 0; position: relative; aspect-ratio: 21 / 9; max-height: 58vh; overflow: hidden; }
+.st figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.st figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #0b0c0e 0%, rgba(11,12,14,0) 45%); }
+.st figcaption { position: absolute; z-index: 1; left: clamp(1.25rem, 6vw, 5rem); bottom: 1rem; font: 600 .72rem/1.2 var(--ui); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); }
+.st figcaption b { font-weight: 600; color: var(--ink-faint); margin-right: .8em; }
+.st .doc { padding: 1rem clamp(1.25rem, 6vw, 5rem) 5rem; max-width: 60rem; }
+.st-foot { padding: 3rem clamp(1.25rem, 6vw, 5rem) 4rem; border-top: 1px solid rgba(255,255,255,.08); color: var(--ink-soft); font: 500 .85rem/1.7 var(--ui); }
+.st-foot a { color: var(--ink); }
+@media (max-width: 760px) { .st figure { aspect-ratio: 4 / 3; } .st-hero { min-height: 78vh; } }
+@media print { .live-only { display: none !important; } #static { display: block !important; } }

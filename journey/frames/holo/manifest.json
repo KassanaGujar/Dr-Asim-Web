@@ -1,0 +1,66 @@
+{
+  "realm": "holo",
+  "frames": 121,
+  "holdStart": 0.85,
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "holdAnchor": [
+    0.579,
+    0.5
+  ],
+  "variants": [
+    {
+      "id": "d",
+      "width": 1600,
+      "height": 900,
+      "video": {
+        "file": "d.ivf",
+        "codec": "vp09.00.31.08",
+        "gop": 12,
+        "bytes": 21709385
+      },
+      "fallback": {
+        "dir": "fb/d/",
+        "step": 4,
+        "count": 31,
+        "prefix": "f",
+        "digits": 4,
+        "ext": "webp",
+        "bytes": 7986068
+      }
+    },
+    {
+      "id": "p",
+      "width": 720,
+      "height": 1280,
+      "portrait": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "holdAnchor": [
+        0.5,
+        0.5
+      ],
+      "video": {
+        "file": "p.ivf",
+        "codec": "vp09.00.31.08",
+        "gop": 12,
+        "bytes": 7257273
+      },
+      "fallback": {
+        "dir": "fb/p/",
+        "step": 4,
+        "count": 31,
+        "prefix": "f",
+        "digits": 4,
+        "ext": "webp",
+        "bytes": 2741372
+      }
+    }
+  ],
+  "placeholder": false,
+  "source": "Godot render.gd sequence (night)"
+}

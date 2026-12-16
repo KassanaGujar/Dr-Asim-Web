@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Butterfly guide — lab</title>
+<style>
+  :root { --bg: #FBFAFD; --ink: #2E1A3A; --muted: #6c5a78; --rule: #e7e0ef; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 18px/1.7 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  }
+  nav {
+    position: sticky; top: 0; z-index: 10; background: rgba(251,250,253,.86);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule);
+    display: flex; gap: 22px; padding: 12px 6vw; font: 14px/1.4 system-ui, sans-serif;
+  }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--ink); }
+  section { min-height: 115vh; padding: 16vh 6vw 10vh; border-bottom: 1px solid var(--rule); }
+  section:nth-child(even) { background: #f7f4fa; }
+  section:last-child { min-height: 80vh; }
+  .wrap { max-width: 720px; }
+  section.right .wrap { margin-left: auto; }
+  .eyebrow { font: 600 12px/1 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1.05; margin: .3em 0 .4em; font-weight: 500; letter-spacing: -.01em; }
+  h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.15; margin: .35em 0 .6em; font-weight: 500; }
+  p { margin: 0 0 1.1em; color: #3d2a4a; }
+  a.btn { display: inline-block; margin-top: 8px; padding: 10px 18px; border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); text-decoration: none; font: 15px system-ui, sans-serif; }
+  a.btn:hover { background: var(--ink); color: var(--bg); }
+</style>
+</head>
+<body>
+<nav>
+  <a href="#hero">Home</a><a href="#research">Research</a><a href="#teaching">Teaching</a>
+  <a href="#publications">Publications</a><a href="#mentoring">Mentoring</a><a href="#contact">Contact</a>
+</nav>
+<main>
+  <section id="hero"><div class="wrap">
+    <div class="eyebrow">Professor of STEM Education</div>
+    <h1>Learning that takes flight</h1>
+    <p>Placeholder introduction. Research on how students come to reason like scientists and engineers, and how teachers can design for that growth in real classrooms.</p>
+    <p>Scroll down; the guide will follow you from section to section and alight on each heading when you pause.</p>
+    <a class="btn" href="#research">Read the research</a>
+  </div></section>
+
+  <section id="research" class="right"><div class="wrap">
+    <div class="eyebrow">01</div>
+    <h2>Research</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Maecenas sed diam eget risus varius blandit sit amet non magna.</p>
+    <p>Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper. Curabitur blandit tempus porttitor.</p>
+    <p>Nullam quis risus eget urna mollis ornare vel eu leo. Aenean lacinia bibendum nulla sed consectetur.</p>
+  </div></section>
+
+  <section id="teaching"><div class="wrap">
+    <div class="eyebrow">02</div>
+    <h2>Teaching &amp; courses</h2>
+    <p>Etiam porta sem malesuada magna mollis euismod. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Praesent commodo cursus magna, vel scelerisque nisl consectetur et.</p>
+    <p>Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Duis mollis, est non commodo luctus, nisi erat porttitor ligula.</p>
+  </div></section>
+
+  <section id="publications" class="right"><div class="wrap">
+    <div class="eyebrow">03</div>
+    <h2>Selected publications</h2>
+    <p>Sed posuere consectetur est at lobortis. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Maecenas faucibus mollis interdum.</p>
+    <p>Donec id elit non mi porta gravida at eget metus. Nulla vitae elit libero, a pharetra augue. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum.</p>
+  </div></section>
+
+  <section id="mentoring"><div class="wrap">
+    <div class="eyebrow">04</div>
+    <h2>Mentoring</h2>
+    <p>Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.</p>
+    <p>Vestibulum id ligula porta felis euismod semper. Etiam porta sem malesuada magna mollis euismod.</p>
+  </div></section>
+
+  <section id="contact" class="right"><div class="wrap">
+    <div class="eyebrow">05</div>
+    <h2>Get in touch</h2>
+    <p>Placeholder contact copy. Office hours, address and email would go here.</p>
+    <a class="btn" href="#hero">Back to top</a>
+  </div></section>
+</main>
+
+<script type="module">
+  import { createButterfly } from './butterfly.js';
+  const bfly = createButterfly({
+    path: ['#hero h1', '#research h2', '#teaching h2', '#publications h2', '#mentoring h2', '#contact h2'],
+    size: 92,
+    insetTop: 52 // sticky nav height
+  });
+  window.__bfly = bfly; // lab only
+</script>
+</body>
+</html>

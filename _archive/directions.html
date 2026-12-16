@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.7 "Libre Caslon Text",Georgia,serif;background:#ddd}
+.label{font:600 13px/1 system-ui,sans-serif;background:#111;color:#fff;padding:10px 24px;letter-spacing:.02em}
+.comp{position:relative;overflow:hidden}
+.w{max-width:1180px;margin:0 auto;padding:0 48px}
+h1,h2{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;margin:0;line-height:1}
+.nav{display:flex;justify-content:space-between;align-items:center;height:72px}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav b{font-family:"Libre Caslon Display",serif;font-weight:400;font-size:22px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:center;padding:56px 0 72px}
+.hero h1{font-size:92px}
+.role{font-style:italic;margin:0 0 20px}
+.lede{font-size:20px;max-width:28em;margin:28px 0 32px}
+.btn{display:inline-block;padding:15px 28px;text-decoration:none;font-size:16px}
+.portrait{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;display:block}
+.pub{padding:40px 0 56px}
+.pub h2{font-size:40px;margin-bottom:20px}
+.pub ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.pub li b{display:block;font-family:"Libre Caslon Display",serif;font-weight:400;font-size:44px;line-height:1}
+.pub li span{display:block;margin-top:8px;line-height:1.45}
+.pub li em{display:block;font-size:15px;margin-top:4px}
+
+/* A: Porcelain & lavender — white ground, one big flat lavender block, blackberry ink */
+.a{background:#FCFBFE;color:#2B1238}
+.a .nav{border-bottom:1px solid #2B1238}
+.a .nav ul a{color:#2B1238;text-decoration:none}.a .nav ul a.on{border-bottom:3px solid #9B6BF2;padding-bottom:4px}
+.a .role{color:#6A3FC4}
+.a .plate{background:#B996FF;padding:28px 28px 0;position:relative}
+.a .plate::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;
+  background:radial-gradient(circle at 10px 0,#B996FF 9px,transparent 10px) 0 0/20px 14px repeat-x}
+.a .plate img{border-radius:999px 999px 0 0}
+.a .btn{background:#2B1238;color:#fff}
+.a .band{background:#B996FF;color:#2B1238;margin-top:40px}
+.a .band li b{color:#2B1238}
+.a .band em{color:#3E1D52}
+
+/* B: Blackberry library — dark binding colour, bright lavender type and gold rules */
+.b{color:#F3ECFF;background:#24102F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 4l6 14 14 6-14 6-6 14-6-14-14-6 14-6z' fill='none' stroke='%23ffffff' stroke-opacity='.05'/%3E%3C/svg%3E")}
+.b .nav{border-bottom:1px solid #C9A45C}
+.b .nav ul a{color:#E2D3FF;text-decoration:none}.b .nav ul a.on{color:#C7A6FF}
+.b h1{color:#C7A6FF}
+.b .role{color:#D9BE85}
+.b .frame{border:1px solid #C9A45C;padding:12px;border-radius:220px 220px 6px 6px}
+.b .frame img{border-radius:210px 210px 3px 3px}
+.b .btn{background:#C7A6FF;color:#24102F}
+.b .pub{border-top:1px solid rgba(201,164,92,.5)}
+.b .pub b{color:#C7A6FF}.b .pub em{color:#BFAFD6}
+
+/* C: Lavender field — the whole page is bold light purple, blackberry type set huge, porcelain photo */
+.c{background:#C4A8FA;color:#22102E}
+.c .nav ul a{color:#22102E;text-decoration:none}.c .nav ul a.on{background:#22102E;color:#C4A8FA;padding:6px 12px}
+.c .hero{grid-template-columns:1fr 1fr}
+.c h1{font-size:120px;letter-spacing:-.02em}
+.c .role{color:#22102E}
+.c .photo{background:#FFFFFF;padding:14px 14px 56px;transform:rotate(1.5deg);box-shadow:0 2px 0 #22102E}
+.c .photo figcaption{font-style:italic;font-size:15px;margin-top:12px}
+.c .btn{background:#22102E;color:#fff}
+.c .pub{background:#FCFBFE;color:#22102E;margin:0 -48px;padding:40px 48px 56px}
+.c .pub b{color:#6A3FC4}.c .pub em{color:#5A4677}
+</style></head><body>
+
+<div class="label">A · Porcelain and lavender: white page, one big flat lavender block, deep blackberry text</div>
+<section class="comp a"><div class="w">
+  <div class="nav"><b>Sumreen Asim</b><ul><li><a class="on" href="#">Home</a></li><li><a href="#">Teaching</a></li><li><a href="#">Research</a></li><li><a href="#">Publications</a></li><li><a href="#">Experience</a></li><li><a href="#">Contact</a></li></ul></div>
+  <div class="hero"><div><p class="role">Professor of Science and Technology Education, Indiana University Southeast</p><h1>Sumreen Asim, Ph.D.</h1><p class="lede">More than two decades of helping teachers bring inquiry, technology, and culturally responsive practice into STEM classrooms.</p><a class="btn" href="#">Email Dr. Asim</a></div>
+  <div class="plate"><img class="portrait" src="img/portrait.jpg" alt=""></div></div></div>
+  <div class="band"><div class="w pub"><h2>Most cited</h2><ol><li><b>64</b><span>Differentiating instruction for middle school students in virtual learning environments</span><em>Delta Kappa Gamma Bulletin, 2020</em></li><li><b>49</b><span>Student teachers’ images of science instruction in informal settings</span><em>Journal of Science Teacher Education, 2018</em></li><li><b>48</b><span>Confronting tools of the oppressor: Framing just technology integration</span><em>Contemporary Issues in Technology and Teacher Education, 2022</em></li></ol></div></div>
+</section>
+
+<div class="label">B · Blackberry library: dark book-binding purple, bright lavender headings, gold hairlines, faint pattern</div>
+<section class="comp b"><div class="w">
+  <div class="nav"><b>Sumreen Asim</b><ul><li><a class="on" href="#">Home</a></li><li><a href="#">Teaching</a></li><li><a href="#">Research</a></li><li><a href="#">Publications</a></li><li><a href="#">Experience</a></li><li><a href="#">Contact</a></li></ul></div>
+  <div class="hero"><div><p class="role">Professor of Science and Technology Education, Indiana University Southeast</p><h1>Sumreen Asim, Ph.D.</h1><p class="lede">More than two decades of helping teachers bring inquiry, technology, and culturally responsive practice into STEM classrooms.</p><a class="btn" href="#">Email Dr. Asim</a></div>
+  <div class="frame"><img class="portrait" src="img/portrait.jpg" alt=""></div></div>
+  <div class="pub"><h2>Most cited</h2><ol><li><b>64</b><span>Differentiating instruction for middle school students in virtual learning environments</span><em>Delta Kappa Gamma Bulletin, 2020</em></li><li><b>49</b><span>Student teachers’ images of science instruction in informal settings</span><em>Journal of Science Teacher Education, 2018</em></li><li><b>48</b><span>Confronting tools of the oppressor: Framing just technology integration</span><em>Contemporary Issues in Technology and Teacher Education, 2022</em></li></ol></div>
+</div></section>
+
+<div class="label">C · Lavender field: the whole page is bold light purple, name set huge, photo like a print on the page</div>
+<section class="comp c"><div class="w">
+  <div class="nav"><b>Sumreen Asim</b><ul><li><a class="on" href="#">Home</a></li><li><a href="#">Teaching</a></li><li><a href="#">Research</a></li><li><a href="#">Publications</a></li><li><a href="#">Experience</a></li><li><a href="#">Contact</a></li></ul></div>
+  <div class="hero"><div><p class="role">Professor of Science and Technology Education, Indiana University Southeast</p><h1>Sumreen Asim</h1><p class="lede">More than two decades of helping teachers bring inquiry, technology, and culturally responsive practice into STEM classrooms.</p><a class="btn" href="#">Email Dr. Asim</a></div>
+  <figure class="photo" style="margin:0"><img class="portrait" src="img/portrait.jpg" alt=""><figcaption>In the IU Southeast library</figcaption></figure></div>
+  <div class="pub"><h2>Most cited</h2><ol><li><b>64</b><span>Differentiating instruction for middle school students in virtual learning environments</span><em>Delta Kappa Gamma Bulletin, 2020</em></li><li><b>49</b><span>Student teachers’ images of science instruction in informal settings</span><em>Journal of Science Teacher Education, 2018</em></li><li><b>48</b><span>Confronting tools of the oppressor: Framing just technology integration</span><em>Contemporary Issues in Technology and Teacher Education, 2022</em></li></ol></div>
+</div></section>
+</body></html>

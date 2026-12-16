@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Butterfly — specimen view (lab)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #FBFAFD; font: 13px system-ui, sans-serif; color: #2E1A3A; }
+  .note { position: fixed; left: 12px; bottom: 10px; opacity: .6; }
+</style>
+</head>
+<body>
+<div class="note">specimen.html?size=460&amp;angle=0&amp;heading=0 &nbsp;(angle omitted = live animation)</div>
+<script type="module">
+  import { createButterfly } from './butterfly.js';
+  const q = new URLSearchParams(location.search);
+  const size = +(q.get('size') || 460);
+  const b = createButterfly({
+    path: [{ x: 0.5, y: innerHeight * 0.5, heading: +(q.get('heading') || 0) }],
+    size
+  });
+  if (q.has('angle')) b._debug.freeze(+q.get('angle'));
+  window.__bfly = b;
+</script>
+</body>
+</html>

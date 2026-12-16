@@ -1,0 +1,22 @@
+# Only runtime files are deployed: index.html, 404.html, site.css/js, sw*.js, robots.txt, sitemap.xml, favicon, og-image,
+# /hero, /journey (frames, live3d), /content/site-content.json.  (Vercel also honours this for Git deployments.)
+_lab
+_archive
+_shots
+_perf*
+tools
+docs
+img
+site
+.claude
+.remember
+.git
+node_modules
+*.br
+*.gz
+*.md
+*.orig
+content/site-copy-raw.md
+content/CONTENT_NOTES.md
+journey/frames/*/live_src/*.webp
+journey/frames/*/live_src/wind

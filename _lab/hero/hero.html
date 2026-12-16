@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dr. Sumreen Asim</title>
+<link rel="stylesheet" href="hero.css">
+<script>
+/* critical path: start the exact files hero.js will ask for right now (same selection logic as hero.js load()), before hero.js is parsed */
+(() => {
+  const port = innerWidth / innerHeight < 0.8, small = Math.min(innerWidth, 2400) * Math.min(devicePixelRatio || 1, 1.5) <= 1300;
+  const list = [[port ? 'plate_9x16.webp' : small ? 'plate_16x9_1200.webp' : 'plate_16x9_2400.webp', 'high'], [port ? 'mask_9x16.webp' : 'mask_16x9.webp', 'high'], ['asim.webp', 'high'], ['asim_hijab_mask.webp', 'high']];
+  for (const [href, p] of list) { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = href; l.fetchPriority = p; document.head.appendChild(l); }
+})();
+</script>
+</head>
+<body>
+<div id="lqip" aria-hidden="true"></div>
+<!-- Journey slot: the real journey player mounts inside #journey-slot (behind the painting canvas). -->
+<div id="journey-slot" class="journey-slot" aria-hidden="true">
+  <div class="journey-placeholder"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<canvas id="hero-canvas" aria-label="Monet's The Water-Lily Pond, with Dr. Sumreen Asim in front"></canvas>
+<header class="hero-text" id="hero-text">
+  <h1 id="hero-name">Dr. Sumreen Asim</h1>
+  <p id="hero-title">Professor of Science and Technology Education</p>
+</header>
+<div class="scroll-hint" id="scroll-hint"><span>Scroll</span><b></b></div>
+<div class="spacer" aria-hidden="true"></div>
+<script src="hero.js"></script>
+<script src="../sw-register.js" defer></script>
+<script>
+/* after the painting is on screen and the browser is idle: warm the journey that follows (low priority, skipped on data-saver / slow links) */
+(async () => {
+  const c = navigator.connection; if (c && (c.saveData || /^(slow-2g|2g|3g)$/.test(c.effectiveType))) return;
+  window.__preloadExpected = true;
+  try { await window.HeroIntro.ready; } catch {}
+  await new Promise(r => ('requestIdleCallback' in window ? requestIdleCallback(r, { timeout: 1500 }) : setTimeout(r, 400)));
+  const J = '../journey/', get = u => fetch(u, { priority: 'low' });
+  try {
+    const cfg = await (await get(J + 'journey.json')).json(), first = cfg.realms[0].id;
+    let idx = null; try { idx = await (await get(J + 'live3d/realms.json')).json(); } catch {}
+    if (idx && idx.realms && cfg.realms.every(r => idx.realms[r.id])) {                       // live path: the first realm's built files
+      const dir = J + 'live3d/dist/' + first + '/', rj = await (await get(dir + 'realm.json')).json();
+      await Promise.all(Object.values(rj.files).map(f => get(dir + f).then(r => r.arrayBuffer())));
+    } else {                                                                                  // plate path: the first realm's video
+      const m = await (await get(J + cfg.framesBase + first + '/manifest.json')).json();
+      const v = m.variants.find(x => !!x.portrait === (innerWidth / innerHeight < 0.8)) || m.variants[0];
+      if (v.video) await (await get(J + cfg.framesBase + first + '/' + v.video.file)).arrayBuffer();
+    }
+  } catch (e) {}
+  window.__preloaded = true;
+})();
+</script>
+</body>
+</html>

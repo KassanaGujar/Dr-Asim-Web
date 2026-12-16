@@ -1,0 +1,44 @@
+:root { --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #0d1f14; }
+body { min-height: 100vh; overflow-x: hidden; font-family: var(--serif); }
+/* the lab page scrolls 220vh; the punch uses the first 120vh */
+.spacer { height: 220vh; }
+#hero-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; z-index: 2; touch-action: pan-y; }
+.journey-slot { position: fixed; inset: 0; z-index: 1; overflow: hidden;
+  background: radial-gradient(120% 90% at 60% 40%, #1f4a2c 0%, #123423 45%, #07170e 100%); }
+.journey-placeholder { position: absolute; inset: 0; }
+.journey-placeholder i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(#e9ffb8, rgba(233,255,184,0));
+  opacity: .0; animation: mote 9s linear infinite; }
+.journey-placeholder i:nth-child(3n) { width: 10px; height: 10px; animation-duration: 13s; }
+.journey-placeholder i:nth-child(1){left:8%;top:70%;animation-delay:-1s}.journey-placeholder i:nth-child(2){left:19%;top:90%;animation-delay:-4s}
+.journey-placeholder i:nth-child(3){left:27%;top:60%;animation-delay:-7s}.journey-placeholder i:nth-child(4){left:38%;top:85%;animation-delay:-2s}
+.journey-placeholder i:nth-child(5){left:47%;top:75%;animation-delay:-5s}.journey-placeholder i:nth-child(6){left:55%;top:95%;animation-delay:-8s}
+.journey-placeholder i:nth-child(7){left:63%;top:65%;animation-delay:-3s}.journey-placeholder i:nth-child(8){left:72%;top:88%;animation-delay:-6s}
+.journey-placeholder i:nth-child(9){left:80%;top:72%;animation-delay:-9s}.journey-placeholder i:nth-child(10){left:88%;top:92%;animation-delay:-2.5s}
+.journey-placeholder i:nth-child(11){left:93%;top:60%;animation-delay:-5.5s}.journey-placeholder i:nth-child(12){left:14%;top:50%;animation-delay:-10s}
+@keyframes mote { 0%{transform:translate(0,0);opacity:0} 15%{opacity:.8} 80%{opacity:.5} 100%{transform:translate(40px,-70vh);opacity:0} }
+
+.hero-text { position: fixed; z-index: 3; right: clamp(20px, 4vw, 72px); left: auto; bottom: clamp(24px, 7vh, 80px); max-width: min(36vw, 600px); text-align: right;
+  color: #fbf7e8; pointer-events: none; will-change: opacity, transform; }
+.hero-text::before { content: ""; position: absolute; z-index: -1; inset: -60% -30% -50% -35%;
+  background: radial-gradient(closest-side, rgba(10,28,16,.66), rgba(10,28,16,.38) 55%, rgba(10,28,16,0) 100%); filter: blur(6px); }
+.hero-text h1 { margin: 0; font-weight: 500; font-size: clamp(30px, 3.5vw, 64px); line-height: 1.04; letter-spacing: .005em; text-shadow: 0 1px 14px rgba(0,0,0,.55); }
+.hero-text p { margin: .7em 0 0; font-size: clamp(14px, 1.2vw, 21px); letter-spacing: .06em; font-style: italic; opacity: .93; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+.scroll-hint { position: fixed; z-index: 3; left: 50%; bottom: 3vh; transform: translateX(-50%); color: rgba(255,250,230,.85); font: 500 11px/1 var(--serif);
+  letter-spacing: .3em; text-transform: uppercase; text-align: center; pointer-events: none; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+.scroll-hint b { display: block; width: 11px; height: 11px; margin: 9px auto 0; border-right: 1.5px solid #fff; border-bottom: 1.5px solid #fff; transform: rotate(45deg); animation: hint 1.8s ease-in-out infinite; }
+@keyframes hint { 0%,100% { transform: translateY(-3px) rotate(45deg); opacity: .35 } 50% { transform: translateY(5px) rotate(45deg); opacity: 1 } }
+@media (max-aspect-ratio: 4/5) {
+  .hero-text { top: clamp(28px, 6vh, 64px); bottom: auto; left: 22px; right: 22px; max-width: none; text-align: left; }
+  .hero-text::before { inset: -40% -20% -60% -20%; }
+  .hero-text h1 { font-size: clamp(30px, 9vw, 44px); }
+  .hero-text p { font-size: clamp(13px, 3.6vw, 17px); }
+  .scroll-hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .journey-placeholder i, .scroll-hint b { animation: none; } }
+
+/* first paint: a 48 px blurred copy of the painting (218 bytes inline) so the page is never blank while the real plate downloads */
+#lqip { position: fixed; inset: -4%; z-index: 2; pointer-events: none; background: #0d1f14 url(data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAAAQBgCdASowABwAPuVgp02pJaOiMBqtUSAciWMAwcwWPrhQuncRcJfE/rjsx0trZlhZnemVFYHPgAAA/hRMOVhpvhWVrRpnmHqtOIvJ+loXey9s+npUVvEDGexJW42cKekw75Q3CtG2zDNPb+AV7gT8MNaLbDXYyAnGeqN+hWtBQGkwj5oTgi7/ReU7v6b5GsPi14lxwtbJAos+7f7PWqjfoVLIa9C0nS+zMjeieY7WN6rKar1MYT1IUfZIvfIoMt2f7SfAAAA=) center/cover no-repeat; filter: blur(14px) saturate(1.05); transform: scale(1.04); transition: opacity .5s ease; }
+@media (max-aspect-ratio: 4/5) { #lqip { background-image: url(data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAADQBgCdASobADAAPu1qr1CppaQiqrgKATAdiWMAqSeQb/4Axjlku4nzGvdlzL5tIpoNnhxJM9OuYPUA6sXDMgAA/STHwCmPVKC6YuJKakhMsP7Nj9qky1b2zKW5UXOUYfPZVvTkc7bAayiit7QUB3MrRskVJcq8LtTJjQByshqEY46R6J+EzSIJi6zdgsbG4LICrRC+RLz63Q+TNi4pEPjDuJsdRf20xJ2Zv8CRAYPUG7RJUHHqRtV1rbHn5z1tsx3iAdMSgiLJW7Cpj9sqwV0K4PSViRUKNtZBE25ZJ8USSy2UTMYwAA==); } }
+#lqip.gone { opacity: 0; }
