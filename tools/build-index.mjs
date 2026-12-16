@@ -3,7 +3,8 @@
 // from content/site-content.json. Run after tools/assemble.mjs:   node tools/build-index.mjs
 // The static document is what search engines, no-JS / no-WebGL2 / reduced-motion visitors, print, and the "Read more" sheets show.
 // Never edits content/site-copy-raw.md.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { brotliCompressSync, constants as zc } from 'node:zlib';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -60,6 +61,47 @@ const stations = jcfg.realms.map((r, i) => {
 <div class="doc" id="doc-${r.section}">${DOC[r.section]()}</div>
 </section>`;
 }).join('\n');
+
+/* ---------- the preloader's plan: every file the first pass needs, with its real size ([path, raw, wire]: raw = decoded bytes,
+   wire = what the network carries, brotli for text / glb / bin, raw for media that is already compressed). Inlined in index.html,
+   so the loader needs no request to know its totals and always agrees with this build. Video sizes come from the manifests. ---------- */
+const rd = rel => readFileSync(join(ROOT, rel));
+const F = rel => {
+  const b = rd(rel);
+  const wire = /\.(js|json|glb|bin|css)$/.test(rel) ? brotliCompressSync(b, { params: { [zc.BROTLI_PARAM_QUALITY]: 5 } }).length : b.length;
+  return [rel, b.length, wire];
+};
+const swVersion = (rd('sw.js').toString().match(/const VERSION = '([^']+)'/) || [])[1] || '';
+const realmsIdx = existsSync(join(ROOT, 'journey/live3d/realms.json')) ? JSON.parse(rd('journey/live3d/realms.json')).realms || {} : {};
+const livePlan = {};
+for (const id of Object.keys(realmsIdx)) {
+  const rj = JSON.parse(rd('journey/live3d/dist/' + id + '/' + realmsIdx[id].realm.split('/').pop()));
+  const D = n => F('journey/live3d/dist/' + id + '/' + n);
+  livePlan[id] = { files: Object.fromEntries(Object.entries(rj.files).filter(([k]) => k !== 'lav_near.bin').map(([k, v]) => [k, D(v)])),
+    lo: Object.fromEntries(Object.entries(rj.lo || {}).map(([k, v]) => [k, D(v)])), critical: rj.critical || [], wire: realmsIdx[id].wireBytes };
+}
+const PLAN = {
+  ver: jcfg.version || '', sw: swVersion,
+  hero: { portrait: ['hero/plate_9x16.webp', 'hero/mask_9x16.webp'].map(F), small: ['hero/plate_16x9_1200.webp', 'hero/mask_16x9.webp'].map(F),
+    large: ['hero/plate_16x9_2400.webp', 'hero/mask_16x9.webp'].map(F), all: ['hero/asim.webp', 'hero/asim_hijab_mask.webp'].map(F) },
+  core: ['hero/hero.js', 'journey/gl.js', 'journey/butterflies.js', 'journey/journey.js', 'journey/decoder.worker.js', 'content/site-content.json'].map(F),
+  liveJs: ['journey/live3d/live3d.js', 'journey/live3d/tier.js', 'journey/live3d/shaders.js', 'journey/live3d/post.js', 'journey/live3d/vendor/three.module.js', 'journey/live3d/vendor/three.core.js',
+    'journey/live3d/vendor/jsm/loaders/GLTFLoader.js', 'journey/live3d/vendor/jsm/utils/BufferGeometryUtils.js', 'journey/live3d/vendor/jsm/utils/SkeletonUtils.js'].map(F),
+  live: livePlan,
+  realms: jcfg.realms.map(r => {
+    const m = JSON.parse(rd('journey/frames/' + r.id + '/manifest.json')), lj = JSON.parse(rd('journey/frames/' + r.id + '/live_src/live.json'));
+    const sp = [...new Set((lj.butterflies || []).map(b => b.species).filter(Boolean))];
+    const v = {};
+    for (const x of m.variants) v[x.id] = { portrait: !!x.portrait, video: { f: x.video.file, bytes: x.video.bytes, codec: x.video.codec },
+      fb: { dir: x.fallback.dir, n: x.fallback.count, bytes: x.fallback.bytes, prefix: x.fallback.prefix || '', digits: x.fallback.digits || 4, ext: x.fallback.ext || 'webp' } };
+    return { id: r.id, section: r.section, boot: [F('journey/frames/' + r.id + '/manifest.json'), F('journey/frames/' + r.id + '/live_src/live.json')], sp, v };
+  }),
+};
+PLAN.species = Object.fromEntries([...new Set(PLAN.realms.flatMap(r => r.sp))].map(id => [id, ['wings.json', 'upper.webp', 'under.webp'].map(x => F('journey/frames/_butterflies/' + id + '_' + x))]));
+PLAN.speciesIndex = F('journey/frames/_butterflies/species.json');
+const planJson = JSON.stringify(PLAN).replace(/</g, '\\u003c');
+const PRE_JS = readFileSync(join(ROOT, 'tools/preloader.inline.js'), 'utf8');
+const PRE_CSS = readFileSync(join(ROOT, 'tools/preloader.inline.css'), 'utf8');
 
 const NAME = esc(person.name), TITLE = esc(person.title), INST = esc(person.institution);
 const DESC = `${person.name}, ${person.title} at ${person.institution}. Making STEM meaningful for every learner: teaching, research and grants, professional learning, evaluation, awards and leadership.`;
@@ -126,19 +168,29 @@ const html = `<!doctype html>
     live = ok;
   } catch (e) {}
   d.className = live ? 'live' : 'static';
-  if (!live) return;
-  /* critical path: start the exact hero files hero.js will ask for, before it is parsed */
-  var port = innerWidth / innerHeight < 0.8, small = Math.min(innerWidth, 2400) * Math.min(devicePixelRatio || 1, 1.5) <= 1300;
-  [['hero/hero.js', 'script'], [port ? 'hero/plate_9x16.webp' : small ? 'hero/plate_16x9_1200.webp' : 'hero/plate_16x9_2400.webp', 'fetch'], [port ? 'hero/mask_9x16.webp' : 'hero/mask_16x9.webp', 'fetch'], ['hero/asim.webp', 'fetch'], ['hero/asim_hijab_mask.webp', 'fetch']].forEach(function (f) {
-    var l = document.createElement('link'); l.rel = 'preload'; l.as = f[1]; if (f[1] === 'fetch') l.crossOrigin = 'anonymous'; l.href = f[0]; d.firstChild.appendChild(l);
-  });
+  if (live) d.classList.add("pre-lock");   // the entry preloader (below) owns the first seconds; it removes this when you enter
 })();
 </script>
+<!-- entry preloader: its look is inline (first paint, no request); its engine starts fetching at once, before the stylesheets below -->
+<style>${PRE_CSS}</style>
+<script>window.__SITE_PLAN=${planJson};</script>
+<script>${PRE_JS}</script>
 <link rel="stylesheet" href="hero/hero.css">
 <link rel="stylesheet" href="journey/journey.css">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
+<!-- LIVE: entry preloader (real byte progress, Enter button once the first scenes are ready) -->
+<div id="pre" class="pre live-only" role="region" aria-label="Loading Dr. Sumreen Asim">
+  <div class="pre__in">
+    <svg class="pre__mark" viewBox="0 0 80 64" aria-hidden="true" focusable="false"><defs><g id="pre-wr"><path d="M40 30C44 12 62 2 74 8c6 10-2 24-16 28-8 2-14 0-18-6z"/><path d="M40 34c10-2 22 2 26 12 2 8-6 14-14 12-8-2-12-10-12-24z"/></g></defs><g class="pre__wing"><use href="#pre-wr"/></g><g class="pre__wing"><use href="#pre-wr" transform="translate(80 0) scale(-1 1)"/></g><path class="pre__body" d="M40 22v36"/><path class="pre__ant" d="M40 22c-2-6-6-9-9-10M40 22c2-6 6-9 9-10"/></svg>
+    <p class="pre__name">${NAME}</p>
+    <p class="pre__num" aria-hidden="true"><span id="pre-n">0</span><i>%</i></p>
+    <div class="pre__bar" id="pre-bar" role="progressbar" aria-label="Loading the site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 percent"><span id="pre-fill"></span></div>
+    <p class="pre__msg" id="pre-msg" role="status" aria-live="polite">Loading the journey</p>
+    <button class="pre__enter" id="pre-enter" type="button" aria-hidden="true" tabindex="-1">Enter</button>
+  </div>
+</div>
 <a class="skip live-only" href="#home">Skip the introduction</a>
 
 <!-- LIVE: the Monet painting with Dr. Asim; its butterflies punch through into the journey -->

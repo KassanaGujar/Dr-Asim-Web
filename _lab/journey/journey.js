@@ -36,6 +36,7 @@
   let cw = 0, ch = 0, R = null;
   let variantId = null, useVideo = false, worker = null, ready = false;
   let targetY = 0, shownY = 0, scrollVel = 0, lastT = 0, t0 = performance.now();
+  const snap = { moving: false, coolUntil: 0, lastWheel: -1e9, acc: 0, fresh: false, touch: null, fb: 0 };
   let jumping = null, jumpTarget = null, currentIdx = -1, arrivedIdx = -1;
   let useLive = false, liveRealm = null, liveLoading = new Map();
   let startRealm = 0, frameNo = 0, lastWantSig = '', revealed = false;
@@ -105,7 +106,7 @@
     addEventListener('scroll', () => { targetY = curY(); }, { passive: true });
     addEventListener('resize', () => resize(false));
     ['wheel', 'touchstart', 'keydown'].forEach(t => addEventListener(t, e => {
-      if (jumping && !(e.type === 'keydown' && e.target.closest?.('.timeline'))) { jumping = null; jumpTarget = null; }
+      if (jumping && !snap.moving && !(e.type === 'keydown' && e.target.closest?.('.timeline'))) { jumping = null; jumpTarget = null; }   // a snap move is not interrupted by the momentum of the gesture that started it
     }, { passive: true }));
     if (EMBED) setupEmbed();
     addEventListener('pointermove', e => {
@@ -118,7 +119,7 @@
     $('#top-link').addEventListener('click', e => { e.preventDefault(); jumpToDoc(0, 'Top of the page'); });
 
     window.__preloadExpected = true;
-    window.__journeyAPI = { holdDoc: i => holdY(i) + offY(), loopDoc: () => offY() + totalLen, totalDoc: () => lastTotalDoc, backend: () => backend, live: () => [...liveSet], realms: () => realms.map(r => r.id) };   // test hooks
+    window.__journeyAPI = { moving: () => !!jumping || snap.moving, holdDoc: i => holdY(i) + offY(), loopDoc: () => offY() + totalLen, totalDoc: () => lastTotalDoc, backend: () => backend, live: () => [...liveSet], realms: () => realms.map(r => r.id) };   // test hooks
     window.__journeyReady = () => revealed && (!loaderEl || loaderEl.hidden) && sceneReady(locate(shownY));
     requestAnimationFrame(loop);
     // Which backend carries which realm: LiveWorld (three.js) for every realm that has a built live realm, when the device
@@ -134,6 +135,7 @@
     }
     await gate;
     hideLoader();
+    window.__journeyBootDone = true;                   // the entry preloader (index.html) waits for this: world built, shaders compiled, first scene on screen
   }
 
   /* Pluggable background: window.LiveWorld (three.js, live3d/) when the device passes the capability
@@ -185,7 +187,7 @@
   };
   // embedded: wait until the visitor has started to scroll the hero (or 5 s of quiet after the painting is up)
   function embedTrigger() {
-    if (!EMBED) return Promise.resolve();
+    if (!EMBED || (window.SitePre && window.SitePre.active())) return Promise.resolve();   // behind the entry preloader: build the world now, so the visitor enters a finished scene
     return new Promise(res => {
       const go = () => { removeEventListener('scroll', chk); res(); };
       const chk = () => { if (scrollY > innerHeight * 0.06) go(); };
@@ -409,6 +411,8 @@
   }
 
   async function fetchBytes(url, onChunk) {
+    const pre = window.SitePre && window.SitePre.take(url);           // the entry preloader already streamed (or is streaming) this file: same download, handed over
+    if (pre) { const b = await pre; if (b) { onChunk(b.byteLength); return b; } }
     const res = await fetch(url);
     if (!res.ok) throw new Error(`${res.status} ${url}`);
     if (!res.body) { const b = await res.arrayBuffer(); onChunk(b.byteLength); return b; }
@@ -910,21 +914,21 @@
 
   /* ============================== jumps ============================== */
   // all jumps work in document scroll positions (docY), eased by hand
-  function jumpToDoc(docY, label, i = null, instant = false, done = null) {
+  function jumpToDoc(docY, label, i = null, instant = false, done = null, dur = 0, ease = null) {
     const target = clamp(docY, 0, lastTotalDoc);
     const announce = () => { if (label) $('#live').textContent = label; jumpTarget = null; if (done) done(); };
     jumpTarget = i;
     if (instant || reduced()) { jumping = null; scrollTo(0, target); targetY = shownY = target - offY(); scrollVel = 0; announce(); return; }
     const from = scrollY, dist = target - from;
     if (Math.abs(dist) < 2) { announce(); return; }
-    jumping = { from, dist, dur: clamp(700 + Math.abs(dist) / vh * 200, 900, 3000), t0: performance.now(), announce };
+    jumping = { from, dist, dur: dur || clamp(700 + Math.abs(dist) / vh * 200, 900, 3000), ease, t0: performance.now(), announce };
   }
   function jumpTo(i, y = null, instant = false) { jumpToDoc((y ?? holdY(i)) + offY(), realms[i].label, i, instant); }
 
   function stepJump(now) {
     const j = jumping;
     const t = clamp((now - j.t0) / j.dur, 0, 1);
-    const y = j.from + j.dist * easeInOut(t);
+    const y = j.from + j.dist * (j.ease || easeInOut)(t);
     scrollTo(0, y);
     scrollVel = (y - offY() - shownY) / Math.max(0.001, (now - lastT) / 1000);
     targetY = shownY = y - offY();         // the jump is already eased: no extra smoothing
@@ -1013,6 +1017,75 @@
       else { const i = realms.findIndex(r => r.section === id); if (i >= 0) { e.preventDefault(); jumpTo(i); try { history.replaceState(null, '', '#' + id); } catch {} } }
     });
     initSheet();
+    setupSnap();
+  }
+
+  /* ============================== station snapping ============================== */
+  // Stops: the hero at rest, the hold of each station (text fully shown), and the end of the finale (which loops into the hero).
+  // One gesture (wheel flick, trackpad swipe + its momentum, touch swipe, PageDown / Space / arrow) = exactly one stop. The move is
+  // a fixed-pace eased flight through the normal scroll position (so the progress mapping, frame windows and live world follow as ever).
+  // No snapping with reduced motion, behind the entry preloader, inside the Read-more sheet or any scrollable area.
+  const SNAP_MS = 1800, SNAP_COOL = 400, WHEEL_MIN = 40, TOUCH_MIN = 36, GESTURE_GAP = 110;
+  const snapEase = t => 0.5 - 0.5 * Math.cos(Math.PI * t);
+  const snapActive = () => EMBED && revealed && !wrapping && !reduced() && !(window.SitePre && window.SitePre.active());
+  const snapBusy = (ts = performance.now()) => snap.moving || ts < snap.coolUntil;   // ts: the input event's own time, so a busy main thread cannot make old momentum look like a new gesture
+  const stops = () => [0, ...realms.map((_, i) => holdY(i) + offY()), lastTotalDoc];
+  function snapFree(el) {
+    const dlg = $('#sheet'); if (dlg && dlg.open) return true;
+    for (; el && el.nodeType === 1 && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+      if (/(auto|scroll)/.test(getComputedStyle(el).overflowY) && el.scrollHeight > el.clientHeight + 1) return true;
+    }
+    return false;
+  }
+  function setHash(i) { try { history.replaceState(null, '', i == null ? location.pathname + location.search : '#' + realms[i].section); } catch {} }
+  function snapMove(dir) {
+    const S = stops(), y = scrollY, tol = Math.max(6, vh * 0.012);
+    const near = S.findIndex(s => Math.abs(s - y) < tol);
+    const to = near >= 0 ? S[near + dir] : (dir > 0 ? S.find(s => s > y) : [...S].reverse().find(s => s < y));
+    if (to == null) { if (dir > 0 && y >= lastTotalDoc - 2) wrapToTop(); return; }
+    const k = S.indexOf(to), i = k >= 1 && k <= realms.length ? k - 1 : null;
+    snap.moving = true; clearTimeout(snap.fb);
+    const fin = () => { snap.moving = false; snap.coolUntil = performance.now() + SNAP_COOL; clearTimeout(snap.fb); };
+    snap.fb = setTimeout(fin, SNAP_MS + 1000);
+    if (k === S.length - 1) jumpToDoc(to, 'Back to the start', null, false, () => { fin(); setHash(null); setTimeout(wrapToTop, 350); }, SNAP_MS, snapEase);
+    else jumpToDoc(to, i == null ? 'Top of the page' : realms[i].label, i, false, () => { fin(); setHash(i); }, SNAP_MS, snapEase);
+  }
+  function setupSnap() {
+    addEventListener('wheel', e => {
+      if (!snapActive() || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || snapFree(e.target)) return;
+      e.preventDefault();
+      const now = e.timeStamp, gap = now - snap.lastWheel; snap.lastWheel = now;
+      if (gap > GESTURE_GAP) { snap.acc = 0; snap.fresh = !snapBusy(now); }       // a new gesture; one that begins while moving / cooling down is ignored whole
+      if (!snap.fresh || snapBusy(now)) return;
+      snap.acc += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? vh : 1);
+      if (Math.abs(snap.acc) < WHEEL_MIN) return;
+      const d = Math.sign(snap.acc); snap.acc = 0; snap.fresh = false;         // this gesture (and its inertia) has spent its move
+      snapMove(d);
+    }, { passive: false });
+    addEventListener('touchstart', e => {
+      snap.touch = e.touches.length === 1 && snapActive() && !snapFree(e.target) ? { x: e.touches[0].clientX, y: e.touches[0].clientY, done: false } : null;
+    }, { passive: true });
+    addEventListener('touchmove', e => {
+      const t = snap.touch; if (!t || !snapActive()) return;
+      if (e.cancelable) e.preventDefault();
+      if (t.done || snapBusy(e.timeStamp)) return;
+      const dy = t.y - e.touches[0].clientY, dx = t.x - e.touches[0].clientX;
+      if (Math.abs(dy) > TOUCH_MIN && Math.abs(dy) > Math.abs(dx)) { t.done = true; snapMove(Math.sign(dy)); }
+    }, { passive: false });
+    ['touchend', 'touchcancel'].forEach(n => addEventListener(n, () => { snap.touch = null; }, { passive: true }));
+    addEventListener('keydown', e => {
+      if (!snapActive() || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.target.closest && e.target.closest('button,a,input,textarea,select,dialog,summary,[contenteditable]')) return;
+      const dir = e.key === 'PageDown' || e.key === 'ArrowDown' || (e.key === ' ' && !e.shiftKey) ? 1 : e.key === 'PageUp' || e.key === 'ArrowUp' || (e.key === ' ' && e.shiftKey) ? -1 : 0;
+      if (!dir) return;
+      e.preventDefault();
+      if (!e.repeat && !snapBusy(e.timeStamp)) snapMove(dir);
+    });
+    addEventListener('hashchange', () => {
+      if (snap.moving) return;
+      const id = location.hash.slice(1), i = realms.findIndex(r => r.section === id);
+      if (i >= 0) jumpTo(i); else if (!id) jumpToDoc(0, 'Top of the page');
+    });
   }
 
   function updateUi(st, y, now) {

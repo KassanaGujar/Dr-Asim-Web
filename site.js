@@ -14,6 +14,7 @@
     });
   }
   load('hero/hero.js').then(function () { return window.HeroIntro && window.HeroIntro.ready; }).catch(function () {}).then(function () {
+    if (window.SitePre && window.SitePre.active()) return;   // behind the entry preloader: start the journey right away
     return new Promise(function (r) { 'requestIdleCallback' in window ? requestIdleCallback(r, { timeout: 1200 }) : setTimeout(r, 300); });
   }).then(function () {
     return Promise.all([load('journey/gl.js'), load('journey/butterflies.js', true), load('journey/journey.js')]);

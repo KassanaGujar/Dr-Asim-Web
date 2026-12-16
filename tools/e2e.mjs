@@ -57,6 +57,8 @@ try {
     await ev(`document.querySelector('#st-leadership').scrollIntoView()`); await sleep(1200); await shot('static_leadership');
   } else {
     for (let k = 0; k < 600 && !(await ev('!!window.__heroReady')); k++) await sleep(100);
+    // the entry preloader: wait for the Enter button (real readiness), press it, then walk the site
+    if (await ev('!!window.__preload')) { for (let k = 0; k < 2400 && !(await ev('__preload.canEnter')); k++) await sleep(100); await shot('pre_enter'); R.enterBtnMs = await ev('Math.round(__preload.t.enterBtn)'); await ev("document.getElementById('pre-enter').click()"); for (let k = 0; k < 100 && !(await ev('__preload.entered')); k++) await sleep(100); await sleep(1200); }
     R.heroReadyMs = await ev('Math.round(__T.hero||0)'); R.fcpMs = await ev('Math.round(__T.fcp||0)');
     await sleep(500); await shot('00_hero');
     if (process.env.MODE === 'perf') {
