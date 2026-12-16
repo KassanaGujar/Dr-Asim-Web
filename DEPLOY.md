@@ -26,7 +26,7 @@ The contact e-mail lives in `_lab/journey/journey.json` (`contact`) and flows in
 Vercel compresses text types (html, css, js, json) by itself. Check after the first deploy (`curl -sI -H "accept-encoding: br" <url>/journey/live3d/dist/lavender/<file>.glb`) that `.glb`/`.bin` come back with a `content-encoding`; if not, they are sent raw (~4.5 MB glb for lavender instead of 0.66 MB) and the live3d owner should switch them to a gzip + `DecompressionStream` or meshopt path.
 
 ## 4. Caching (vercel.json)
-- immutable 1 year: `journey/frames/**/*.ivf|webp` (the player appends `?v=<version>` from `journey/journey.json`), `live3d/dist/**/<name>.<8 hex>.<ext>` (content-hashed)
+- 1 day + stale-while-revalidate: `journey/frames/**` (the player also appends `?v=<version>` from `journey/journey.json`); manifests revalidate every time. Immutable 1 year: `live3d/dist/**/<name>.<8 hex>.<ext>` (content-hashed); `realm.json` revalidates. Patterns use Vercel path syntax (no regex lookarounds or `(?:` groups, which Vercel rejects).
 - revalidate every time: html, `journey.json`, all `manifest.json`/`live.json`, `live3d/realms.json`, `dist/*/realm.json`, `sw.js`, `site.js/css`, hero/journey scripts
 - one day / one week: hero images, three.js vendor files, favicon, og image
 - security: `nosniff`, strict referrer policy, `X-Frame-Options`, `Permissions-Policy`.
