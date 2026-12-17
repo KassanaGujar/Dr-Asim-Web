@@ -36,7 +36,7 @@
   let cw = 0, ch = 0, R = null;
   let variantId = null, useVideo = false, worker = null, ready = false;
   let targetY = 0, shownY = 0, scrollVel = 0, lastT = 0, t0 = performance.now();
-  const snap = { moving: false, coolUntil: 0, lastWheel: -1e9, acc: 0, fresh: false, touch: null, fb: 0 };
+  const snap = { pos: 0, spring: null, coast: null, touch: null, idle: 0 };
   let jumping = null, jumpTarget = null, currentIdx = -1, arrivedIdx = -1;
   let useLive = false, liveRealm = null, liveLoading = new Map();
   let startRealm = 0, frameNo = 0, lastWantSig = '', revealed = false;
@@ -106,7 +106,7 @@
     addEventListener('scroll', () => { targetY = curY(); }, { passive: true });
     addEventListener('resize', () => resize(false));
     ['wheel', 'touchstart', 'keydown'].forEach(t => addEventListener(t, e => {
-      if (jumping && !snap.moving && !(e.type === 'keydown' && e.target.closest?.('.timeline'))) { jumping = null; jumpTarget = null; }   // a snap move is not interrupted by the momentum of the gesture that started it
+      if (jumping && !(e.type === 'keydown' && e.target.closest?.('.timeline'))) { jumping = null; jumpTarget = null; }   // a snap move is not interrupted by the momentum of the gesture that started it
     }, { passive: true }));
     if (EMBED) setupEmbed();
     addEventListener('pointermove', e => {
@@ -119,7 +119,7 @@
     $('#top-link').addEventListener('click', e => { e.preventDefault(); jumpToDoc(0, 'Top of the page'); });
 
     window.__preloadExpected = true;
-    window.__journeyAPI = { moving: () => !!jumping || snap.moving, holdDoc: i => holdY(i) + offY(), loopDoc: () => offY() + totalLen, totalDoc: () => lastTotalDoc, backend: () => backend, live: () => [...liveSet], realms: () => realms.map(r => r.id) };   // test hooks
+    window.__journeyAPI = { moving: () => !!jumping || !!snap.spring || !!snap.coast, holdDoc: i => holdY(i) + offY(), loopDoc: () => offY() + totalLen, totalDoc: () => lastTotalDoc, backend: () => backend, live: () => [...liveSet], realms: () => realms.map(r => r.id) };   // test hooks
     window.__journeyReady = () => revealed && (!loaderEl || loaderEl.hidden) && sceneReady(locate(shownY));
     requestAnimationFrame(loop);
     // Which backend carries which realm: LiveWorld (three.js) for every realm that has a built live realm, when the device
@@ -949,6 +949,7 @@
     requestAnimationFrame(loop);
     const dtMs = lastT ? Math.min(64, now - lastT) : 16.7;
     const dt = dtMs / 1000;
+    snapStep(now, dt);
     if (jumping) stepJump(now);
     else if (reduced()) { shownY = targetY; scrollVel = 0; }
     else damp(dt);
@@ -1020,16 +1021,33 @@
     setupSnap();
   }
 
-  /* ============================== station snapping ============================== */
-  // Stops: the hero at rest, the hold of each station (text fully shown), and the end of the finale (which loops into the hero).
-  // One gesture (wheel flick, trackpad swipe + its momentum, touch swipe, PageDown / Space / arrow) = exactly one stop. The move is
-  // a fixed-pace eased flight through the normal scroll position (so the progress mapping, frame windows and live world follow as ever).
-  // No snapping with reduced motion, behind the entry preloader, inside the Read-more sheet or any scrollable area.
-  const SNAP_MS = 1800, SNAP_COOL = 400, WHEEL_MIN = 40, TOUCH_MIN = 36, GESTURE_GAP = 110;
+  /* ============================== free scroll with syrup stops + rubber band ============================== */
+  // The visitor scrolls at their own pace; wheel / trackpad / touch drive the page scroll position through a gain that drops near each
+  // stop (hero rest, each station's hold, the loop end): "syrup". Arriving at a stop eases in the same way. When input ends inside a stop's
+  // zone but off the stop, a critically damped spring returns to it ("rubber band"); past the zone edge the position stays where it was left.
+  // Keys glide to the next / previous stop. No snapping with reduced motion, behind the entry preloader, inside the Read-more sheet or any
+  // scrollable area; without JS nothing here exists, so the page scrolls natively.
+  const SYRUP_K = 2.8;            // input needed to leave / enter a stop, as a multiple of normal (gain at the stop = 1 / SYRUP_K)
+  const SYRUP_ZONE_VH = 0.45;     // half-width of a stop's zone, in viewport heights; the damping fades smoothly to none at its edge
+  const SPRING_OMEGA = 9;         // rad/s of the spring back (critically damped, no overshoot): at rest in about 0.6 s
+  const WHEEL_IDLE_MS = 140;      // wheel silence that counts as "input stopped"
+  const INERTIA_TAU = 0.35;       // s, decay of the touch release momentum (native-like); it runs through the syrup
+  const KEY_GLIDE_MS = 900;       // PageDown / PageUp / Space / arrows: eased glide to the next / previous stop
   const snapEase = t => 0.5 - 0.5 * Math.cos(Math.PI * t);
   const snapActive = () => EMBED && revealed && !wrapping && !reduced() && !(window.SitePre && window.SitePre.active());
-  const snapBusy = (ts = performance.now()) => snap.moving || ts < snap.coolUntil;   // ts: the input event's own time, so a busy main thread cannot make old momentum look like a new gesture
   const stops = () => [0, ...realms.map((_, i) => holdY(i) + offY()), lastTotalDoc];
+  const zonePx = () => vh * SYRUP_ZONE_VH;
+  function nearestStop(y) {
+    let s = 0, d = Infinity;
+    for (const x of stops()) { const q = Math.abs(x - y); if (q < d) { d = q; s = x; } }
+    return { s, d };
+  }
+  function syrupGain(y) {
+    const Z = zonePx(), d = nearestStop(y).d;
+    if (d >= Z) return 1;
+    const t = 1 - d / Z, w = t * t * (3 - 2 * t);
+    return 1 / (1 + (SYRUP_K - 1) * w);
+  }
   function snapFree(el) {
     const dlg = $('#sheet'); if (dlg && dlg.open) return true;
     for (; el && el.nodeType === 1 && el !== document.body && el !== document.documentElement; el = el.parentElement) {
@@ -1038,51 +1056,84 @@
     return false;
   }
   function setHash(i) { try { history.replaceState(null, '', i == null ? location.pathname + location.search : '#' + realms[i].section); } catch {} }
-  function snapMove(dir) {
+  // our own float position; re-read the page whenever something else (scrollbar, jump, wrap, hash) moved it
+  function applyInput(px) {
+    if (Math.abs(scrollY - snap.pos) > 2) snap.pos = scrollY;
+    snap.spring = null;
+    snap.pos = clamp(snap.pos + px * syrupGain(snap.pos), 0, lastTotalDoc);
+    scrollTo(0, snap.pos);
+  }
+  function settle() {              // input has ended: rubber band back to the stop when inside its zone
+    if (!snapActive() || jumping || snap.touch) return;
+    if (Math.abs(scrollY - snap.pos) > 2) snap.pos = scrollY;
+    const { s, d } = nearestStop(snap.pos);
+    if (d > 0.5 && d < zonePx()) snap.spring = { s, x0: snap.pos - s, t0: performance.now() };
+  }
+  function snapStep(now, dt) {
+    if (jumping) { snap.spring = null; snap.coast = null; return; }
+    const sp = snap.spring;
+    if (sp) {
+      const t = (now - sp.t0) / 1000, x = sp.x0 * (1 + SPRING_OMEGA * t) * Math.exp(-SPRING_OMEGA * t);
+      if (Math.abs(x) < 0.4) { snap.pos = sp.s; snap.spring = null; } else snap.pos = sp.s + x;
+      scrollTo(0, snap.pos);
+      return;
+    }
+    const c = snap.coast;
+    if (c) {
+      c.v *= Math.exp(-dt / INERTIA_TAU);
+      const before = snap.pos; applyInput(c.v * dt);
+      if (Math.abs(c.v) < 25 || snap.pos === before) { snap.coast = null; settle(); }
+    }
+  }
+  function snapMove(dir) {         // keys: one eased glide to the next / previous stop
     const S = stops(), y = scrollY, tol = Math.max(6, vh * 0.012);
     const near = S.findIndex(s => Math.abs(s - y) < tol);
     const to = near >= 0 ? S[near + dir] : (dir > 0 ? S.find(s => s > y) : [...S].reverse().find(s => s < y));
     if (to == null) { if (dir > 0 && y >= lastTotalDoc - 2) wrapToTop(); return; }
     const k = S.indexOf(to), i = k >= 1 && k <= realms.length ? k - 1 : null;
-    snap.moving = true; clearTimeout(snap.fb);
-    const fin = () => { snap.moving = false; snap.coolUntil = performance.now() + SNAP_COOL; clearTimeout(snap.fb); };
-    snap.fb = setTimeout(fin, SNAP_MS + 1000);
-    if (k === S.length - 1) jumpToDoc(to, 'Back to the start', null, false, () => { fin(); setHash(null); setTimeout(wrapToTop, 350); }, SNAP_MS, snapEase);
-    else jumpToDoc(to, i == null ? 'Top of the page' : realms[i].label, i, false, () => { fin(); setHash(i); }, SNAP_MS, snapEase);
+    if (k === S.length - 1) jumpToDoc(to, 'Back to the start', null, false, () => { setHash(null); setTimeout(wrapToTop, 350); }, KEY_GLIDE_MS, snapEase);
+    else jumpToDoc(to, i == null ? 'Top of the page' : realms[i].label, i, false, () => setHash(i), KEY_GLIDE_MS, snapEase);
   }
   function setupSnap() {
     addEventListener('wheel', e => {
       if (!snapActive() || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || snapFree(e.target)) return;
       e.preventDefault();
-      const now = e.timeStamp, gap = now - snap.lastWheel; snap.lastWheel = now;
-      if (gap > GESTURE_GAP) { snap.acc = 0; snap.fresh = !snapBusy(now); }       // a new gesture; one that begins while moving / cooling down is ignored whole
-      if (!snap.fresh || snapBusy(now)) return;
-      snap.acc += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? vh : 1);
-      if (Math.abs(snap.acc) < WHEEL_MIN) return;
-      const d = Math.sign(snap.acc); snap.acc = 0; snap.fresh = false;         // this gesture (and its inertia) has spent its move
-      snapMove(d);
+      snap.coast = null;
+      applyInput(e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? vh : 1));
+      clearTimeout(snap.idle); snap.idle = setTimeout(settle, WHEEL_IDLE_MS);
     }, { passive: false });
+    // touch: our own finger-follow through the same syrup, then release momentum that decays like native
     addEventListener('touchstart', e => {
-      snap.touch = e.touches.length === 1 && snapActive() && !snapFree(e.target) ? { x: e.touches[0].clientX, y: e.touches[0].clientY, done: false } : null;
+      snap.spring = null; snap.coast = null;
+      snap.touch = e.touches.length === 1 && snapActive() && !snapFree(e.target) ? { x: e.touches[0].clientX, y: e.touches[0].clientY, ly: e.touches[0].clientY, axis: 0, smp: [[e.timeStamp, e.touches[0].clientY]] } : null;
     }, { passive: true });
     addEventListener('touchmove', e => {
-      const t = snap.touch; if (!t || !snapActive()) return;
+      const t = snap.touch; if (!t) return;
+      if (e.touches.length > 1) { snap.touch = null; return; }             // pinch: leave it to the browser
+      const y = e.touches[0].clientY, x = e.touches[0].clientX;
+      if (!t.axis) { if (Math.hypot(x - t.x, y - t.y) < 8) return; t.axis = Math.abs(y - t.y) >= Math.abs(x - t.x) ? 1 : 2; }
+      if (t.axis !== 1 || !snapActive()) return;
       if (e.cancelable) e.preventDefault();
-      if (t.done || snapBusy(e.timeStamp)) return;
-      const dy = t.y - e.touches[0].clientY, dx = t.x - e.touches[0].clientX;
-      if (Math.abs(dy) > TOUCH_MIN && Math.abs(dy) > Math.abs(dx)) { t.done = true; snapMove(Math.sign(dy)); }
+      applyInput(t.ly - y); t.ly = y;
+      t.smp.push([e.timeStamp, y]); while (t.smp.length > 2 && e.timeStamp - t.smp[0][0] > 100) t.smp.shift();
     }, { passive: false });
-    ['touchend', 'touchcancel'].forEach(n => addEventListener(n, () => { snap.touch = null; }, { passive: true }));
+    const end = e => {
+      const t = snap.touch; snap.touch = null;
+      if (!t || t.axis !== 1) return;
+      const a = t.smp[0], b = t.smp[t.smp.length - 1], dtm = (b[0] - a[0]) / 1000;
+      const v = dtm > 0.005 && e.timeStamp - b[0] < 80 ? (a[1] - b[1]) / dtm : 0;
+      if (Math.abs(v) > 120) snap.coast = { v }; else settle();
+    };
+    addEventListener('touchend', end, { passive: true }); addEventListener('touchcancel', end, { passive: true });
     addEventListener('keydown', e => {
       if (!snapActive() || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.target.closest && e.target.closest('button,a,input,textarea,select,dialog,summary,[contenteditable]')) return;
       const dir = e.key === 'PageDown' || e.key === 'ArrowDown' || (e.key === ' ' && !e.shiftKey) ? 1 : e.key === 'PageUp' || e.key === 'ArrowUp' || (e.key === ' ' && e.shiftKey) ? -1 : 0;
       if (!dir) return;
       e.preventDefault();
-      if (!e.repeat && !snapBusy(e.timeStamp)) snapMove(dir);
+      if (!e.repeat && !jumping) snapMove(dir);
     });
     addEventListener('hashchange', () => {
-      if (snap.moving) return;
       const id = location.hash.slice(1), i = realms.findIndex(r => r.section === id);
       if (i >= 0) jumpTo(i); else if (!id) jumpToDoc(0, 'Top of the page');
     });
