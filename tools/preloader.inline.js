@@ -11,7 +11,9 @@
   var D = document.documentElement, P = window.__SITE_PLAN, Q = location.search;
   var has = function (k) { return new RegExp('[?&]' + k + '(=|&|$)').test(Q); };
   if (!P || !D.classList.contains('live')) return;
-  if (has('nopre')) { D.classList.add('nopre'); D.classList.remove('pre-lock'); return; }
+  var resumed = false;   // journey.js reloads the page when a phone is rotated (other plate set): no preloader again, the files are cached
+  try { var rs = JSON.parse(sessionStorage.getItem('journey:resume') || 'null'); resumed = !!(rs && Date.now() - rs.t < 20000); } catch (e) {}
+  if (has('nopre') || resumed) { D.classList.add('nopre'); D.classList.remove('pre-lock'); return; }
   var abs = function (r) { return new URL(r, document.baseURI).href; };
   var now = function () { return performance.now(); };
   var PORT = innerWidth / innerHeight < 0.8;

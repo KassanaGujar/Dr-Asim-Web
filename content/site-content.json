@@ -59,7 +59,7 @@
         "title": "At a glance",
         "items": [
           {
-            "value": "45",
+            "value": "47",
             "label": "publications"
           },
           {
@@ -751,7 +751,7 @@
           }
         ]
       },
-      "intro": "45 articles, chapters, books, and proceedings, cited 293 times according to Google Scholar.",
+      "intro": "47 articles, chapters, books, and proceedings, cited 293 times according to Google Scholar.",
       "most_cited": {
         "title": "Most cited",
         "items": [

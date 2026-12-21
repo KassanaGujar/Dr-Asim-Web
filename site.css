@@ -66,7 +66,7 @@ html.live body { overflow-x: hidden; }
 .st-nav a:hover { background: rgba(246,241,230,.14); border-color: var(--ink); }
 .st-nav a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .st { position: relative; border-top: 1px solid rgba(255,255,255,.08); }
-.st figure { margin: 0; position: relative; aspect-ratio: 21 / 9; max-height: 58vh; overflow: hidden; }
+.st figure { margin: 0; position: relative; width: 100%; aspect-ratio: 21 / 9; max-height: 58vh; overflow: hidden; }   /* width set, so the height cap crops instead of shrinking the picture */
 .st figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .st figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #0b0c0e 0%, rgba(11,12,14,0) 45%); }
 .st figcaption { position: absolute; z-index: 1; left: clamp(1.25rem, 6vw, 5rem); bottom: 1rem; font: 600 .72rem/1.2 var(--ui); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); }
@@ -99,8 +99,12 @@ html.live body { overflow-x: hidden; }
 .toc__num { font-size: .68rem; letter-spacing: .1em; color: var(--ink-faint); font-variant-numeric: tabular-nums; flex: none; }
 .toc__sub { margin: .5rem .85rem .2rem; padding-top: .7rem; border-top: 1px solid rgba(246, 241, 230, .14); font: 600 .66rem/1 var(--ui); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-faint); }
 .mark { left: calc(var(--gutter, 20px) + 14.5rem); top: clamp(22px, 3.4vh, 34px); }
-@media (max-width: 760px) { .toc { top: 8px; left: 12px; } .toc__btn { min-height: 40px; } .toc__menu { max-height: calc(100dvh - 70px); } .mark { left: var(--gutter, 20px); top: 58px; } .mark a { font-size: 1rem; } }
+@media (max-width: 760px) { .toc { top: 8px; left: 12px; } .toc__btn { min-height: 44px; } .toc__menu { max-height: calc(100dvh - 70px); } .mark { left: var(--gutter, 20px); top: 58px; } .mark a { font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) { .toc__icon i { transition: none; } }
+@media (max-aspect-ratio: 4/5) { #hero-layer .hero-text { top: max(72px, 8vh); } }   /* phone hero: the name starts below the Table of Contents button */
+.gallery a { display: block; border-radius: inherit; }
+.gallery a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) { .gallery a img { transition: opacity .2s; } .gallery a:hover img { opacity: .85; } }
 
 /* ---------- restored content: drop-downs, lists, gallery, publications ---------- */
 .doc .fold { margin: 1.1rem 0; border-top: 1px solid rgba(246, 241, 230, .16); max-width: 38rem; }

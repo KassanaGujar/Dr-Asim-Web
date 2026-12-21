@@ -1,4 +1,4 @@
-/* Service worker for the lab pages (scope: /_lab/). Repeat visits: no network for anything heavy.
+/* Service worker for the site (scope: /, registered by sw-register.js). Repeat visits: no network for anything heavy.
    - heavy / immutable assets (frames, live realm dist files, vendor three.js, images, glb, bin, video, fonts, hashed names): cache-first
    - html, css, js, json configs: stale-while-revalidate (instant, refreshed in the background)
    - live3d/realms.json + dist/<id>/realm.json: network first (a rebuild must never be paired with an old manifest); the loader reads realm.<hash>.json (immutable)

@@ -16,7 +16,18 @@ const person = content.person, email = jcfg.contact && jcfg.contact.email;
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const p = (t, cls) => t ? `<p${cls ? ` class="${cls}"` : ''}>${esc(t)}</p>` : '';
-const a = l => l && l.url ? `<a href="${esc(l.url)}" rel="noopener" target="_blank">${esc(l.text)}</a>` : '';
+// a link whose text is a bare URL or the generic "Link" gets a readable name from its host (the URL stays the same)
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+const label = l => {
+  const t = (l.text || '').trim();
+  if (t && t !== 'Link' && !/^https?:\/\//.test(t)) return t;
+  const h = host(l.url);
+  if (h === 'doi.org') return 'Read the article';
+  if (/(^|\.)amazon\./.test(h)) return 'View on Amazon';
+  if (/(^|\.)walmart\./.test(h)) return 'View at Walmart';
+  return 'Visit ' + h;
+};
+const a = l => l && l.url ? `<a href="${esc(l.url)}" rel="noopener" target="_blank">${esc(label(l))}</a>` : '';
 const links = ls => { const x = (ls || []).filter(l => l.url).map(a); return x.length ? `<p class="links">${x.join('')}</p>` : ''; };
 const blocks = bs => (bs || []).map(b => `<h3>${esc(b.title)}</h3>${(b.paragraphs || []).map(t => p(t)).join('')}`).join('');
 const items = (xs, f) => xs && xs.length ? `<ul class="items">${xs.map(f).join('')}</ul>` : '';
@@ -42,7 +53,7 @@ const pubItem = it => {
 const CL = S.publications.complete_list;
 const pubsPage = () => page('publications', S.publications.title, `<h3>${esc(S.publications.title)}</h3>${p(S.publications.intro, 'lede')}
 <h4>${esc(S.publications.selected_title)}</h4>${items(S.publications.selected, x =>
-    `<li><strong>${esc(x.title)}</strong><span class="meta">${esc(x.year)}</span>${p(x.summary)}<p class="cite">${cite(x.citation)}</p>${links(x.links)}</li>`)}
+    `<li><strong>${esc(x.title)}</strong><span class="meta">${esc(x.year)}</span>${p(x.summary)}<p class="cite">${cite(x.citation)}</p>${links((x.links || []).filter(l => !String(x.citation).includes(l.url)))}</li>`)}
 ${det(S.publications.most_cited.title, `<ul class="cited">${S.publications.most_cited.items.map(m => `<li><b>${m.citations}<small>citations</small></b><span>${esc(m.title)}</span><em>${esc(m.venue)}</em></li>`).join('')}</ul>`)}
 <h4>${esc(CL.title)}</h4>
 <div class="pubsearch"><label>${esc(CL.search_label)}<input type="search" data-pubsearch autocomplete="off" placeholder="Search"></label><p class="count" data-pubcount aria-live="polite"></p></div>
@@ -63,7 +74,7 @@ const DOC = {
   home: () => `<h2>${esc(S.home.hero.headline)}</h2>${S.home.hero.paragraphs.map((t, i) => p(t, i === 0 ? 'lede' : '')).join('')}
 <h3>${esc(S.home.long_about.title)}</h3>${S.home.long_about.paragraphs.map(t => p(t)).join('')}
 ${det(S.home.at_a_glance.title, `<ul class="ledger">${S.home.at_a_glance.items.map(x => `<li><b>${esc(x.value)}</b><span>${esc(x.label)}</span></li>`).join('')}</ul>`)}
-${det(S.home.gallery.title, `<div class="gallery">${S.home.gallery.items.map(g => `<figure><img src="${esc(g.src)}" width="${g.width}" height="${g.height}" alt="${esc(g.alt)}" loading="lazy" decoding="async"><figcaption>${esc(g.caption)}</figcaption></figure>`).join('')}</div>`)}`,
+${det(S.home.gallery.title, `<div class="gallery">${S.home.gallery.items.map(g => `<figure><a href="${esc(g.src)}" target="_blank" rel="noopener" aria-label="Open the full photo: ${esc(g.alt)}"><img src="${esc(g.src)}" width="${g.width}" height="${g.height}" alt="${esc(g.alt)}" loading="lazy" decoding="async"></a><figcaption>${esc(g.caption)}</figcaption></figure>`).join('')}</div>`)}`,
 
   teaching: () => `<h2>${esc(S.teaching.title)}</h2>${p(S.teaching.intro, 'lede')}${blocks(S.teaching.blocks)}
 ${det(S.teaching.areas_of_focus.title, `<ul class="plain">${S.teaching.areas_of_focus.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}
@@ -190,6 +201,8 @@ const html = `<!doctype html>
 <meta name="theme-color" content="#0b0c0e">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- seo:begin (tools/set-domain.mjs <domain> rewrites this block with absolute URLs once the custom domain is known; relative values work on any domain) -->
 <link rel="canonical" href="/">
 <meta property="og:type" content="website">

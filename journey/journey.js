@@ -28,6 +28,8 @@
   const TEXT_FADE = 0.045;
   const SMOOTH_S = 0.12;                                 // scroll smoothing time (critically damped)
   const PORTRAIT = innerWidth / innerHeight < 0.8;
+  let resumeAt = null;                                   // set when the page reloaded itself after a rotation (see resize)
+  try { const r = JSON.parse(sessionStorage.getItem('journey:resume') || 'null'); sessionStorage.removeItem('journey:resume'); if (r && Date.now() - r.t < 20000) resumeAt = Number(r.f) || 0; } catch {}
   const LOWEND = PORTRAIT || (matchMedia('(pointer: coarse)').matches && Math.min(innerWidth, innerHeight) < 820) || params.has('phone');
   const PROXY_W = LOWEND ? 288 : 512;                    // low-res stand-ins kept for every realm
 
@@ -101,6 +103,8 @@
         scrollTo(0, y + offY());
       } else if (who === 'loop') scrollTo(0, offY() + totalLen + loopPx() * clamp(Number(pp), 0, 1));
       else if (who === 'hero') scrollTo(0, offY() * clamp(Number(pp), 0, 1));
+    } else if (resumeAt != null) {
+      scrollTo(0, resumeAt * lastTotalDoc);
     } else if (location.hash) {
       const i = items.findIndex(r => r.section === location.hash.slice(1));
       if (i >= 0) scrollTo(0, holdY(i) + offY());
@@ -490,7 +494,10 @@
     if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
     R.resize(cw, ch);
     sizeOverlay();
-    if (revealed && (innerWidth / innerHeight < 0.8) !== PORTRAIT) location.reload();    // other plate variant
+    if (revealed && (innerWidth / innerHeight < 0.8) !== PORTRAIT) {    // other plate variant: reload, but keep the place and skip the preloader
+      try { sessionStorage.setItem('journey:resume', JSON.stringify({ f: lastTotalDoc > 0 ? scrollY / lastTotalDoc : 0, t: Date.now() })); } catch {}
+      location.reload();
+    }
   }
 
   function tearPx() { return cfg.transitionVh * vh / 100; }
@@ -836,12 +843,19 @@
      drops list items, then the list, then shrinks its type (classes in journey.css). The full text is always in the sheet. */
   function fitPanels() {
     const cs = getComputedStyle(document.documentElement);
-    const bar = parseFloat(cs.getPropertyValue('--bar-h')) || 92, top = innerWidth > 760 ? (parseFloat(cs.getPropertyValue('--panel-top')) || 72) : 64;
+    const bar = parseFloat(cs.getPropertyValue('--bar-h')) || 92, top = innerWidth > 760 ? (parseFloat(cs.getPropertyValue('--panel-top')) || 72) : (innerHeight <= 500 ? 58 : 64);
     const room = innerHeight - bar - top - 24;
     items.forEach(r => {
       const p = r.panel; if (!p) return;
       p.classList.remove('fit-1', 'fit-2', 'fit-3');
+      const body = p.querySelector('.panel__body');
+      if (body) { body.classList.remove('is-clamped'); body.style.webkitLineClamp = ''; }
       for (const c of ['fit-1', 'fit-2', 'fit-3']) { if (p.offsetHeight <= room) break; p.classList.add(c); }
+      if (body && p.offsetHeight > room) {          // still too tall (a phone turned sideways): cut the intro to the lines that fit
+        const lh = parseFloat(getComputedStyle(body).lineHeight) || 22;
+        const lines = Math.max(2, Math.floor((body.offsetHeight - (p.offsetHeight - room)) / lh));
+        body.classList.add('is-clamped'); body.style.webkitLineClamp = String(lines);
+      }
     });
   }
 
@@ -1074,7 +1088,7 @@
     wrapping = true; jumping = null; jumpTarget = null;
     const de = document.documentElement;
     de.style.overflowY = 'hidden';                            // swallow the rest of the wheel / touch momentum
-    scrollTo(0, 0); targetY = shownY = curY(); scrollVel = 0;
+    scrollTo(0, 0); targetY = shownY = curY(); scrollVel = 0; setHash(null);
     if (useLive) { try { window.LiveWorld.setProgress(realms[0].id, 0, true); } catch {} }
     $('#live').textContent = 'Back at the start';
     setTimeout(() => { de.style.overflowY = ''; wrapping = false; }, 900);

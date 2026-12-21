@@ -36,6 +36,7 @@ body { margin: 0; color: var(--ink); font-family: var(--text); -webkit-font-smoo
 
 .mark { position: fixed; top: clamp(16px, 3vh, 28px); left: var(--gutter); z-index: 5; }
 .mark a {
+  display: inline-block; padding: .8rem 0; margin: -.8rem 0;   /* a 44px tap target without moving the name */
   font-family: var(--display); font-size: 1.15rem; letter-spacing: .01em; color: var(--ink);
   text-decoration: none; text-shadow: 0 1px 12px rgba(0, 0, 0, .45);
 }
@@ -94,6 +95,18 @@ body.is-loading { overflow: hidden; }
 .panel.fit-3 .panel__title { font-size: clamp(1.9rem, 3.4vw, 3rem); }
 .panel.fit-3 .panel__kicker { margin-bottom: .7rem; }
 .panel.fit-3 .panel__body { font-size: .95rem; line-height: 1.55; }
+.panel.fit-2 .panel__mail, .panel.fit-2 .panel__eyebrow { display: none; }
+.panel.fit-3 .panel__links, .panel.fit-3 .panel__again { display: none; }   /* Scholar / ORCID and the email are also in Read more; the timeline dots lead back to the start */
+.panel__body.is-clamped { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }   /* last resort on very short screens: the full text is in Read more */
+@media (max-height: 500px) {   /* phones turned sideways */
+  :root { --panel-top: 60px; }
+  .panel__kicker { margin-bottom: .5rem; }
+  .panel__title { font-size: clamp(1.5rem, 3.6vw, 2.1rem); margin-bottom: .55rem; }
+  .panel__body { font-size: .9rem; line-height: 1.5; }
+  .panel__actions { margin-top: .7rem; }
+  .panel__links { margin-top: .6rem; }
+}
+@media (min-width: 761px) and (max-height: 500px) { .panel { width: min(36rem, 52vw); } }
 .panel[data-side="right"] { left: auto; right: var(--gutter); }
 .panel.is-live { pointer-events: auto; }
 .panel__kicker {
@@ -114,9 +127,9 @@ body.is-loading { overflow: hidden; }
 .panel__links { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
 .panel__links a {
   color: var(--ink); font: 600 .78rem/1 var(--ui); letter-spacing: .16em; text-transform: uppercase;
-  text-decoration: none; padding: .55rem 0; border-bottom: 1px solid rgba(246, 241, 230, .5);
+  text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0; box-shadow: inset 0 -1px rgba(246, 241, 230, .5);
 }
-.panel__links a:hover { border-bottom-color: var(--ink); }
+.panel__links a:hover { box-shadow: inset 0 -1px var(--ink); }
 .panel__links a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .panel__note { margin: 1.1rem 0 0; font: italic .9rem/1.5 var(--text); color: var(--ink-faint); }
 
@@ -163,6 +176,7 @@ body.is-loading { overflow: hidden; }
 .station[data-dot="half"] .station__dot { background: linear-gradient(90deg, var(--wing) 0 50%, var(--half) 50%); }
 .station[data-tbd] .station__dot { background: transparent; box-shadow: 0 0 0 3px rgba(var(--night), .9), inset 0 0 0 1.5px var(--wing); }
 .station__label { display: flex; gap: .55em; align-items: baseline; white-space: nowrap; font-size: .78rem; letter-spacing: .06em; color: var(--ink-faint); transition: color .3s; }
+@media (min-width: 761px) and (max-width: 1200px) { .station__label { font-size: .7rem; letter-spacing: .02em; } .station__num { display: none; } }   /* narrow laptops: names only, so neighbours never touch */
 .station__num { font-size: .66rem; font-variant-numeric: tabular-nums; letter-spacing: .1em; opacity: .75; }
 .station__btn:hover .station__label { color: var(--ink-soft); }
 .station__btn:hover .station__dot { transform: scale(1.15); }
@@ -201,7 +215,7 @@ body.is-loading { overflow: hidden; }
   .panel__list { gap: .6rem; margin-top: 1rem; }
   .panel__list li { font-size: .9rem; }
   .scrim, .scrim[data-side="right"] {
-    background: linear-gradient(0deg, rgba(var(--night), .86) 0%, rgba(var(--night), .7) 38%, rgba(var(--night), .25) 62%, rgba(var(--night), 0) 78%);
+    background: linear-gradient(0deg, rgba(var(--night), .86) 0%, rgba(var(--night), .72) 42%, rgba(var(--night), .42) 64%, rgba(var(--night), 0) 84%);
   }
   .badge { font-size: .58rem; padding: 4px 7px; }
 }
@@ -235,7 +249,7 @@ html.chrome-off .timeline, html.chrome-off .mark, html.chrome-off .panel { visib
 .btn--solid:hover { background: #fff; color: #000; }
 .panel__actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.5rem 0 0; }
 .panel__mail { margin: .9rem 0 0; font: 500 .95rem/1.3 var(--ui); letter-spacing: .02em; color: var(--ink-soft); user-select: all; }
-.panel__again { display: inline-block; margin-top: 1.1rem; padding: .5rem 0; font: 600 .72rem/1 var(--ui); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid rgba(246,241,230,.3); }
+.panel__again { display: inline-flex; align-items: center; min-height: 44px; margin-top: .8rem; padding: 0; font: 600 .72rem/1 var(--ui); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid rgba(246,241,230,.3); }
 .panel__again:hover { color: var(--ink); border-bottom-color: var(--ink); }
 .panel.is-live a, .panel.is-live button { pointer-events: auto; }
 @media (max-width: 760px) {
