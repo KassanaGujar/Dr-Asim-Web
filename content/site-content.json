@@ -27,9 +27,13 @@
       {
         "text": "ORCID",
         "url": "https://orcid.org/0000-0003-1652-3976"
+      },
+      {
+        "text": "CV",
+        "url": "2026_Dec_SumreenAsim_CV_ForWebsite.pdf"
       }
     ],
-    "cv_url": null,
+    "cv_url": "2026_Dec_SumreenAsim_CV_ForWebsite.pdf",
     "email": "sumreenasimphd@gmail.com"
   },
   "sections": [
@@ -59,7 +63,7 @@
         "title": "At a glance",
         "items": [
           {
-            "value": "47",
+            "value": "60",
             "label": "publications"
           },
           {
@@ -130,7 +134,7 @@
           "title": "Teaching Recognition",
           "paragraphs": [
             "I received two 2027 Association of Science Teacher Educators (ASTE) awards: Outstanding Science Teacher Educator of the Year and Innovation in Teaching Science Teachers. The latter recognizes the coauthored article “AI in Elementary Integrated STEM Teaching: Insights from a Professional Learning Program.”",
-            "Previous teaching recognition includes the 2021 IU Southeast Distinguished Teaching Award, IU Trustees Teaching Awards in 2019 and 2021, the 2020 HASTI Innovative College Science Teaching Award, and the 2020 IU Southeast Faculty Innovator Award. The full award record can be listed in my CV."
+            "Previous teaching recognition includes the 2021 IU Southeast Distinguished Teaching Award, IU Trustees Teaching Awards in 2019 and 2021, the 2020 HASTI Innovative College Science Teaching Award, and the 2020 IU Southeast Faculty Innovator Award. The full award record is listed in my CV."
           ]
         }
       ],
@@ -143,7 +147,70 @@
           "Culturally responsive teaching",
           "Professional development"
         ]
-      }
+      },
+      "records": [
+        {
+          "title": "Curricular and instructional materials",
+          "groups": [
+            {
+              "items": [
+                {
+                  "when": "2021",
+                  "title": "Teaching for Student Success on Canvas",
+                  "description": "Module 5: Applying Techniques to Practice Updated Team-based Learning Strategy",
+                  "links": [
+                    {
+                      "text": "Course (IU login)",
+                      "url": "https://iu.instructure.com/courses/1977728"
+                    },
+                    {
+                      "text": "Module 5 (IU login)",
+                      "url": "https://iu.instructure.com/courses/1977728/pages/m5-teaching-strategies-showcase-%7C?module_item_id=23472155"
+                    }
+                  ]
+                },
+                {
+                  "when": "2019",
+                  "title": "Teaching for Student Success on Canvas",
+                  "description": "Module 4: Advanced Strategies Team-Based Learning Notes",
+                  "links": [
+                    {
+                      "text": "Course",
+                      "url": "https://go.iu.edu/tss"
+                    },
+                    {
+                      "text": "Module 4 (IU login)",
+                      "url": "https://iu.instructure.com/courses/1853347/pages/m4-teaching-strategies-showcase-%7C?module_item_id=19472426#sumreen"
+                    }
+                  ]
+                },
+                {
+                  "when": "2014 to 2015",
+                  "title": "AVATAR modules",
+                  "description": "Doctoral Student Assistant Contributor",
+                  "links": [
+                    {
+                      "text": "AVATAR",
+                      "url": "http://www.untavatar.org/"
+                    }
+                  ]
+                },
+                {
+                  "when": "2003",
+                  "title": "Beginners Educational Adventures in Coastal Hydraulic Engineering and Science",
+                  "description": "Educational Consultant, for US Army Corps of Engineers Research and Development.",
+                  "links": [
+                    {
+                      "text": "Project site",
+                      "url": "http://beaches.brooklyn.cuny.edu/"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "research",
@@ -178,11 +245,23 @@
         "items": [
           {
             "title": "NSF principal investigator",
-            "description": "Collaborative Research: Integrated STEM self-efficacy among elementary preservice teachers, including Noyce Scholars."
+            "description": "Collaborative Research: Integrated STEM self-efficacy among elementary preservice teachers, including Noyce Scholars.",
+            "links": [
+              {
+                "text": "NSF award",
+                "url": "https://www.nsf.gov/awardsearch/showAward?AWD_ID=2151012&HistoricalAwards=false"
+              }
+            ]
           },
           {
             "title": "Science Curator, CAD library",
-            "description": "Also connected with the Critical Theory in Teaching and Technology SIG."
+            "description": "Also connected with the Critical Theory in Teaching and Technology SIG.",
+            "links": [
+              {
+                "text": "CAD Library",
+                "url": "https://cadlibrary.org/"
+              }
+            ]
           }
         ]
       },
@@ -200,7 +279,496 @@
           "SSMA",
           "ISTE"
         ]
-      }
+      },
+      "records": [
+        {
+          "title": "Research grants and funded projects",
+          "intro": "I have been diligently working on grants related to STEM education and have collectively secured $1,400,000+ with my peers during my tenure at IU Southeast. I share with you my success, attempts, and submitted projects to give a transparent and holistic picture.",
+          "groups": [
+            {
+              "title": "External material grants",
+              "items": [
+                {
+                  "when": "Jan 2022 to Dec 2022",
+                  "title": "Utilizing Pedagogy of Digitally Advanced Technology in Education (U.P.D.A.T.E.), Rivera Group Grant ($3,000)",
+                  "description": "Co-PI (with Dr. Hettiarachchi)"
+                },
+                {
+                  "when": "Jan 2022 to Dec 2022",
+                  "title": "Utilizing Pedagogy of Digitally Advanced Technology in Education (U.P.D.A.T.E.), Caesars’ Grant ($18,858)",
+                  "description": "Co-PI (with Dr. Hettiarachchi)"
+                },
+                {
+                  "when": "July 2019 to June 2020",
+                  "title": "Model STEM Classroom: Upgrading STEM Learning Lab, Samtec Cares ($50,000)",
+                  "description": "PI"
+                }
+              ]
+            },
+            {
+              "title": "Research-related grants",
+              "items": [
+                {
+                  "when": "June 2022 to May 2027",
+                  "title": "National Science Foundation (NSF) NOYCE Track 4 Research on Integrated STEM Efficacy (R.I.S.E), Collaborative Grant ($125,643)",
+                  "description": "PI",
+                  "links": [
+                    {
+                      "text": "NSF award",
+                      "url": "https://www.nsf.gov/awardsearch/showAward?AWD_ID=2151012&HistoricalAwards=false"
+                    }
+                  ]
+                },
+                {
+                  "when": "July 2022 to May 2023",
+                  "title": "Sharing Indi with Elementary Education (S.I.E.E), IU Women’s Philanthropy ($19,170)",
+                  "description": "PI"
+                },
+                {
+                  "when": "July 2019 to June 2020",
+                  "title": "Augmented Reality: Empowering Educators to Innovate, IU Women’s Philanthropy ($18,000)",
+                  "description": "PI"
+                },
+                {
+                  "when": "Jan 2017 to May 2017",
+                  "title": "Preparing Future STEM Educators by Learning across Informal Science Environments. Funded by IUS Research Support Fund ($8,000)",
+                  "description": "PI"
+                }
+              ]
+            },
+            {
+              "title": "Service grants for program development and recruitment",
+              "items": [
+                {
+                  "when": "2023 to 2025",
+                  "title": "Growing Tomorrow’s STEM Teachers (GTST), Indiana Commission for Higher Education STEM Recruitment Grant ($317,413)",
+                  "description": "PI (with Drs. Zollman, Albrecht, D., Hollenbeck, J., & Riddle, M.). I was also the Project Director for this grant."
+                },
+                {
+                  "when": "2021 to 2023",
+                  "title": "Growing Tomorrow’s STEM Teachers (GTST), Indiana Commission for Higher Education STEM Recruitment Grant ($325,000)",
+                  "description": "Co-PI (with Drs. Zollman, Coker-Kolo, D., Hettiarachchi, S., Hollenbeck, J., & Ramachandran, S.). I was Project Director during 2021-2022 prior to sabbatical during 2022-2023."
+                },
+                {
+                  "when": "2019 to 2021",
+                  "title": "Growing Tomorrow’s STEM Teachers (GTST), Indiana Commission for Higher Education STEM Recruitment Grant ($325,000)",
+                  "description": "Co-PI (with Drs. Zollman, Coker-Kolo, D., Hoffman, L., Hollenbeck, J., & Ramachandran, S.)"
+                },
+                {
+                  "when": "2017 to 2019",
+                  "title": "Growing Tomorrow’s STEM Teachers (GTST), Indiana Commission for Higher Education STEM Recruitment Grant ($240,000)",
+                  "description": "Co-PI (with Drs. Coker-Kolo, D., Camahalan, F., Hollenbeck, J., Pinkston, G., Ramachandran, S. & Zollman, A.)"
+                }
+              ]
+            },
+            {
+              "title": "Total funded",
+              "items": [
+                {
+                  "when": null,
+                  "title": "External $1,442,084; internal $46,526 grants; faculty fellowships $28,000"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Internal university funding",
+          "intro": "I have established an outstanding record in applying for grants to best meet the needs of our students, state initiatives, and the community.",
+          "groups": [
+            {
+              "title": "Improvement of Teaching and Innovation",
+              "items": [
+                {
+                  "when": "2021",
+                  "title": "IUS Large Grant for Utilizing Pedagogy of Digitally Advanced Technology in Education ($1,100)"
+                },
+                {
+                  "when": "2019",
+                  "title": "IUS EdCamp at IU Southeast ($1,000)"
+                },
+                {
+                  "when": "2019",
+                  "title": "IUS Improvement of Teaching Grant for BreakoutEDU ($660)"
+                },
+                {
+                  "when": "2017",
+                  "title": "IUS Improvement of Teaching Grant for Model Science Classroom ($500)"
+                }
+              ]
+            },
+            {
+              "title": "Faculty Development and Support",
+              "items": [
+                {
+                  "when": "2020",
+                  "title": "IU PDS NSF CAREER Writing Cohort"
+                },
+                {
+                  "when": "2020",
+                  "title": "IU Emergency Equity Fund for Research ($2,500)"
+                },
+                {
+                  "when": "2020",
+                  "title": "IUS Faculty Development Grant for PBL 201 training ($750) **"
+                },
+                {
+                  "when": "2019",
+                  "title": "IUS Faculty Development Grants for Project-Based Learning (PBL) in Napa Valley, CA ($1,000)"
+                },
+                {
+                  "when": "2018",
+                  "title": "IUS Faculty Development Grants for NSTA Train the Trainer Picture-Perfect STEM in Cincinnati, OH ($1,250) with additional ($409) to have Ms. Hughes attend."
+                },
+                {
+                  "when": "2017",
+                  "title": "IUS Research Mentor Partnership with Dr. Ramachandran Grant. Funded By IUS ($200)"
+                }
+              ]
+            },
+            {
+              "title": "Technology Software",
+              "items": [
+                {
+                  "when": "2025",
+                  "title": "XRI Faculty Fellows ($1000)"
+                },
+                {
+                  "when": "2017",
+                  "title": "IUS IT Software Committee ($195)"
+                },
+                {
+                  "when": "2017",
+                  "title": "IUS IT Software Committee ($319)"
+                }
+              ]
+            },
+            {
+              "title": "Faculty Improvement of Learning and Teaching Excellence (ILTE)",
+              "items": [
+                {
+                  "when": "2023",
+                  "title": "IUS ILTE Strategic Teaching Excellence Grant ($2,500 for E328: multimodal)"
+                },
+                {
+                  "when": "2022",
+                  "title": "IUS ILTE Online Teaching for Gamification of an Edtech course ($1,000)"
+                },
+                {
+                  "when": "2019",
+                  "title": "IUS ILTE Strategic Teaching Excellence Grant ($2,500 for W506: Online Class)"
+                },
+                {
+                  "when": "2018",
+                  "title": "IUS ILTE Online Teaching Cohort ($1,000)"
+                },
+                {
+                  "when": "2017",
+                  "title": "IUS ILTE Strategic Teaching Excellence Grant ($2,500 for E328: Face-to-Face)"
+                }
+              ],
+              "intro": "To better serve our education students, I applied for ILTE grants to improve my courses through formative and summative reviews. Having external faculty with a critical lens to give me feedback has strengthened my courses. My W506 course is QM certified."
+            },
+            {
+              "title": "Travel funds for Student Conference Attendance and/or Presentations",
+              "items": [
+                {
+                  "when": "2025",
+                  "title": "Student Travel funds for KAST ($585 for Spring 2026 Block 3 cohort) through IUS Excursions"
+                },
+                {
+                  "when": "2024",
+                  "title": "Student Travel funds for KySTE ($1,454 for Spring 2025 Block 3 cohort) through IUS Excursions"
+                },
+                {
+                  "when": "2021",
+                  "title": "Student Travel funds for KySTE ($1,145 for Spring 2022 Block 3 cohort) through IUS Excursions"
+                },
+                {
+                  "when": "2020",
+                  "title": "Student Travel funds for KySTE ($1,125 from Spring 2020 Block 3/4) support through Student-Life"
+                },
+                {
+                  "when": "2019",
+                  "title": "Student Travel Funds for HASTI ($100 for Sydney Bolton) supported through R&G"
+                },
+                {
+                  "when": "2019",
+                  "title": "Student Travel Funds for HASTI ($150 for Sydney Bolton) supported through Student-Life"
+                },
+                {
+                  "when": "2019",
+                  "title": "Student Travel Funds for KySTE ($770 for Spring 2019 Block 3)"
+                },
+                {
+                  "when": "2019",
+                  "title": "Student Travel Funds for HASTI ($150 for Amy Boyd) supported through R&G"
+                },
+                {
+                  "when": "2019",
+                  "title": "Student Travel Funds for HASTI ($200 for Amy Boyd) supported through Student-Life"
+                },
+                {
+                  "when": "2017",
+                  "title": "Student Travel Funds for KySTE ($775 from Spring 2017 Block 3 through my research acct)"
+                }
+              ],
+              "intro": "To best provide scholarship engagement/high impact opportunities to our students, I secured funding for teacher-focused conference attendance/presentation in STEM content areas. These opportunities allowed for unique learning experiences and networking, and strengthened our community at large through learning instructional strategies related to science and educational technology."
+            },
+            {
+              "title": "Travel for Research Dissemination",
+              "items": [
+                {
+                  "when": "2025",
+                  "title": "Second Meeting Travel (SMT) Grant for ASTE ($500)"
+                },
+                {
+                  "when": "2024",
+                  "title": "FACET/Mack Center SoTL for ASTE ($750)"
+                },
+                {
+                  "when": "2024",
+                  "title": "Second Meeting Travel (SMT) Grant for ASTE ($500)"
+                },
+                {
+                  "when": "2023",
+                  "title": "Second Meeting Travel (SMT) Grant for AERA ($300)"
+                },
+                {
+                  "when": "2022",
+                  "title": "Second Meeting Travel (SMT) Grant for ICSES and ASTE ($700)"
+                },
+                {
+                  "when": "2022",
+                  "title": "FACET/Mack Center SoTL for ICSES ($750)"
+                },
+                {
+                  "when": "2022",
+                  "title": "International Mobility Grant for ICSES ($1,250)"
+                },
+                {
+                  "when": "2022",
+                  "title": "Second Meeting Travel (SMT) Grant for NARST ($400)"
+                },
+                {
+                  "when": "2021",
+                  "title": "Second Meeting Travel (SMT) Grant for AERA ($350)"
+                },
+                {
+                  "when": "2021",
+                  "title": "Second Meeting Travel (SMT) Grant for SITE, AERA, NARST ($535)"
+                },
+                {
+                  "when": "2019",
+                  "title": "GIA Matching Travel Funds for ICERI in Spain ($800)"
+                },
+                {
+                  "when": "2019",
+                  "title": "Overseas Conference Fund for ICERI in Spain ($800)"
+                },
+                {
+                  "when": "2019",
+                  "title": "GIA matching Travel Funds for ICMST in Turkey ($800) *I declined to support SOE team needs"
+                },
+                {
+                  "when": "2019",
+                  "title": "Second Meeting Travel Grant for ISTE in Pittsburg, PA ($300)"
+                },
+                {
+                  "when": "2018",
+                  "title": "Second Meeting Travel Grant for AERA in Toronto ($300)"
+                },
+                {
+                  "when": "2018",
+                  "title": "Second Meeting Travel Grant for Clute in Hawaii ($400)"
+                },
+                {
+                  "when": "2018",
+                  "title": "Second Meeting Travel Grant for HASTI, KySTE, SITE in San Antonio, TX ($550)"
+                },
+                {
+                  "when": "2017",
+                  "title": "Second Meeting Travel Grant for ISTE in San Antonio, TX ($400)"
+                },
+                {
+                  "when": "2017",
+                  "title": "Second Meeting Travel Grant for NSF in Louisville, TX ($300)"
+                },
+                {
+                  "when": "2017",
+                  "title": "Second Meeting Travel Grant for NARST in San Antonio, TX ($250)"
+                }
+              ],
+              "intro": "In order to best disseminate knowledge to both educators and researchers, I have shared my research across numerous teacher-focused and researcher-focused conferences. These presentations have led to external recognition, manuscripts, and leadership roles."
+            },
+            {
+              "title": "IU Southeast Summer Faculty Fellowships",
+              "items": [
+                {
+                  "when": "Summer 2021",
+                  "title": "Research on Efficacy and Effectiveness in Elementary Science and Engineering Teaching: A Study of NOYCE Scholars and Preservice Teachers. Funded by IUS R&G Summer 2021 Faculty Fellowship ($4,000)"
+                },
+                {
+                  "when": "Summer 2020",
+                  "title": "Micro-credentialing towards becoming an Apple Educator. Funded by IUS IOT Summer 2019 Faculty Fellowship ($8,000)"
+                },
+                {
+                  "when": "Summer 2018",
+                  "title": "Preparing NSF CAREER Proposal. Funded by IUS R&G Summer 2018 Faculty Fellowship ($8,000)"
+                },
+                {
+                  "when": "Summer 2017",
+                  "title": "Future STEM Educators by Learning across Informal Science Environments. Funded by IUS R&G Summer 2017 Faculty Fellowship ($8,000)"
+                }
+              ],
+              "intro": "To best utilize my summer, and work on my research projects related to the scholarship of teaching, I applied to Summer Faculty Fellowship. Through this focused writing time I have been able to submit to external grants, as well as submit to research conferences."
+            },
+            {
+              "title": "IU Southeast Student Assistant Grants to facilitate Scholarship of Teaching and Learning",
+              "items": [
+                {
+                  "when": "Fall 2021",
+                  "title": "Student Assistant Grant for UPDATE Workshop Implementation ($507.50)"
+                },
+                {
+                  "when": "Spring 2021",
+                  "title": "Student Assistant Grant for Research and Conference Planning ($1,500)"
+                },
+                {
+                  "when": "Fall 2019",
+                  "title": "Student Assistant Grant for Empowering Educators to Innovate ($1,525)"
+                },
+                {
+                  "when": "Fall 2018",
+                  "title": "Student Assistant Grant for Picture-Perfect STEM ($1,015)"
+                },
+                {
+                  "when": "Spring 2017",
+                  "title": "Student Assistant Grant for Future STEM Educators ($1,015)"
+                }
+              ],
+              "intro": "To work on projects, mentor, and train students, I applied for student assistant funds."
+            }
+          ]
+        },
+        {
+          "title": "Un-funded grants notifications",
+          "groups": [
+            {
+              "items": [
+                {
+                  "when": "2026",
+                  "title": "Empowering Educators, Strengthening Our Community: A Regional STEM and AI Teaching Hub. $75,000 (PI)"
+                },
+                {
+                  "when": "2024",
+                  "title": "Tinkering, Making, and Designing in Educator Preparation Programs, $41,187. (PI)"
+                },
+                {
+                  "when": "2024",
+                  "title": "Building a Culturally Relevant Mathematics and Science Practice (CR-MASP), $963,968. (Co-PI)"
+                },
+                {
+                  "when": "2024",
+                  "title": "Broadening Participation in STEM Through Virtual Reality Career Exploration: Attracting Underrepresented Students to High Need STEM Careers, $185,497. (Co-PI)"
+                },
+                {
+                  "when": "2024",
+                  "title": "Indiana’s Generation of New iSTEM Teacher Leaders (IGNiTe), $99,965. (Co-PI)"
+                },
+                {
+                  "when": "2023",
+                  "title": "IU Southeast Second Meeting Travel SITE and NARST"
+                },
+                {
+                  "when": "2022",
+                  "title": "IU Southeast Second Meeting Travel ICRSME"
+                },
+                {
+                  "when": "2022",
+                  "title": "Spencer Conference Grant- Collaborative Grant Confronting Systemic Oppression and White Supremacy: Establishing Anti-Racist Theory and Practice in Educational Technology $49,824. (Co-PI)"
+                },
+                {
+                  "when": "2022",
+                  "title": "AERA Education Research Conference Grant - Confronting Digital Whiteness: Toward Anti-Racist Theory and Practice in Educational Technology, $32,855. (Co-PI)"
+                },
+                {
+                  "when": "2022",
+                  "title": "Google CS-ER. Coding and Uplifting Elementary Educators (C.U.E.E.), $96,600. (PI)"
+                },
+                {
+                  "when": "2021",
+                  "title": "Spencer Conference Grant Confronting Systemic Oppression and White Supremacy: Establishing Anti-Racist Theory and Practice in Educational Technology $49,970. (Co-PI)"
+                },
+                {
+                  "when": "2021",
+                  "title": "Fulbright Teaching/Research Scholar Leveraging Easy Augmented Reality in Early Childhood STEM Classrooms"
+                },
+                {
+                  "when": "2021",
+                  "title": "Procter & Gamble Higher Education Grant Augmented Reality in Science Education (A.R.I.S.E) $19,983.85. (PI)"
+                },
+                {
+                  "when": "2021",
+                  "title": "Indiana Department of Education Summer of Learning Grant for Southern Indiana $20,000. (Key Personnel)"
+                },
+                {
+                  "when": "2021",
+                  "title": "National Science Foundation (NSF) CAREER Bringing Educators Augmented Reality in Science (BEARS) $326,987. (PI)"
+                },
+                {
+                  "when": "2021",
+                  "title": "Spencer Conference Grant Confronting Digital Whiteness: Toward Anti-Racist Theory and Practice in Educational Technology $49,998. (Co-PI)"
+                },
+                {
+                  "when": "2021",
+                  "title": "Spencer Small Research Grant for Education Bringing Educators Augmented Reality in Science (BEARS) $57,116. (PI)"
+                },
+                {
+                  "when": "2021",
+                  "title": "NSF RETTL Bringing Educators Augmented Reality in Science (BEARS) $292,070. (PI)"
+                },
+                {
+                  "when": "2020",
+                  "title": "Samtec Cares Winter Cycle- Collaborative Grant Addressing the Indiana State STEM Strategic Plan Through Remote Teaching During the COVID Crisis $46,918. (PI)"
+                },
+                {
+                  "when": "2020",
+                  "title": "NSF Education and Human Resources (EHR) grant Bringing Educators Augmented Reality in Science (BEARS) $493,289. (PI)"
+                },
+                {
+                  "when": "2020",
+                  "title": "NSF NOYCE Track 4- Collaborative Grant Research on Efficacy and Effectiveness in Elementary Science and Engineering Teaching: A Study of Noyce Scholars and Pre-Service Teachers (RE3SET) $228,268. (PI)"
+                },
+                {
+                  "when": "2020",
+                  "title": "NSF CAREER Bringing Educators Augmented Reality in Science (BEARS) $447,013. (PI)"
+                },
+                {
+                  "when": "2019",
+                  "title": "IUS SFF Micro-credentialing for Macbook Summer Faculty Fellowship $8,000. (PI)"
+                },
+                {
+                  "when": "2019",
+                  "title": "NSF CAREER Bringing Educators Augmented Reality in Science (BEARS) $154,722. (PI)"
+                },
+                {
+                  "when": "2019",
+                  "title": "James S. McDonnell Foundation Grant Teachers as Learners- Collaborative Campus Grant $1,131,464. (Key Personnel)"
+                },
+                {
+                  "when": "2019",
+                  "title": "IUS Improvement of Teaching Picture-Perfect STEM Lesson Materials for Professional Development. $1300. (PI)"
+                },
+                {
+                  "when": "2017",
+                  "title": "IU Women’s Philanthropy Grant (WPLC) Girls Rising to Unique Brilliance in Science (GRUBS). $19,950. (PI)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "publications",
@@ -224,11 +792,11 @@
           "title": "Developing Global Competency Skills Among Preservice Childhood Educators Using Diverse Children’s Storybooks",
           "year": 2026,
           "summary": "This study explores how diverse children’s storybooks can support global competency development in future childhood educators. In inquiry-based STEM lessons, the books helped participants connect science learning with cultural perspectives, empathy, and the experiences of families and communities.",
-          "citation": "Kalenda, P., & Asim, S. (2026). Developing global competency skills among preservice childhood educators using diverse children’s storybooks. *Electronic Journal for Research in Science & Mathematics Education, 30*(3), 1–27. https://ejrsme.icrsme.com/article/view/23896",
+          "citation": "Kalenda, P., & Asim, S. (2026). Developing global competency skills among preservice childhood educators using diverse children’s storybooks. *Electronic Journal for Research in Science & Mathematics Education, 30*(3), 1–27. https://ejrsme.icrsme.com/index.php/EJSE/article/view/23896",
           "links": [
             {
               "text": "ejrsme.icrsme.com",
-              "url": "https://ejrsme.icrsme.com/article/view/23896"
+              "url": "https://ejrsme.icrsme.com/index.php/EJSE/article/view/23896"
             }
           ]
         },
@@ -297,9 +865,35 @@
                 "use_selected": 1
               },
               {
+                "year": 2026,
+                "title": "“I Learned a Lot, But…”: Preservice Elementary Teachers’ Integrated STEM Teaching Self-Efficacy and Perceived Challenges",
+                "authors": "D Menon, JR Wieselmann, S Haines, S Asim, A Johnson",
+                "venue": "International Journal of STEM Education 13, article 56",
+                "cited": 0,
+                "links": [
+                  {
+                    "text": "DOI",
+                    "url": "https://doi.org/10.1186/s40594-026-00645-8"
+                  }
+                ]
+              },
+              {
+                "year": 2026,
+                "title": "What’s the CATCH? [CATCH Framework]",
+                "authors": "L Vasconcelos, D Barreto, A Egan, J Margerum-Leys, S Asim",
+                "venue": "In T. Cherner, T. Trust, & National Technology Leadership Summit GenAI Strand Members, “Picturing the theory of GenAI: Frameworks for teaching and learning in the age of artificial intelligence.” Contemporary Issues in Technology and Teacher Education 26(1)",
+                "cited": 0,
+                "links": [
+                  {
+                    "text": "Article",
+                    "url": "https://citejournal.org/volume-26/issue-1-26/editorial/picturing-the-theory-of-genai-frameworks-for-teaching-and-learning-in-the-age-of-artificial-intelligence/"
+                  }
+                ]
+              },
+              {
                 "year": 2025,
                 "title": "What is STEM? Preservice elementary teachers' conceptions of integrated STEM education",
-                "authors": "JR Wieselmann, D Menon, BC Price, A Johnson, S Asim, S Haines, et al.",
+                "authors": "JR Wieselmann, D Menon, BC Price, A Johnson, S Asim, S Haines, G Morison",
                 "venue": "Teaching and Teacher Education 165, 105108",
                 "cited": 16,
                 "links": [
@@ -313,7 +907,7 @@
                 "year": 2025,
                 "title": "Preservice elementary teachers' integrated STEM teaching self-efficacy: Contributing sources within STEM education courses",
                 "authors": "D Menon, JR Wieselmann, S Haines, S Asim, A Koch, D Cox",
-                "venue": "AERA Open 11",
+                "venue": "AERA Open 11(1), 1–20",
                 "cited": 11,
                 "links": [
                   {
@@ -342,6 +936,19 @@
                 "title": "Supporting teacher self-efficacy for integrated STEM instruction: Insights from a multi-year project",
                 "authors": "J Wieselmann, S Asim, D Menon, S Haines",
                 "venue": "Innovations in Science Teacher Education 10(3)",
+                "cited": 0,
+                "links": [
+                  {
+                    "text": "Article",
+                    "url": "https://innovations.theaste.org/index.php/iste/article/view/428"
+                  }
+                ]
+              },
+              {
+                "year": 2025,
+                "title": "Diverse characters in children’s books that highlight STEM careers",
+                "authors": "S Asim, DJ Kast",
+                "venue": "Indiana Mathematics Teacher 1, 3–5",
                 "cited": 0
               },
               {
@@ -360,7 +967,7 @@
               {
                 "year": 2024,
                 "title": "Teaching justice-oriented technology pedagogy: An inquiry-based approach for teacher educators to critically address edtech",
-                "authors": "S Asim, J Henderson, M Heath, N Milman",
+                "authors": "S Asim, M Heath, N Milman, J Henderson",
                 "venue": "Contemporary Issues in Technology and Teacher Education 24(4), 612–632",
                 "cited": 3,
                 "use_selected": 3
@@ -386,38 +993,62 @@
                 "cited": 1,
                 "links": [
                   {
-                    "text": "DOI",
-                    "url": "https://doi.org/10.70725/089937bsmtrm"
+                    "text": "Article",
+                    "url": "https://citejournal.org/volume-24/issue-1-24/science/first-glances-toward-the-2024-total-solar-eclipse-looking-down-with-pinhole-projectors-can-engage-young-scientists-as-much-as-donning-eclipse-glasses-to-look-up"
                   }
                 ]
               },
               {
                 "year": 2023,
                 "title": "\"PD in PJs\": Building a sustainable, collaborative professional development approach to address teachers' affective and technological needs",
-                "authors": "S Asim, L Hoffman, S Ramachandran, A Zollman, K Book, B Stewart, et al.",
-                "venue": "SRATE Journal 32(1)",
-                "cited": 6
+                "authors": "S Asim, L Hoffman, S Ramachandran, A Zollman, K Book, B Stewart, T Wrock",
+                "venue": "SRATE Journal 32(1), 1–10",
+                "cited": 6,
+                "links": [
+                  {
+                    "text": "Journal",
+                    "url": "https://www.srate.org/journal.html"
+                  }
+                ]
               },
               {
                 "year": 2023,
                 "title": "Elementary science teacher educators learning together: Catalyzing change with educative curriculum materials and vignette writing",
-                "authors": "S Asim, J Davis, M Kinskey, H Lavender, J Murray, A Obery, et al.",
+                "authors": "S Asim, J Davis, M Kinskey, H Lavender, J Murray, A Obery, CA Sherwood, S Voss",
                 "venue": "Innovations in Science Teacher Education 8(3)",
-                "cited": 3
+                "cited": 3,
+                "links": [
+                  {
+                    "text": "Article",
+                    "url": "https://innovations.theaste.org/index.php/iste/article/view/394"
+                  }
+                ]
               },
               {
                 "year": 2023,
                 "title": "Metadata standards for educational objects",
                 "authors": "G Bull, S Greenstein, J Ellis, S Asim, R Novitski, E Whitewolf, S Lake",
                 "venue": "Contemporary Issues in Technology and Teacher Education 23(3), 508–517",
-                "cited": 1
+                "cited": 1,
+                "links": [
+                  {
+                    "text": "Article",
+                    "url": "https://citejournal.org/volume-23/issue-3-23/objects-to-think-with/metadata-standards-for-educational-objects/"
+                  }
+                ]
               },
               {
                 "year": 2023,
                 "title": "NTLS/SITE Emerging Leaders Program: A path to more inclusive leadership",
-                "authors": "S Asim, JD Cohen, S Dunn, Y Jin, SS Budhai",
+                "authors": "S Asim, JD Cohen, S Dunn, Y Jin, E Langran, SS Budhai",
                 "venue": "Contemporary Issues in Technology and Teacher Education 23(4), 552–557",
-                "cited": 0
+                "cited": 0,
+                "links": [
+                  {
+                    "text": "Article",
+                    "url": "https://citejournal.org/volume-23/issue-4-23/editorial/ntls-site-emerging-leaders-program-a-path-to-more-inclusive-leadership"
+                  }
+                ]
               },
               {
                 "year": 2022,
@@ -436,7 +1067,7 @@
                 "year": 2022,
                 "title": "Three domains for technology integration in science teacher education",
                 "authors": "S Asim, J Ellis, J Trumble, D Slykhuis",
-                "venue": "Contemporary Issues in Technology and Teacher Education (Science)",
+                "venue": "Contemporary Issues in Technology and Teacher Education (Science) 22(2), 664–684",
                 "cited": 14
               },
               {
@@ -451,13 +1082,19 @@
                 "title": "Touchstone: Activating 3D artifacts in the classroom",
                 "authors": "CB Griggs, S Asim, ME Hughes",
                 "venue": "Oregon Journal of the Social Studies 9(1), 61–72",
-                "cited": 0
+                "cited": 0,
+                "links": [
+                  {
+                    "text": "Journal",
+                    "url": "https://sites.google.com/site/oregoncouncilforsocialstudies/O-J-S-S/call-for-manuscripts"
+                  }
+                ]
               },
               {
-                "year": 2020,
-                "title": "Differentiating instruction for middle school students in virtual learning environments",
+                "year": 2019,
+                "title": "Differentiating instruction: For middle school students in virtual learning environments",
                 "authors": "S Asim, PJ Ponners, C Bartlett, A Parker, R Star",
-                "venue": "Delta Kappa Gamma Bulletin 86(3)",
+                "venue": "Delta Kappa Gamma Bulletin: International Journal for Professional Educators 86(3), 19–31",
                 "cited": 64
               },
               {
@@ -475,9 +1112,9 @@
               },
               {
                 "year": 2016,
-                "title": "Beyond the classroom walls: Technology infusion advancing science education",
+                "title": "Beyond the classroom walls: Technology infusion changing STEM literacy",
                 "authors": "P Ponners, S Asim",
-                "venue": "Delta Kappa Gamma Bulletin 83(1)",
+                "venue": "Delta Kappa Gamma Bulletin 83(1), 61–67",
                 "cited": 6
               }
             ]
@@ -488,9 +1125,9 @@
             "items": [
               {
                 "year": 2026,
-                "title": "Leveraging augmented reality (AR)",
+                "title": "Chapter 1: Leveraging Augmented Reality (AR) for Enhanced Student Engagement in Higher Education",
                 "authors": "S Asim, JD Mendez",
-                "venue": "Quick Hits for Creativity in the Classroom, Indiana University Press",
+                "venue": "FACET Quick Hits: Quick Hits for Creativity in the Classroom, Indiana University Press",
                 "cited": 0
               },
               {
@@ -501,9 +1138,9 @@
                 "cited": 0
               },
               {
-                "year": 2024,
+                "year": 2025,
                 "title": "Digital ethics and equity in K-12 blended and online learning",
-                "authors": "J Darling-Aduana, MK Heath, A Stewart, S Viano, S Asim, A Garcia, et al.",
+                "authors": "J Darling-Aduana, MK Heath, A Stewart, S Viano, S Asim, A Garcia, E Langran, C Heinrich, X Woodley",
                 "venue": "Handbook of Children and Screens, 535–540",
                 "cited": 7,
                 "links": [
@@ -516,9 +1153,15 @@
               {
                 "year": 2024,
                 "title": "Integrated STEM professional development: Utilizing best practices in an online format",
-                "authors": "S Asim, A Johnson, D Menon, J Wieselmann, S Haines",
-                "venue": "Filodiritto Publisher",
-                "cited": 0
+                "authors": "S Haines, S Asim, J Wieselmann, D Menon",
+                "venue": "New Perspectives in Science Education 13, Florence, Italy, Filodiritto Publisher",
+                "cited": 0,
+                "links": [
+                  {
+                    "text": "Article",
+                    "url": "https://conference.pixel-online.net/library_scheda.php?id_abs=6324"
+                  }
+                ]
               },
               {
                 "year": 2024,
@@ -526,6 +1169,32 @@
                 "authors": "S Haines, D Menon, JR Wieselmann, S Asim",
                 "venue": null,
                 "cited": 0
+              },
+              {
+                "year": 2024,
+                "title": "Understanding Elementary Teacher Needs and Opportunities in Implementing Computer Science Education in Our Schools",
+                "authors": "S Asim, S Hettiarachchi",
+                "venue": "Collaboration to Advance Science & Mathematics Education: Panama City, Panama, 103–115",
+                "cited": 0,
+                "links": [
+                  {
+                    "text": "Publisher",
+                    "url": "https://icrsme.com/publications"
+                  }
+                ]
+              },
+              {
+                "year": 2024,
+                "title": "Using Co-teaching in Elementary Educator Preparation to Prepare Teacher Candidates to Serve English Language Learners in STEM Classrooms",
+                "authors": "KD Bernedo, MA Riddle, S Asim, Albrecht",
+                "venue": "In C.M. Tschinda, E.A. Fogarty, J.N. Stapleton, K. Cuthrell, D.B. Lys, & A. Bullock (Eds.), Co-Teaching in Teacher Education: Centering Equity, 63–74. Teachers College Press",
+                "cited": 0,
+                "links": [
+                  {
+                    "text": "Book",
+                    "url": "https://www.tcpress.com/co-teaching-in-teacher-education-9780807769669"
+                  }
+                ]
               },
               {
                 "year": 2023,
@@ -541,6 +1210,43 @@
                 ]
               },
               {
+                "year": 2023,
+                "title": "Augmented Reality: Expanding our pedagogical toolbox to teach elementary science topics",
+                "authors": "S Asim, J Ellis",
+                "venue": "What PreK-12 Teachers Should Know About Educational Technology in 2023: A Research-to-Practice Anthology, 268–275. Association for the Advancement of Computing in Education",
+                "cited": 0,
+                "links": [
+                  {
+                    "text": "Book",
+                    "url": "https://www.learntechlib.org/p/222690/"
+                  }
+                ]
+              },
+              {
+                "year": 2023,
+                "title": "Theoretical and practical teaching strategies for K-12 science education in the digital age (book editor)",
+                "authors": "J Trumble, S Asim, J Ellis, D Slykhuis (Eds.)",
+                "venue": "IGI Global",
+                "cited": 0,
+                "links": [
+                  {
+                    "text": "Book",
+                    "url": "https://www.igi-global.com/book/theoretical-practical-teaching-strategies-science/296264"
+                  },
+                  {
+                    "text": "DOI",
+                    "url": "https://doi.org/10.4018/978-1-6684-5585-2"
+                  }
+                ]
+              },
+              {
+                "year": 2023,
+                "title": "Preface in Theoretical and practical teaching strategies for K-12 science education in the digital age",
+                "authors": "J Trumble, S Asim, J Ellis, D Slykhuis",
+                "venue": "IGI Global, xv–xvii",
+                "cited": 0
+              },
+              {
                 "year": 2021,
                 "title": "Lessons learned from facilitating inquiry-based science online teaching: Challenges and opportunities to enhance student experiences",
                 "authors": "S Asim, J Hollenbeck",
@@ -551,14 +1257,27 @@
                 "year": 2020,
                 "title": "It's about how to pivot: Teacher educators, teacher candidates and Twitter",
                 "authors": "S Asim, S Poyo, S Fecich",
-                "venue": "Teaching, Technology, and Teacher Education during the COVID-19 Pandemic",
-                "cited": 9
+                "venue": "Teaching, Technology and Teacher Education during COVID-19: Stories from the Field, 279–287. Association for the Advancement of Computing in Education",
+                "cited": 9,
+                "links": [
+                  {
+                    "text": "Book",
+                    "url": "https://www.learntechlib.org/p/216903/"
+                  }
+                ]
+              },
+              {
+                "year": 2018,
+                "title": "Dilemmas of a Muslim student",
+                "authors": "S Asim",
+                "venue": "In J. Hollenbeck (Ed.), The American Process: Uniting All in One (2nd ed.). Kendall Hunt Publishing",
+                "cited": 0
               },
               {
                 "year": 2016,
                 "title": "How science teacher educators of color conceptualize and operationalize their pedagogy in science methods courses",
                 "authors": "K Subramaniam, S Asim, EY Lee, KS Rideaux",
-                "venue": "Enhancing Professional Knowledge of Pre-Service Science Teacher Education",
+                "venue": "Enhancing Professional Knowledge of Pre-Service Science Teacher Education, 193–214",
                 "cited": 3,
                 "links": [
                   {
@@ -595,18 +1314,37 @@
                 "use_selected": 4
               },
               {
+                "year": 2024,
+                "title": "Picture books: Tools for embedding diverse STEM role models in instruction",
+                "authors": "A Johnson, S Asim, D Menon, J Wieselmann, S Haines",
+                "venue": "International Consortium for Research in Science & Mathematics Education Fall 2024 Newsletter",
+                "cited": 0
+              },
+              {
                 "year": 2023,
                 "title": "Why isn't technology and teacher education talking more about justice and technology?",
                 "authors": "MK Heath, S Asim, N Milman, J Henderson",
                 "venue": "Civics of Technology (blog)",
-                "cited": 1
+                "cited": 1,
+                "links": [
+                  {
+                    "text": "Article",
+                    "url": "https://www.civicsoftechnology.org/blog/why-isnt-teacher-education-talking-more-about-justice-and-technology"
+                  }
+                ]
               },
               {
                 "year": 2020,
                 "title": "\"Hello! Is anybody out there?\" Amplifying a social media network within a science methods course during COVID-19",
                 "authors": "S Asim",
                 "venue": "The Hoosier Science Teacher 43(2), 1–7",
-                "cited": 1
+                "cited": 1,
+                "links": [
+                  {
+                    "text": "Article",
+                    "url": "https://scholarworks.iu.edu/journals/index.php/thst/article/view/31175"
+                  }
+                ]
               }
             ]
           },
@@ -625,8 +1363,14 @@
                 "year": 2023,
                 "title": "Modeling innovative technology use in teacher education and professional development, part 2",
                 "authors": "Y Jin, M McVey, R Christensen, S Asim, K Howe, J Cheon, D Rutledge, et al.",
-                "venue": "SITE International Conference",
-                "cited": 1
+                "venue": "SITE International Conference, 2083–2086",
+                "cited": 1,
+                "links": [
+                  {
+                    "text": "Article",
+                    "url": "https://www.learntechlib.org/primary/p/222097/"
+                  }
+                ]
               },
               {
                 "year": 2023,
@@ -639,22 +1383,41 @@
                 "year": 2023,
                 "title": "Insights from a computer science K-6 professional development: What our elementary teachers need",
                 "authors": "S Hettiarachchi, S Asim",
-                "venue": "SITE International Conference",
-                "cited": 0
+                "venue": "SITE International Conference, 505–507",
+                "cited": 0,
+                "links": [
+                  {
+                    "text": "Article",
+                    "url": "https://www.learntechlib.org/p/222184/"
+                  }
+                ]
               },
               {
                 "year": 2023,
                 "title": "Science education in the digital age: Theoretical and practical suggestions",
                 "authors": "D Slykhuis, S Asim, J Ellis, J Trumble",
-                "venue": "SITE International Conference",
-                "cited": 0
+                "venue": "SITE International Conference, 1785–1791",
+                "cited": 0,
+                "links": [
+                  {
+                    "text": "Article",
+                    "url": "https://www.learntechlib.org/p/222211/"
+                  }
+                ]
               },
               {
                 "year": 2021,
                 "title": "Exploring the complexities of just technology integration: The power, privilege, and prejudice of technology",
                 "authors": "M Heath, S Asim, N Milman, J Henderson",
-                "venue": "SITE International Conference",
+                "venue": "SITE International Conference, 356–359",
                 "cited": 2
+              },
+              {
+                "year": 2021,
+                "title": "Increasing science content engagement in elementary science methods courses with cutting edge technology",
+                "authors": "S Asim",
+                "venue": "International Conference on Philosophy of Education, 31",
+                "cited": 0
               },
               {
                 "year": 2020,
@@ -668,6 +1431,13 @@
                     "url": "https://www.learntechlib.org/primary/p/218126/"
                   }
                 ]
+              },
+              {
+                "year": 2020,
+                "title": "Watch out! Things are jumping off my screen: Using augmented reality in our classrooms",
+                "authors": "S Asim",
+                "venue": "Proceedings of Scholarship of Teaching and Learning (SoTL), 3–8",
+                "cited": 0
               },
               {
                 "year": 2019,
@@ -684,7 +1454,7 @@
               },
               {
                 "year": 2019,
-                "title": "Emphasizing the \"T\" in STEAM in science instructional practices of elementary teacher candidates: Developing 21st century practice",
+                "title": "Emphasizing the \"T\" in STEAM in science instructional practices of elementary teacher candidates’ developing 21st century practice",
                 "authors": "S Asim",
                 "venue": "ICERI2019 Proceedings, 8775–8779",
                 "cited": 0,
@@ -699,14 +1469,21 @@
                 "year": 2018,
                 "title": "Exploring the changes of elementary teacher candidates' beliefs enrolled in a technology infused science methods course",
                 "authors": "S Asim",
-                "venue": "SITE International Conference",
+                "venue": "SITE International Conference, 1872–1874",
                 "cited": 4
               },
               {
-                "year": 2015,
-                "title": "Using Wordles as the visual data to explore prospective elementary teachers' conceptions of informal science education",
+                "year": 2017,
+                "title": "Integrating designed learning environments in science methods courses for future elementary educators",
                 "authors": "S Asim",
-                "venue": "SITE International Conference",
+                "venue": "Society for Information Technology & Teacher Education International Conference (SITE). Chesapeake, VA: AACE",
+                "cited": 0
+              },
+              {
+                "year": 2015,
+                "title": "Using Wordles as visual data to explore prospective elementary teachers’ conceptions of informal science education",
+                "authors": "S Asim",
+                "venue": "SITE International Conference, 2779–2783",
                 "cited": 1,
                 "links": [
                   {
@@ -747,18 +1524,18 @@
           },
           {
             "text": "CV",
-            "url": null
+            "url": "2026_Dec_SumreenAsim_CV_ForWebsite.pdf"
           }
         ]
       },
-      "intro": "47 articles, chapters, books, and proceedings, cited 293 times according to Google Scholar.",
+      "intro": "60 articles, chapters, books, and proceedings, with 293 citations according to Google Scholar.",
       "most_cited": {
         "title": "Most cited",
         "items": [
           {
             "citations": 64,
-            "title": "Differentiating instruction for middle school students in virtual learning environments",
-            "venue": "Delta Kappa Gamma Bulletin, 2020"
+            "title": "Differentiating instruction: For middle school students in virtual learning environments",
+            "venue": "Delta Kappa Gamma Bulletin, 2019"
           },
           {
             "citations": 49,
@@ -771,7 +1548,8 @@
             "venue": "CITE Journal, 2022"
           }
         ]
-      }
+      },
+      "about": "My research encompasses publications in both practitioner-based and research-focused venues. It is important to me to disseminate knowledge on multiple platforms."
     },
     {
       "id": "presentations",
@@ -802,7 +1580,666 @@
       ],
       "featured_topics_status": "titles taken from the owner's planning list; descriptions not yet written (see CONTENT_NOTES.md)",
       "recent_presentations": [],
-      "cv_url": null
+      "cv_url": "2026_Dec_SumreenAsim_CV_ForWebsite.pdf",
+      "records": [
+        {
+          "title": "National and international research conference presentations",
+          "refs": [
+            {
+              "text": "Asim, S., Menon, D., Malik, S., Wieselmann, J., & Haines, S. (2026, November-accepted-). Perceptions of AI for STEM instructional practice: Insights from inservice elementary teachers. School Science and Mathematics Annual Convention. Chicago, IL."
+            },
+            {
+              "text": "Wieselmann, J., Morison, G., Davis-Grimes, R., Menon, D., Haines, S., & Asim, S. (2026, July). Committed or concerned? Preservice teachers’ perspectives on remaining in the teaching profession. Poster presented at the National Science Foundation Noyce Summit. Washington, DC."
+            },
+            {
+              "text": "Wieselmann, J., Morison, G., Menon, D., Haines, S., & Asim, S. (2026, April). Why stay? Exploring preservice elementary teachers’ intent to remain in the profession. NARST International Conference. Seattle, WA."
+            },
+            {
+              "text": "Menon, D., Wieselmann, J., Morison, G., Haines, S., Asim, S., & Johnson, A. (2026, April). Sources of preservice elementary teachers’ integrated STEM teaching self-efficacy: A multi-institutional study. American Educational Research Association Annual Meeting. Los Angeles, CA."
+            },
+            {
+              "text": "Asim, S., Menon, D., Wieselmann, J., & Haines, S. (2026, January). Lessons learned: Elementary teachers’ view of using artificial intelligence in STEM teaching. Association for Science Teacher Education International Meeting. Chicago, IL."
+            },
+            {
+              "text": "Haines, S., Wieselmann, J., Asim, S., & Menon, D. (2026, January). Shaping STEM-ready teachers: Insights from U.S. elementary teacher preparation programs. Association for Science Teacher Education International Meeting. Chicago, IL."
+            },
+            {
+              "text": "Asim, S., Wieselmann, J., Menon, D., & Haines, S. (2025, November). Transforming STEM teaching with AI: Lessons from educator professional development. School Science and Mathematics Association Conference. Fort Worth, Texas."
+            },
+            {
+              "text": "Haines, S., Wieselmann, J., Asim, S., & Menon, D. (2025, September). Cultivating integrated STEM teaching: Practices in American preservice education. Mid-Atlantic Association for Science Teacher Education Regional Meeting. Syria, VA."
+            },
+            {
+              "text": "Haines, S., Wieselmann, J., Asim, S., & Menon, D. (2025, August). Preparing preservice teachers for integrated STEM instruction: Insights from teacher preparation programs in the United States. European Science Education Research Association 16th Conference. Copenhagen, Denmark."
+            },
+            {
+              "text": "Wieselmann, J., Menon, D., Price, B., Johnson, A., Asim, S., & Haines, S. (2025, August). Defining STEM: An exploration of U.S. preservice elementary teachers’ conceptions of integrated STEM education. European Science Education Research Association 16th Conference. Copenhagen, Denmark."
+            },
+            {
+              "text": "Menon, D., Wieselmann, J., Johnson, A., Haines, S., & Asim, S. (2025, July). “I will or will I:” Preservice elementary teachers’ integrated STEM teaching self-efficacy and perceived challenges. Australasian Science Education Research Association annual conference. Melbourne, Australia."
+            },
+            {
+              "text": "Asim, S., Menon, D., Wieselmann, J., & Haines, S. (2025, July). AI in STEM Teaching: Insights from a Two-Day Professional Development Program. International Education Technology Conference, Rabat, Morocco."
+            },
+            {
+              "text": "Haines, S., Wieselmann, J., Asim, S., & Menon, D. (2025, July). From campus to classroom: How U.S. programs prepare preservice teachers for integrated STEM. Poster presentation at the 2025 Noyce Summit. Washington, DC."
+            },
+            {
+              "text": "Menon, D., Wieselmann, J., Johnson, A., Haines, S., & Asim, S. (2025, July). “I will or will I:” Preservice elementary teachers’ integrated STEM teaching self-efficacy and perceived challenges. Australasian Science Education Research Association annual conference. Melbourne, Australia."
+            },
+            {
+              "text": "Menon, D., Wieselmann, J., Johnson, A., Price, B., Haines, S., Asim, S. (2025, April). “I Learned a Lot, But…”: Preservice Elementary Teachers’ Integrated STEM Teaching Self-efficacy and Perceived Challenges. Proposal submitted for research presentation at the 2025 American Educational Research Association annual meeting. Denver, CO."
+            },
+            {
+              "text": "Wieselmann, J. R., Menon, D., Price, B. C., Johnson, A., Asim, S., & Haines, S. (2025, March). What is STEM? Preservice elementary teachers’ conceptions of integrated STEM instruction. NARST International Conference. National Harbor, MD."
+            },
+            {
+              "text": "Menon, D., Wieselmann, J., Johnson, A., Price, B., Haines, S., Asim, S. (2024). Exploring Preservice Elementary Teachers’ Perceived Challenges Related to Integrated STEM Instruction. Proposal submitted for research presentation at the 2025 Association for Science Teacher Education International meeting. Long Beach, CA."
+            },
+            {
+              "text": "Asim, S. & Milman, N. (2024, August). Re-Imagining Edtech Research. Civics of Technology. Virtual Conference."
+            },
+            {
+              "text": "Johnson, A., Menon, D., Asim, S., Wieselmann, J., & Haines, S. (2024, July). Voices of future elementary educators: Hurdles in integrated STEM instruction and learning. Poster presented at the National Science Foundation Noyce Summit. Washington, DC."
+            },
+            {
+              "text": "Haines, S., Wieselmann, J., Menon, D., & Asim, S. (2024, April). Inservice Elementary Science & Engineering Teaching Self-Efficacy: Trends & Gaps in the Literature. American Educational Research Association International Meeting. Philadelphia, PA."
+            },
+            {
+              "text": "Wieselmann, J., Menon, D., Haines, S., Asim, S., Koch, A., & Cox, D. (2024, March). Development of integrated STEM teaching self-efficacy among elementary preservice teachers. National Association of Research in Science Teaching International Conference. Denver, CO."
+            },
+            {
+              "text": "Haines, S., Wieselmann, J., Asim, S., & Menon, D. (2024, January). Elementary Teachers' Science Teaching Self Efficacy: A Synthesis of the Literature. Association for Science Teacher Education International Meeting. New Orleans, LA."
+            },
+            {
+              "text": "Asim, S., Menon, D., Wieselmann, J., & Haines, S. (2023, October). International STEM career role models: Curated children’s books at the forefront of K-6 STEM lessons. National Science Teachers Association (NSTA). Kansas City, MO."
+            },
+            {
+              "text": "Menon, D., Wieselmann, J., Asim, S., & Haines, S. (2023, October). Research on Integrated STEM Efficacy: Year 1 Results and Next Steps. 2023 Midwest Annual Robert Noyce Teacher Scholarship Program Conference. St. Louis, MO."
+            },
+            {
+              "text": "Asim, S., Menon, D., Wieselmann, J., & Haines, S. (2023, October). STEM Online Professional Development: Key Features for Success and Sustainability. School Science and Mathematics Association (SSMA). Colorado Springs, CO"
+            },
+            {
+              "text": "Haines, S., Wieselmann, J., Menon, D., & Asim, S. (2023, September). What the literature is telling us about elementary preservice & inservice science teaching self-efficacy. Mid-Atlantic Association for Science Teacher Education. Kingsport, TN."
+            },
+            {
+              "text": "Erumit, B., Asim, S., Akerson, V. & Cesljarev, C. (2023, August). Emergency science teaching during the COVID19 Pandemic: Tales from the front lines. European Science Education Research Association (ESERA), Cappadocia, Turkey."
+            },
+            {
+              "text": "Wieselmann, J., Menon, D., Haines, S., & Asim, S. (2023, June). Research on Integrated STEM Efficacy: Year 1 Results. Noyce Summit. Washington, DC."
+            },
+            {
+              "text": "Asim, S. (2023, May). A rural perspective implementing computer science education in elementary schools. International Conference on Education Mathematics, Science and Technology Education (ICEMST). Cappadocia, Turkey."
+            },
+            {
+              "text": "Akerson, V., Asim, S., Bartels, S., Buck, G.A., Freed, A., Fouad, K., Higdon, R., Huffling, L., Reaves, J., Scott, H, & Summers, R. (2023, April). Global science literacy using children’s literature in elementary science methods courses. National Association of Research in Science Teaching (NARST). Chicago, IL."
+            },
+            {
+              "text": "Henderson, J., Milman, N. B., Asim, S., & Heath, M. (2023, April). A literature synthesis examining critical educational technology teacher education research. American Educational Research Association Annual Meeting (AERA). Chicago, IL."
+            },
+            {
+              "text": "Menon, D., Wieselmann, J., Asim, S., & Haines, S. (2023, April). Science and engineering teaching self-efficacy: A systematic literature review. American Educational Research Association (AERA), Chicago, IL."
+            },
+            {
+              "text": "Wieselmann, J. R., Menon, D., Haines, S., & Asim, S. (2023, April). Inservice elementary teachers’ science and engineering teaching self-efficacy: A synthesis of the literature. National Association of Research in Science Teaching (NARST). Chicago, IL."
+            },
+            {
+              "text": "Asim, S. & Hettiarachchi, S. (2023, March). Understanding elementary teachers experiences and challenges in implementing computer science education. International Consortium for Research in Science and Mathematics Education (ICRSME). Panama City, Panama."
+            },
+            {
+              "text": "Hettiarachchi, S., & Asim, S. (2023, March). Insights from a computer science K-6 professional development: What our elementary teachers need. Society for Information Technology and Teacher Education (SITE) Conference. New Orleans, LA."
+            },
+            {
+              "text": "Subramanium, K., Long, C. Khan, N., Asim, Losoya, S., Ham, C., Sinclair, B. & Carden, M. (2023, January). Seeking a Broader – Asset-Based and Diversified – View of Pre-Service Elementary Teachers’ Domain-Specific Prior Knowledge of Engineers. Association for Science Teacher Education (ASTE). Salt Lake City, UT."
+            },
+            {
+              "text": "Khan, N., Asim, S., Subramanium, K., Long, C. & Carden, M. (2023, January). Pre-service elementary teachers’ prior knowledge of engineers: A critical conscious framework analysis. Association for Science Teacher Education (ASTE). Salt Lake City, UT."
+            },
+            {
+              "text": "McDonald, J. & Asim, S. (2023, January). Highlighting Global Science Education for Rural Elementary Science Preservice Teaching Using Children's Literature. Association for Science Teacher Education (ASTE). Salt Lake City, UT."
+            },
+            {
+              "text": "Haines, S., Menon, D., Wieselmann, J., & Asim, S. (2023, January). Teaching the E in STEM: A synthesis of the engineering teaching self-efficacy literature. Association for Science Teacher Education (ASTE). Salt Lake City, UT."
+            },
+            {
+              "text": "Hanuscin, D., Fick, S., Asim, S., Lavendar, H., & Borda, E. (2023, January). A Professional Learning Community (PLC) for Science Teacher Educators to Support Changes in Curriculum, Pedagogy, & Assessment. Association for Science Teacher Education (ASTE). Salt Lake City, UT."
+            },
+            {
+              "text": "Ellis, J., Asim, S., Slykhuis, D., & Trumble, J. (2023, January). Theoretical and Practical Teaching Strategies for K-12 Science Education in the Digital Age. Association for Science Teacher Education (ASTE). Salt Lake City, UT."
+            },
+            {
+              "text": "Hollenbeck, J. & Asim, S. (2023, January). Augmented Reality: Expanding Our Pedagogical Toolbox in Elementary Science Method Courses. Association for Science Teacher Education (ASTE). Salt Lake City, UT."
+            },
+            {
+              "text": "Asim, S. (2022, November). Children’s literature to the rescue: Using book to anchor elementary teacher candidates engineering lessons. International Conference on Studies in Education and Social Sciences (ICSES). Antalya, Turkey."
+            },
+            {
+              "text": "Asim, S. (2022, August). Sowing the Seeds as STEM Educators. Civics of Technology. Virtual Conference."
+            },
+            {
+              "text": "Haines, S., Menon, D., Wieselmann, J., & Asim, S. (2022, March). Elementary Science and Engineering Teaching Self-Efficacy: Trends in the Literature and a Research Framework. National Association of Research in Science Teaching (NARST). Vancouver, Canada."
+            },
+            {
+              "text": "Heath, M., Asim, S., Milman, N. B., & Henderson, J. (2022, April). Big Tech’s Inculcation of Education. Paper presented at the American Educational Research Association Annual Meeting (AERA). San Diego, CA."
+            },
+            {
+              "text": "Asim, S., Heath, M., Milman, N. B., & Henderson, J. (2022, April). What is just technology integration? Fostering change while reconciling reality. Paper presented at the American Educational Research Association Annual Meeting (AERA). San Diego, CA."
+            },
+            {
+              "text": "Haines, S., Menon, D., Wieselmann, J., & Asim, S. (2022, January). A Research-Based Framework for Teacher Self-Efficacy and Connections to Effectiveness and Retention. Association for Science Teacher Education (ASTE). Greenville, SC."
+            },
+            {
+              "text": "Asim, S., Griggs, B., & Hughes, M. (2021, November). STEM Skills Spark Students: 3D Artifact Technology in Elementary Science Methods Classrooms. School Science and Mathematics Association, (SSMA). Virtual Conference."
+            },
+            {
+              "text": "Haines, S., Menon, D., Wieselmann, J., & Asim, S. (2021, September). A Framework for Research on Science and Engineering Teaching Self-Efficacy in relation to Effectiveness and Retention. Association for Science Teacher Education (ASTE). Blowing Rock, NC."
+            },
+            {
+              "text": "Haines, S., Menon, D., Wieselmann, J., & Asim, S. (2021, April). Teacher Effectiveness, Persistence and Retention: The Link to Self-Efficacy. American Educational Research Association (AERA). Virtual Conference."
+            },
+            {
+              "text": "Haines, S., Menon, D., Wieselmann, J., & Asim, S. (2021, April). Researching Teacher Self-Efficacy to Teacher Effectiveness, Persistence and Retention. National Association of Research in Science Teaching (NARST). Virtual Conference."
+            },
+            {
+              "text": "Heath, M., Asim, S., Milman, N. & Henderson, J. (2021, March). Complexities of Just Technology Integration: The Power, Privilege, and Prejudice. Society for Information Technology & Teacher Education International Conference (SITE) 2021. Virtual Conference."
+            },
+            {
+              "text": "Albrecht, D. & Asim, S. (2021, April). Considerations for scaffolding STEM Academic Content Language: A Professional Development Model. National Association of Bilingual Education (NABE). Virtual Conference"
+            },
+            {
+              "text": "Asim, S. (2020, December). Reaching 21st Century STEM Pedagogy Using Augmented Reality in Teacher Preparation. International Society of Technology in Education, (ISTE). Virtual Conference."
+            },
+            {
+              "text": "Asim, S., K. Heath, M., G. Krutka, D., Lee, J., B. Milman, N. & Henderson, J. (2020, November). How Can We Advance Just Technology Integration? Society for Information Technology & Teacher Education International Conference (SITE) Interactive 2020. Virtual Conference."
+            },
+            {
+              "text": "Asim, S. (2020, April). Empowering Elementary Teacher Candidates’ with 21st Century Edtech tools: Making Science Lesson Plans Come to Life. Society for Information Technology & Teacher Education International Conference (SITE). Virtual Conference."
+            },
+            {
+              "text": "Asim, S. (2019, November). My students rather use technology anyways! Increasing digital pedagogy of teacher candidates. International Conference of Education, Research and Innovation (ICERI). Seville, Spain."
+            },
+            {
+              "text": "Asim, S. (2019, November). Emphasizing the “T” in STEAM in Science Instructional Practices of Elementary Teacher Candidates’ Developing 21st Century Practice. International Conference of Education, Research and Innovation (ICERI). Seville, Spain."
+            },
+            {
+              "text": "Asim, S. (2019, June). Informal Science Learning Through Edtech Usage. International Society of Technology in Education, (ISTE). Philadelphia, PA."
+            },
+            {
+              "text": "Asim, S. (2019, January). Elementary preservice teachers’ beliefs about the image of science teaching. IAFOR International Conference on Education. Honolulu, HI."
+            },
+            {
+              "text": "Asim, S. (2019, January). Implementation of principal features of professional development for STEM teacher candidates. Clute Institute. Maui, HI."
+            },
+            {
+              "text": "Asim, S. (2019, January). The expanding elementary teacher candidates’ beliefs enrolled in a technology infused undergraduate science methods course. Clute Institute. Maui, HI."
+            },
+            {
+              "text": "Asim, S. (2018, March). Exploring the changes of elementary teacher candidates’ beliefs enrolled in a technology infused science methods course. Society for Information Technology & Teacher Education International Conference (SITE). Washington, DC."
+            },
+            {
+              "text": "Asim, S. (2017, November). Preparing future STEM educators by learning across informal science environments. School Science and Mathematics Association, (SSMA). Lexington, KY"
+            },
+            {
+              "text": "Asim, S. (2017, April). How science teacher educators of color conceptualize and operationalize their pedagogy in science methods courses. Basu Scholar Symposium Session at National Association of Research in Science Teaching (NARST). San Antonio, TX."
+            },
+            {
+              "text": "Asim, S. & Ponners, P. (2017, March). Integrating designed learning environments in science methods courses for future elementary educators. Society for Information Technology & Teacher Education International Conference (SITE). Austin, TX."
+            },
+            {
+              "text": "Asim, S. (2017, January). Allowing our professional knowledge of pre-service science teacher education to be enhanced by self-study research: Turning a critical eye on our practice. ASTE Book Symposium. Association of Science of Teacher Education (ASTE). Des Moines, IA."
+            },
+            {
+              "text": "Asim, S. & Subramaniam, K. (2016, April). How science teacher educators of color conceptualize and operationalize their pedagogy in science methods courses. National Association of Research in Science Teaching (NARST). Baltimore, MD."
+            },
+            {
+              "text": "Asim, S. & Subramaniam, K. (2016, April). Exploring elementary pre-service teachers’ beliefs of informal science teaching. American Educational Research Association (AERA). Washington, DC."
+            },
+            {
+              "text": "Asim, S. & Subramaniam, K. (2016, January). Prospective elementary teachers’ beliefs about informal science instruction: An intervention study. Association of Science of Teacher Education (ASTE). Reno, NV."
+            },
+            {
+              "text": "Asim, S. (2015, October). Using Wordles as the visual data to explore prospective elementary teachers’ perceptions of informal science education. Association of Science of Teacher Education (ASTE-SW). Denton, TX."
+            },
+            {
+              "text": "Ponners, P. & Asim, S. (2015, October). Exploring the effectiveness of curriculum provided through transmedia books for increasing students’ knowledge and interest in science. Association of Science of Teacher Education (ASTE-SW). Denton, TX."
+            },
+            {
+              "text": "Asim, S. (2015, March). Using Wordles as visual data to explore prospective elementary teacher’s conceptions of informal science education. Society for Information Technology & Teacher Education International Conference (SITE). Las Vegas, NV."
+            },
+            {
+              "text": "Asim, S. (2015, January). Using drawings to elicit pre-service teachers’ informal science instructional practices. Association of Science of Teacher Education (ASTE). Portland, OR."
+            },
+            {
+              "text": "Asim, S. & Subramaniam, K. (2014, November). Beyond the classroom: The effects of informal science education on future elementary educators. The Advances in Research Designs Symposium (TARDIS). Denton, TX."
+            },
+            {
+              "text": "Asim, S. (2014, October). The dilemmas of the American Muslim student in public school. Race, Ethnicity and Place Conference VII (REP). Fort Worth, TX."
+            },
+            {
+              "text": "Asim, S., Ponners, P., & Tyler-Wood (2014, September). Transmedia book: Jasmin jumps aboard. Digital Frontiers. Denton, TX."
+            },
+            {
+              "text": "Asim, S. (2014, September). Teaching beyond the classroom wall: Measuring effects of informal STEM. Digital Frontiers. Denton, TX."
+            },
+            {
+              "text": "Ponners, P., Asim, S. & Tyler-Wood, T. (2014, March). STEM Transmedia book. Society for Information Technology & Teacher Education International Conference (SITE). Chesapeake, VA."
+            }
+          ]
+        },
+        {
+          "title": "Practitioner-focused conference presentations",
+          "intro": "* indicates student",
+          "refs": [
+            {
+              "text": "Asim, S. & Chu, L. (2026, June). Data Science -Faculty Track-. Indiana Computer Science Professional Development + AI Week. Bloomington, Indiana"
+            },
+            {
+              "text": "Asim, S. & Chu, L. (2025, Dec). Data Science Unplugged. Data Science Summit: Call to Action Summit."
+            },
+            {
+              "text": "Wieselmann, J., Asim, S., Menon, D., & Haines, S. (2025, November). Synergy sparked: AI tools for elementary STEM planning and instruction. National Science Teaching Association National Conference. Minneapolis, Minnesota."
+            },
+            {
+              "text": "Asim, S. (2025, June). A STEM picture-book tasting session: STEM career role models across the globe. Sellersburg, IN."
+            },
+            {
+              "text": "Dimitrieska, V., & Asim, S., (2025, May). Bridging Differences: Internationalization as a Change Vehicle. Institute for Curriculum and Campus Internationalization. Bloomington, IN"
+            },
+            {
+              "text": "Ramachandran, S, Asim, S., Bertrand, D. Mukhopadhyay, S. (2025, May). Leveraging Generative AI for Student Success and Opportunity in Higher Education. FACET Retreat, Nashville, IN"
+            },
+            {
+              "text": "Asim, S., Haines, S., Wieselmann, J., & Menon, D. (2024, November). Embrace Artificial Intelligence (AI): Infusing AI in a STEM Summer Institute for Elementary Teachers. Knoxville, TN"
+            },
+            {
+              "text": "Asim, S., Menon, D., Johnson, A., Wieselmann, J., & Haines, S. (2024, October). Bringing awareness of global female STEM role models through picture books. 2024 Midwest Annual Robert Noyce Teacher Scholarship Program Conference. St. Louis, MO."
+            },
+            {
+              "text": "Asim, S. (2024, May). An easy tool to transform teacher preparation: Integrating global STEM career role models through leveraging picture books. International Symposium on Service-Learning (ISSL). Indianapolis, IN"
+            },
+            {
+              "text": "Borowczak, A., Ellis, J., Bull, G., Asim, S., Greenstein, S., & Movtiski, R. (2023, January). Open Science Hardware: Developing a Peer-Reviewed Repository for Schools. Association for Science Teacher Education (ASTE). New Orleans, LA"
+            },
+            {
+              "text": "Hanuscin, D., Borda, E., Melton, J., Murray, J., Lavendar, H., Voss, S., Kinskey, Davis, J., Obery, A. & Asim, S. (2023, January). Uncovering Preservice Teachers’ CKT with Formative Assessment Classroom. Association for Science Teacher Education (ASTE). New Orleans, LA"
+            },
+            {
+              "text": "Asim, S. (2023, October). Getting Started: Implementing computer science education in elementary science/STEM methods courses. School Science and Mathematics Association (SSMA). Colorado Springs, CO"
+            },
+            {
+              "text": "Pleasants, J., Muellar, A., Radloff, J. & Asim, S. (2023, August). Critical perspectives on edtech in teacher education. Civics of Technology. Virtual Conference."
+            },
+            {
+              "text": "Asim, S. & Hettiarachchi, S. (2023, March). Robots to the RESCUE: Teacher experiences and Challenges in CS workshop. Kentucky Society for Technology in Education (KySTE). Louisville, KY."
+            },
+            {
+              "text": "Zollman, A. & Asim, S. (2023, March). Wellness in Changing Times: Adapting STEM Professional Development Activities to Address a Wider Range of Teacher Needs. International Consortium for Research in Science and Mathematics Education (ICRSME). Panama City, Panama."
+            },
+            {
+              "text": "Slykhuis, D., Asim, S., Ellis, J., & Trumble, J. (2023, March). Science Education in the Digital Age: Theoretical and Practical Suggestions. Society for Information Technology & Teacher Education (SITE)Conference. New Orleans, LA."
+            },
+            {
+              "text": "Jin, Y., McVey, M., Christensen, R., Asim, S., Howe, K., Cheon, J., Rutledge, D., Ardito, G., Johnson, L., Webb, L. & Lipsmeyer, L.L. (2023, March). Modeling innovative technology use in teacher education and professional development Part 2. Symposia presented at the 2023 Annual Society for Information Technology and Teacher Education (SITE) Conference. New Orleans, LA."
+            },
+            {
+              "text": "Asim, S. (2022, November). Highlighting the use of educational technology to enhance elementary teacher candidates’ instructional practice in STEM. International Conference on Studies in Education and Social Sciences (ICSES). Antalya, Turkey."
+            },
+            {
+              "text": "Asim, S. (2022, June). Using augmented reality in Teaching STEM content. Indiana Computer Science Professional Development Week. Bloomington, IN."
+            },
+            {
+              "text": "Hughes, M. E., Asim, S., & Griggs, C.B. (2022, March). Step Right In! Get Your Free! 3D Artifacts! Librarians & Education Faculty Co-Creating K-12 Learning Experiences. Library 2.0 Conference, \"Virtual Reality and Learning: Leading the Way,\" San Jose State University, online.",
+              "links": [
+                {
+                  "text": "Watch on YouTube",
+                  "url": "https://www.youtube.com/watch?v=blTAGmGw9E8"
+                }
+              ]
+            },
+            {
+              "text": "Asim, S. (2021, November). Increasing Content Engagement in Elementary Science Methods Courses with Cutting-Edge Educational Classrooms. International Conference on Philosophy of Education. Virtual Conference."
+            },
+            {
+              "text": "Asim, S., Hoffman, L., Ramachandran, S. & Zollman, A. (2021, October). PD in PJs: STEM Professional Development Supporting Educators during the COVID-19 Crisis. School Science and Mathematics Association, (SSMA). Virtual Conference."
+            },
+            {
+              "text": "Hanuscin, D., Vo, T., Bautista, N., Asim, S., & Presley, M. (2021, May). Methods in Methods. National Science Teaching Association Engage. Virtual Conference."
+            },
+            {
+              "text": "Albrecht, D. & Asim, S. (2021, April). Considerations for scaffolding STEM Academic Content Language: A Professional Development Model. National Association of Bilingual Education (NABE). Virtual Conference."
+            },
+            {
+              "text": "Asim, S. (2021, February). Using augmented reality as a tool to enhance elementary science teaching and Learning. TCEA Conference. Virtual Conference."
+            },
+            {
+              "text": "Asim, S. (2021, January). Strategies for enhancing the experiences of English learning in STEM subjects. Indiana STEM Education Conference. Virtual Conference."
+            },
+            {
+              "text": "Albrecht, D. & Asim, S. (2021, January). Strategies for enhancing the experiences of English learning in STEM subjects. Indiana STEM Education Conference. Virtual Conference."
+            },
+            {
+              "text": "Asim, S., Hoffman, L., Ramachandran, S. & Zollman, A. (2021, January). PD in PJs: Professional Development Supporting Educators during the COVID-19 Crisis. FACET Teaching Symposium. New Albany, IN. Virtual Conference."
+            },
+            {
+              "text": "Asim, S. (2020, September 25). Watch out! Things are jumping off my screen: Using augmented reality in our classrooms [Conference presentation]. 2020 Scholarship of Teaching and Learning Conference, Indiana University Southeast, New Albany, IN. https://iu.mediaspace.kaltura.com/media/1_0v3zsje8"
+            },
+            {
+              "text": "Asim, S. (2020, September). Watch Out! Things are jumping off my screen: Using Augmented Reality in Our Classrooms. Scholarship of Teaching and Learning (SoTL). New Albany, IN. Virtual Conference."
+            },
+            {
+              "text": "Asim, S. & Bolton, S.* (2020, February). Let me out of here: Using BreakoutEDU in science methods coursework. Hoosier Association of Science Teachers, Inc (HASTI). Indianapolis, IN."
+            },
+            {
+              "text": "Asim, S. & Bolton, S.* (2020, February). Oh wait! There are things jumping off the screen in my science methods course. Hoosier Association of Science Teachers, Inc (HASTI). Indianapolis, IN."
+            },
+            {
+              "text": "Asim, S., & Hughes, M. (2019, March). Picture-Perfect STEM: Teaser Session. Kentucky Society for Technology in Education (KySTE). Louisville, KY."
+            },
+            {
+              "text": "Asim, S., & Book, K.* (2019, March). PHET Simulations in Science Education. Kentucky Society for Technology in Education (KySTE). Louisville, KY."
+            },
+            {
+              "text": "Asim, S. & Boyd, A.* (2019, February). Inquiry-based teaching through children’s literature: NSTA Picture-perfect STEM (Workshop). Hoosier Association of Science Teachers, Inc (HASTI). Indianapolis, IN."
+            },
+            {
+              "text": "Asim, S. & Hollenbeck, J. (2019, February). Upgrade your science methods courses with meaningful technology integration. Hoosier Association of Science Teachers, Inc (HASTI). Indianapolis, IN."
+            },
+            {
+              "text": "Asim, S. (2018, October). Activating elementary pre-service teachers beliefs’ in science methods with an ISE model. Mid-Western Education Research Association (MWERA). Cincinnati, OH."
+            },
+            {
+              "text": "Pinkston, G., Rideout, S, Asim, S., & Hughes, M. (2018, March). STEM is beautiful. Kentucky Society for Technology in Education (KySTE). Louisville, KY."
+            },
+            {
+              "text": "Asim, S. & Hollenbeck, J. (2018, February). Using science fiction to reach science and science literacy. Hoosier Association of Science Teachers, Inc (HASTI). Indianapolis, IN."
+            },
+            {
+              "text": "Hollenbeck, J. & Asim, S. (2018, February). Re-emerging viral infections in Pakistan; Issues, concerns and future prospects. Hoosier Association of Science Teachers, Inc (HASTI). Indianapolis, IN."
+            },
+            {
+              "text": "Asim, S. (2015, October). Using Wordles as the visual data to explore prospective elementary teachers’ perceptions of informal science education. Association of Science of Teacher Education (ASTE-SW). Denton, TX."
+            }
+          ]
+        },
+        {
+          "title": "Professional development and workshop presentations",
+          "intro": "Below is a list of professional development sessions and workshops. Paid workshops are marked with an * at the end.",
+          "refs": [
+            {
+              "text": "Asim, S. (2026, August 28). STEM Integration for Elementary Educator. WESC on the Road, Madison, Indiana."
+            },
+            {
+              "text": "Asim, S. (2026, June 17). Sparking STEM Interest with Key Role Models [Workshop]. Indiana Computer Science Professional Development + AI Week. *"
+            },
+            {
+              "text": "Asim, S. (2025, June 19). Sprinkle some data science activities in your classroom [Workshop]. Indiana Computer Science Professional Development Week. *"
+            },
+            {
+              "text": "Asim, S. (2025, June 18). Using augmented reality in STEM content [Workshop]. Indiana Computer Science Professional Development Week Continuing Education. *"
+            },
+            {
+              "text": "Asim, S. (2025, June 4). A STEM Picture-Book Tasting Session: STEM Career Role Models Across [Conference presentation]. Silver Creek Middle School."
+            },
+            {
+              "text": "Lee, H. & Asim, S. (2025, March 28). Resilient Teaching and Leadership: Supporting Faculty in Sustaining DEI Efforts Amid Change [Conference presentation]. IDEAL Conference, Indianapolis, IN"
+            },
+            {
+              "text": "Asim, S. (2024, September 13). Making thinking visible through interactive notebook [Webinar]. Nextech Webinar*"
+            },
+            {
+              "text": "Asim, S. (2024, August 23). Anchoring computer science lessons with picture-books [Webinar]. Nextech Webinar*"
+            },
+            {
+              "text": "Asim, S. (2024, June 10). Anchoring computer science lessons with picture-books [Webinar]. Indiana Computer Science Professional Development Week Continuing Education. *"
+            },
+            {
+              "text": "Konwest, E., Silvester, K., & Asim, S. (2024, May). Implementing the global community engaged learning course development institute at Indiana University-Bloomington. International Symposium on Service-Learning (ISSL). Indianapolis, IN"
+            },
+            {
+              "text": "Asim, S. (2023, October 6). Operationalizing a global lens: Updating elementary science methods courses through picture books. [Webinar]. The International Studies Consortium of Georgia (ISCOG)."
+            },
+            {
+              "text": "Asim, S. (2023, June 27). Using augmented reality in teaching STEM content [Webinar]. Indiana Computer Science Professional Development Week Continuing Education. *"
+            },
+            {
+              "text": "Sellers, M. & Asim, S. (2023, June 27). 3-5 Computer science without devices [Workshop]. Indiana Computer Science Professional Development Week (INCSPDWeek). *"
+            },
+            {
+              "text": "Moore, A. & Asim, S. (2023, June 26). Intro to Sphero [Workshop]. Indiana Computer Science Professional Development Week (INCSPDWeek). *"
+            },
+            {
+              "text": "Asim, S., Wieselmann, J., Menon, D., & Haines, S., (2023, June 21 & June 23). Demystifying the “E” in integrated STEM for teaching engineering to elementary students [Online Professional Development]. Project RISE."
+            },
+            {
+              "text": "Asim, S. & Hettiarachchi, S. (2023, January 28). Learn and Play with Sphero Robots: Day 2 [Workshop]. IU Southeast University Center 127."
+            },
+            {
+              "text": "Asim, S. & Hettiarachchi, S. (2022, September 10). Learn and Play with Sphero Robots: Day 1 [Workshop]. IU Southeast University Center 127."
+            },
+            {
+              "text": "Asim, S. (2023, February 6). Things are popping off my screen: Using augmented reality in STEM [Webinar]. Indiana Computer Science Professional Development Week Continuing Education. *"
+            },
+            {
+              "text": "Asim, S. (2022, December 5). Empowering our students with fascinating STEM role models from across the globe [Webinar]. Indiana Computer Science Professional Development Week Continuing Education. *"
+            },
+            {
+              "text": "Asim, S. (2022, June 29). Using augmented reality in teaching STEM content [Workshop]. Indiana Computer Science Professional Development Week (INCSPDWeek). *"
+            },
+            {
+              "text": "Asim, S. (2022, June 10). Let’s get out of our seats and be immersed in learning with augmented [Teaching Resources Presentation]. FACET Retreat, IU Southeast Library."
+            },
+            {
+              "text": "Asim, S. & Hettiarachchi, S. (2022, February 25). Robots- AI is not fiction [Workshop]. Block 3 Seminar, IU Southeast Library."
+            },
+            {
+              "text": "Hanuscin, D., Vo, T., Bautista, N., Asim, S., & Presley, M. (2021, May). Methods in Methods. National Science Teaching Association Engage. Virtual Conference."
+            },
+            {
+              "text": "Hanuscin, D., McDaniel, C., Hollander, A., Akerson, V., Vo, T., Bautista, N., Mistry, E., Asim, S., Brunner, J. & Presley, M. (2021, January). Methods in Methods. Association of Science of Teacher Education (ASTE). Virtual Conference."
+            },
+            {
+              "text": "Asim, S. (2020, November 5). Integrating augmented reality in elementary science methods courses [Conference presentation]. School Science and Mathematics Association. Virtual Conference."
+            },
+            {
+              "text": "Asim, S. & Paul, M. (2020, March 5). Apps for educators [Workshop presentation]. Growing Tomorrow’s STEM Teachers Special Seminar, Indiana University Southeast, New Albany, IN, United States."
+            },
+            {
+              "text": "Asim, S. (2020, February 12). SIOP training STEM areas [Professional development presentation]. ENL STEM Teacher’s Institute presented by New Neighbors Network, Indiana University Southeast, New Albany, IN, United States. *"
+            },
+            {
+              "text": "Asim, S. (2019, October 4). Reaching our diverse students in STEM areas [Professional development presentation]. ENL STEM Teacher’s Institute presented at New Neighbors Network, Indiana University Southeast, New Albany, IN, United States. *"
+            },
+            {
+              "text": "Asim, S. & Hughes, M. (2019, June 26). Learning about the learning cycle through Picture-Perfect STEM for grades 3-8 [Professional development presentation]. Growing Tomorrow’s STEM Teacher’s Summer Institute, Indiana University Southeast, New Albany, IN, United States."
+            },
+            {
+              "text": "Zollman, A & Asim, S. (2018, July 18). Questioning techniques and cognitive initiates for reflective learning in the STEM fields [Conference presentation]. Growing Tomorrow’s STEM Teacher’s Summer Institute, Indiana University Southeast, New Albany, IN, United States."
+            },
+            {
+              "text": "Asim, S. (2018, July 19). Inquiry-based teaching through children’s literature: Picture-Perfect STEM teaser session for grades 3-8 [Professional development presentation]. Growing Tomorrow’s STEM Teacher’s Summer Institute, Indiana University Southeast, New Albany, IN, United States."
+            },
+            {
+              "text": "Asim, S. & Fields, M. (2017, November 3). Integrating essential educational tools for science and mathematics methods courses [Conference presentation]. School Science and Mathematics Association, Lexington, KY, United States."
+            },
+            {
+              "text": "Pinkston, G., Asim, S., Hughes, M., Ridout, S., & Ridout, P. (2017, November 3). Free for all in STEM K-9 classrooms [Conference presentation]. School Science and Mathematics Association, Lexington, KY, United States."
+            },
+            {
+              "text": "Pinkston, G., Asim, S., Hughes, M., Ridout, S, & Ridout, P. (2017, June 26). Frugal finds for STEM and STEAM [Conference presentation]. International Society of Technology in Education, San Antonio, TX, United States."
+            },
+            {
+              "text": "Pinkston, G., Ridout, Hughes, M., & Asim, S. (2016, November). Science, technology, engineering and mathematics (STEM) on a shoestring. [Conference presentation]. Association of Third World Studies, New Albany, IN, United States."
+            },
+            {
+              "text": "Woods, C., Asim, S., & Fields, M. (2014, February). Beliefs of STEM pre-service teachers toward project-based instruction [Conference Presentation]. Paper presented to Texas Science, Technology, Engineering and Mathematics (T-STEM). Dallas, TX."
+            },
+            {
+              "text": "Asim, S. (2013, September). SIOP Model as a part of model lesson for UTeach innovation. [Conference Presentation] Model lesson presented to the 13th Annual Conference of Texas Association for the Improvement of Reading (TAIR). Denton, TX."
+            },
+            {
+              "text": "Asim, S. (2003, June). Beginner’s educational adventure in coastal hydraulic engineering and Science New York State Marine Educators [Conference Presentation]. (NYSME). Southampton, NY."
+            },
+            {
+              "text": "Asim, S. (2003, June). Chemistry pedagogy. [Conference Presentation]. Science Council of New York City (SCONYC). Queens, NY."
+            }
+          ]
+        },
+        {
+          "title": "Invited external workshops, presentations and keynotes",
+          "refs": [
+            {
+              "text": "Asim, S. (2025, March 4th) Classroom Management Strategies: Insights for New and Preservice Teachers. Five Star, https://inlearninglab.com/resources/classroom-management-strategies-insights-for-new-and-preservice-teachers"
+            },
+            {
+              "text": "Asim, S. (2024, April 20th). Highlighting international stem role models for rural elementary science preservice teaching using children's literature: an action research study. International Conference on Education Mathematics, Science and Technology Education. Antalya, Turkey"
+            },
+            {
+              "text": "Invited Session Co-Facilitator: Asim, S. and Albrecht, D. (2024, April 12th). Inclusion of English Learners in STEM: The Why and the How. Presented at the Diversity Summit Indiana University Southeast"
+            },
+            {
+              "text": "Invited Speaker: Asim, S. (2023, October 13th). Insights from Sharing INDI with Elementary Educators. Presented at WPLC IU Foundation Bloomington, IN."
+            },
+            {
+              "text": "Invited Session Panelist: Asim, S. (2023, October 6th). Operationalizing a Global Lens: Updating Elementary Science Methods Courses Through Picture Books. Virtual Conference on Globalization and Internationalization of Teacher Education and Related Subjects."
+            },
+            {
+              "text": "Invited Session Co-Facilitator: Asim, S. (2023, September 8th). Multimedia and Adobe Express. Presented at online for IU Digital Gardeners Faculty"
+            },
+            {
+              "text": "Invited Keynote Speaker: Asim, S. (2022, April 23rd). Power, Privilege, and Prejudice Embedded in Ed Tech: Pedagogies of Inquiry Toward More Just Technology Integration. Presented at AERA San Diego, CA."
+            },
+            {
+              "text": "Invited Workshop Facilitator: Asim, S. (2021, December 21st). Accomplishing Your Vision through Grants: Academic Writing Overview. Presented at Lahore College for Women University."
+            },
+            {
+              "text": "Invited Workshop Facilitator: Asim, S. (2021, May 26-27th). Leveraging Augmented and Virtual reality in our STEM teaching practices. Presented at University of Evansville."
+            },
+            {
+              "text": "Invited Workshop Facilitator: Asim, S. (2020, December 7th). Preparing for Science Fairs. Presented at Nur Islamic School."
+            },
+            {
+              "text": "Invited Keynote Speaker: Asim, S. (2020, October 17th). Boosting Creativity and Innovation in STEM Classrooms. Presented at Physics Day at Texas A&M Commerce."
+            },
+            {
+              "text": "Invited Consultant: Asim, S. (2020, March 14th). Resources for Computer Science and STEM education. Presented at University of Evansville."
+            },
+            {
+              "text": "Invited Speaker: Asim, S. (2017, March 24th). Cultures of Pakistan and the Muslim world, at the Inaugural Cultural Diversity Day at Lowe Elementary."
+            },
+            {
+              "text": "Invited Keynote Speaker: Asim, S. (2016, October 7th). Promoting education in the West. Presented at the Islamic School of Louisville Middle School Fundraiser. Louisville, KY."
+            }
+          ]
+        },
+        {
+          "title": "Invited internal keynotes and presentations",
+          "refs": [
+            {
+              "text": "Asim, S. (2025, October 23). Crafting your narrative: Sprinkling in special ingredients. IUS ILTE"
+            },
+            {
+              "text": "Asim, S. (2025, October 3). 15th Anniversary of WPLC. Grant Showcase. at IU Bloomington, IN"
+            },
+            {
+              "text": "Dimitrieska, V. & Asim, S. (2025, May 21). Bridging Differences: Internationalization as a Change Vehicle. Institute for Curriculum and Campus Internationalization at IU Bloomington, IN"
+            },
+            {
+              "text": "Dimitrieska, V. & Asim, S. (2025, May 19). Bridging Differences: Internationalization as a Change Vehicle. Institute for Curriculum and Campus Internationalization at IU Bloomington, IN"
+            },
+            {
+              "text": "Asim, S. (2025, Jan 31). FACET Symposium Presentation on AI. Presented on Zoom."
+            },
+            {
+              "text": "Asim, S. (2025, Jan 31). Pinnacle Presentation. Presented at IUS IQ Wall.",
+              "links": [
+                {
+                  "text": "Watch the presentation",
+                  "url": "https://iu.mediaspace.kaltura.com/playlist/dedicated/373301842/1_xkdcuh4w/1_sqo7bn1h"
+                }
+              ]
+            },
+            {
+              "text": "Asim, S. (2024, October 16). Civility in a Diverse Nation in Times of Tension. UC 127"
+            },
+            {
+              "text": "Asim, S. (2023, September 26th). Guest Researcher Presented at IUS in HON-H215 for Dr. Rebekeh Dement"
+            },
+            {
+              "text": "Asim, S., & McDonald, J. (2022). Cultivating a global science culture with elementary preservice teachers using children’s literature. Symposium at Indiana University Bloomington for Globalizing Rural Science Teacher Preparation."
+            },
+            {
+              "text": "Asim, S. (2022, May 5th). Keeping a look ahead. Presented IUS Honors Convocation."
+            },
+            {
+              "text": "Asim, S. (2022, April 14th). Glimpse into Islam. Presented IUS Interfaith Panel."
+            },
+            {
+              "text": "Asim, S. (2022, February 16th). Summer Achievements in Research and Creativity. Presented at IUS for R&G."
+            },
+            {
+              "text": "Asim, S. (2022, January 26th). Joy of Teaching. Presented at IUS for ILTE."
+            },
+            {
+              "text": "Asim, S. (2021, April 23rd). Embracing my “Magic School Bus” journey to academia. Presented Keynote Address at IUS Student Conference."
+            },
+            {
+              "text": "Asim, S. (2021, January 14th). IU WPLC: Your Impact in Action “Grant Spotlight.” Presented at the Inaugural Grant Spotlight for IU WPLC."
+            },
+            {
+              "text": "Asim, S. (2020, September 18th). Say What, I Didn’t Know about that! Edtech Apps Presented IUS to Block 3."
+            },
+            {
+              "text": "Asim, S. (2020, August 19th). Promoting Global Civic Literacy through Science & Technology Education. Presented at IUS The Global Civic Literacy Summit."
+            },
+            {
+              "text": "Asim, S. (2019, September 27th). Bringing Augmented Reality into our STEM classrooms. Presented at IUS Bicentennial Faculty Research and Creativity Day."
+            },
+            {
+              "text": "Zollman, A., Asim, S., Camahalan, F., Coker-Kolo, D., Hollenbeck, J., Pinkston, G. & Ramachandran, S. (2019, September 27th). Growing Tomorrow's STEM Teachers - STEM Education. Poster Presentation."
+            },
+            {
+              "text": "Asim, S. (2019, August 23rd). Building Your Online Social Media presence. Presented to Block 1 Seminar."
+            },
+            {
+              "text": "Asim, S. (2019, February 26th). Dilemmas of a Muslim student. Author talk. Presentation and Q&A session for Dr. Fisher’s FYS class."
+            },
+            {
+              "text": "Asim, S. (2022, February 16th). Summer Achievements in Research and Creativity. Presented at IUS for R&G."
+            },
+            {
+              "text": "Asim, S. (2019, February 21st). Dilemmas of a Muslim student. Author talk. Presentation and Q&A session for Dr. Hollenbeck’s FYS class."
+            },
+            {
+              "text": "Asim, S. (2018, September 24th). Dilemmas of a Muslim student. Author talk. Presentation and Q&A session for Dr. Hollenbeck’s FYS class."
+            },
+            {
+              "text": "Asim, S. (2018, April 19th). Supporting the individual learner through grounding educational practice by using educational technology. Presented Keynote Address at IUS Student Conference."
+            },
+            {
+              "text": "Asim, S. (2018, March 1st). Essential tech tools using Nearpod platform. Presented to Graduate Secondary Students."
+            },
+            {
+              "text": "Asim, S. (2018, February 21st). Preparing future STEM educators by learning across informal science environments. Presented to IUS Faculty."
+            },
+            {
+              "text": "Asim, S. (2018, February 19th). Educational technology introduction and overview. Presented to A2T."
+            },
+            {
+              "text": "Asim, S. (2018, January 30th). Overview of digital footprint and use of social media. Presented to Block 1."
+            },
+            {
+              "text": "Asim, S. (2017, December 4th). Creating a digital portfolio. Presented to Block 4 Seminar."
+            },
+            {
+              "text": "Asim, S. (2017, August 18th). Online media presence. Presented to Block 1 Seminar."
+            },
+            {
+              "text": "Asim, S. (2016, September 23rd). SIOP Model language immersion. Presented to Block 3 Seminar."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "awards",
@@ -918,6 +2355,131 @@
             "year": "class of 2023",
             "note": null
           }
+        ],
+        "intro": "My work at IUS has always encompassed a multi-disciplinary lens in STEM education and cross-contextual learning environments. My research surrounds undergraduate students in the education program, fusing together educational technology to bring innovation, sustained engagement, and creativity as a central focus. The awards below are evidence to support the scholarship of teaching and learning as well as my commitment to serving diverse populations.",
+        "groups": [
+          {
+            "title": "Faculty honors (external)",
+            "items": [
+              {
+                "name": "Finalist: National Technology Leadership Initiative (NTLI) Finalist at ASTE Conference",
+                "year": "2024"
+              },
+              {
+                "name": "Selected: Sphero Hero",
+                "year": "2023"
+              },
+              {
+                "name": "Finalist: National Technology Leadership Initiative (NTLI) Finalist at ASTE Conference",
+                "year": "2023"
+              },
+              {
+                "name": "Nominated: American Education Research Association (AERA) SIG-TACTL Best Paper Award",
+                "year": "2022"
+              },
+              {
+                "name": "Nominated: School Science and Mathematics Association (SSMA) Outstanding Early Career Scholar Award (Research Award)",
+                "year": "2021"
+              },
+              {
+                "name": "Recipient: Society of Information Technology and Technology Education (SITE) Emerging Leader (attended National Technology Leadership Summit)",
+                "year": "2020"
+              },
+              {
+                "name": "Selected Participant: PERSIST Pre-Conference workshop, Association of Science Teacher Education (ASTE)",
+                "year": "2019"
+              },
+              {
+                "name": "Recipient: SITE Poster Presentation Award at SITE Conference (Research Award)",
+                "year": "2018"
+              },
+              {
+                "name": "Selected Participant: American Educational Research Association (AERA) Div C New Faculty Mentoring Program Pre-Conference Workshop",
+                "year": "2019"
+              },
+              {
+                "name": "Selected Participant: AERA Div K Early Career Scholar Pre-Conference Seminar",
+                "year": "2017"
+              },
+              {
+                "name": "Selected Recipient: AERA Div H Mentoring Program",
+                "year": "2017"
+              },
+              {
+                "name": "Selected Recipient: National Association of Research in Science Teaching (NARST) Jhumki Basu Scholar Award",
+                "year": "2017"
+              }
+            ]
+          },
+          {
+            "title": "IU Southeast faculty honors (teaching)",
+            "items": [
+              {
+                "name": "Nominee: IUS Distinguished Teaching award (faculty nomination)",
+                "year": "2025"
+              },
+              {
+                "name": "Nominee: FACET PA Mack Teaching award (campus nomination)",
+                "year": "2022"
+              },
+              {
+                "name": "Nominee: IUS Faculty Innovator with Ms. Hughes (faculty nomination)",
+                "year": "2024"
+              },
+              {
+                "name": "Nominee: IU Distinguished Teaching award (campus nomination)",
+                "year": "2022"
+              },
+              {
+                "name": "Faculty Innovator collaboration with Dr. Suranga Hettiarachchi (faculty nomination)",
+                "year": "2022"
+              },
+              {
+                "name": "FACET Innovate Creative Use of Online Tools",
+                "year": "2021",
+                "links": [
+                  {
+                    "text": "Archived copy",
+                    "url": "https://web.archive.org/web/20250328092537/https://facet.iu.edu/programs-events/innovate_awards/winners-and-finalists.html"
+                  }
+                ]
+              },
+              {
+                "name": "Nominee: Faculty Innovator collaboration with Dr. John Ross (faculty nomination)",
+                "year": "2021"
+              },
+              {
+                "name": "Nominee: FACET fellow (faculty nomination)",
+                "year": "2021"
+              },
+              {
+                "name": "Nominee: IUS Faculty Innovator (faculty nomination)",
+                "year": "2019"
+              }
+            ]
+          },
+          {
+            "title": "IU Southeast faculty honors (research)",
+            "items": [
+              {
+                "name": "Best Oral Presentation at inaugural IUS Research and Creativity Day",
+                "year": "2019"
+              }
+            ]
+          },
+          {
+            "title": "IU Southeast faculty honors (service)",
+            "items": [
+              {
+                "name": "Nominee: IUS Campus Commitment Award (student nominated through Student Life)",
+                "year": "2018"
+              },
+              {
+                "name": "Nominee: IUS Chancellor’s Diversity Award (student nominated)",
+                "year": "2017"
+              }
+            ]
+          }
         ]
       }
     },
@@ -958,8 +2520,8 @@
             },
             {
               "label": "LinkedIn",
-              "text": "drsumreenstem",
-              "url": "https://www.linkedin.com/in/drsumreenstem/"
+              "text": "sumreen-asim",
+              "url": "https://www.linkedin.com/in/sumreen-asim/"
             },
             {
               "label": "University profile",
@@ -983,7 +2545,12 @@
             "outlet": "Transformative Teaching at IU FACET podcast",
             "year": "2024",
             "description": "A conversation about teaching and pedagogy.",
-            "links": []
+            "links": [
+              {
+                "text": "Listen on SoundCloud",
+                "url": "https://soundcloud.com/user-692937003/ep-34-sumreen-asim"
+              }
+            ]
           },
           {
             "title": "Confronting the Tools of the Oppressor",
@@ -1026,34 +2593,59 @@
         "title": "News and Features",
         "items": [
           {
-            "title": "Read It Right Radio Show collaboration",
+            "title": "IU Southeast professor Dr. Sumreen Asim collaborating on Read It Right Radio Show podcast",
             "outlet": "IU Southeast Media",
             "year": "2026",
-            "links": []
+            "links": [
+              {
+                "text": "Read the story",
+                "url": "https://news.iu.edu/southeast/live/news/52805-iu-southeast-professor-dr-sumreen-asim"
+              }
+            ]
           },
           {
             "title": "Trail Blazer",
             "outlet": "STEM Crew Magazine",
             "year": "2025",
-            "links": []
+            "links": [
+              {
+                "text": "See the post",
+                "url": "https://www.linkedin.com/posts/stemcrewmag_stemeducation-stem-stemcrewnmag-activity-7366861057132343299-v0Ki/"
+              }
+            ]
           },
           {
             "title": "IU Southeast Trains Indiana Teachers on STEM Concepts",
             "outlet": "IU Southeast",
             "year": "2023",
-            "links": []
+            "links": [
+              {
+                "text": "Archived copy",
+                "url": "https://web.archive.org/web/20230210022329/https://now.ius.edu/2023/02/iu-southeast-trains-indiana-teachers-on-stem-concepts/"
+              }
+            ]
           },
           {
             "title": "Sumreen Asim Is PI on NSF NOYCE Track 4 Research Grant",
             "outlet": "IU Southeast",
             "year": "2022",
-            "links": []
+            "links": [
+              {
+                "text": "Archived copy",
+                "url": "https://web.archive.org/web/20220408014548/https://now.ius.edu/2022/04/sumreen-asim-is-pi-on-nsf-noyce-track-4-research-grant/"
+              }
+            ]
           },
           {
-            "title": "Growing Tomorrow’s STEM Teachers Program Welcomes New Participants",
+            "title": "Growing Tomorrow’s STEM Educators Program Welcomes New Participants",
             "outlet": "IU Southeast",
             "year": "2020",
-            "links": []
+            "links": [
+              {
+                "text": "Archived copy",
+                "url": "https://web.archive.org/web/20201228203004/https://now.ius.edu/2020/12/growing-tomorrows-stem-educators-program-welcomes-new-participants/"
+              }
+            ]
           }
         ]
       },
@@ -1063,6 +2655,275 @@
           "text": "Contact me.",
           "url": "mailto:sumreenasimphd@gmail.com"
         }
+      },
+      "more_news": {
+        "title": "More interviews and press coverage",
+        "items": [
+          {
+            "title": "Three IU Southeast faculty inducted into FACET Class of 2025",
+            "outlet": "IU Southeast",
+            "year": "June 2025",
+            "links": [
+              {
+                "text": "Read the story",
+                "url": "https://news.iu.edu/southeast/live/news/46153-three-iu-southeast-faculty-inducted-into-facet-class-o"
+              }
+            ]
+          },
+          {
+            "title": "Eight complete Indiana University Diversity, Equity, and Inclusion Leadership Certification Program",
+            "outlet": "Chang, S., IU Southeast",
+            "year": "August 2023",
+            "links": [
+              {
+                "text": "Archived copy",
+                "url": "https://web.archive.org/web/20230818152823/https://now.ius.edu/2023/08/eight-complete-indiana-university-diversity-equity-and-inclusion-leadership-certification-program/"
+              }
+            ]
+          },
+          {
+            "title": "Alumni and community partners join STEM Teachers’ Summer Institute",
+            "outlet": "Zollman, A., IU Southeast",
+            "year": "July 2023",
+            "links": [
+              {
+                "text": "Archived copy",
+                "url": "https://web.archive.org/web/20230818152815/https://now.ius.edu/2023/07/alumni-and-community-partners-join-stem-teachers-summer-institute/"
+              }
+            ]
+          },
+          {
+            "title": "2023 Conference Highlights",
+            "outlet": "AERA TACL SIG",
+            "year": null,
+            "links": [
+              {
+                "text": "Read the highlights",
+                "url": "https://www.aera.net/SIG151/Message-from-TACTL-Chair"
+              }
+            ]
+          },
+          {
+            "title": "2022 Conference Highlights",
+            "outlet": "AERA TACL SIG",
+            "year": null,
+            "links": [
+              {
+                "text": "Read the highlights",
+                "url": "https://www.aera.net/SIG151/Message-from-TACTL-Chair"
+              }
+            ]
+          },
+          {
+            "title": "National STEM Cell Foundation Hosts Mini STEM Conference and Launches STEM Scholar Library",
+            "outlet": "NSCF",
+            "year": null,
+            "links": [
+              {
+                "text": "Read the story",
+                "url": "https://nationalstemcellfoundation.org/news/national-stem-cell-foundation-hosts-mini-stem-conference-and-launches-stem-scholar-library/"
+              }
+            ]
+          },
+          {
+            "title": "Campus community recognizes recipients of 2020 Distinguished Teaching and Service Awards",
+            "outlet": "Krolak, S., IU Southeast",
+            "year": "August 2020",
+            "links": [
+              {
+                "text": "Archived copy",
+                "url": "https://web.archive.org/web/20201020064941/https://now.ius.edu/2020/10/campus-community-recognizes-recipients-of-2020-distinguished-teaching-and-service-awards/"
+              }
+            ]
+          },
+          {
+            "title": "Sumreen Asim recognized as a SITE Emerging Leader 2020",
+            "outlet": "Krolak, S., IU Southeast",
+            "year": "August 2020",
+            "links": [
+              {
+                "text": "Archived copy",
+                "url": "https://web.archive.org/web/20201020063416/https://now.ius.edu/2020/09/sumreen-asim-recognized-as-a-site-emerging-leader-for-2020/"
+              }
+            ]
+          },
+          {
+            "title": "Dr. Sumreen Asim is the 2019-20 ILTE faculty innovator of the year",
+            "outlet": "Krolak, S., IU Southeast",
+            "year": "August 2020",
+            "links": [
+              {
+                "text": "Archived copy",
+                "url": "https://web.archive.org/web/20200930040827/https://now.ius.edu/2020/08/dr-sumreen-asim-is-the-2019-20-ilte-faculty-innovator-of-the-year/"
+              }
+            ]
+          },
+          {
+            "title": "Technology integration specialist Jaime Donally shares the latest in augmented and virtual reality with education instructors and students",
+            "outlet": "Krolak, S., IU Southeast",
+            "year": "March 2020",
+            "links": [
+              {
+                "text": "Archived copy",
+                "url": "https://web.archive.org/web/20200815135949/https://now.ius.edu/2020/03/technology-integration-specialist-jaime-donally-shares-the-latest-in-augmented-and-virtual-reality-with-education-instructors-and-students/"
+              }
+            ]
+          },
+          {
+            "title": "Sumreen Asim honored by Hoosier Association of Science Teachers",
+            "outlet": "Krolak, S., IU Southeast",
+            "year": "February 2020",
+            "links": [
+              {
+                "text": "Archived copy",
+                "url": "https://web.archive.org/web/20200804114443/https://now.ius.edu/2020/02/sumreen-asim-honored-by-hoosier-association-of-science-teachers/"
+              }
+            ]
+          },
+          {
+            "title": "Faculty Innovator: Sumreen Asim",
+            "outlet": "Krolak, S., IU Southeast",
+            "year": "January 2020",
+            "links": [
+              {
+                "text": "Archived copy",
+                "url": "https://web.archive.org/web/20200804115805/https://now.ius.edu/2020/01/faculty-innovator-sumreen-asim/"
+              }
+            ]
+          },
+          {
+            "title": "How do you celebrate holidays?",
+            "outlet": "IUS Marketing",
+            "year": "December 2019",
+            "links": [
+              {
+                "text": "Watch on YouTube",
+                "url": "https://www.youtube.com/watch?v=m4e7-frEXIE"
+              }
+            ]
+          },
+          {
+            "title": "IUS professor forms Muslim Student Association: MSA creates a community of inclusion and acceptance",
+            "outlet": "Gregg, J., The Horizon",
+            "year": "December 2019",
+            "links": [
+              {
+                "text": "Read the story",
+                "url": "https://iushorizon.com/24393/features/ius-professor-forms-muslim-student-association/"
+              }
+            ]
+          },
+          {
+            "title": "New horizons for New Neighbors Education Center",
+            "outlet": "Krolak, S., IU Southeast",
+            "year": "October 2019",
+            "links": [
+              {
+                "text": "Archived copy",
+                "url": "https://web.archive.org/web/20191119001345/https://now.ius.edu/2019/10/new-horizons-for-new-neighbors-education-center/"
+              }
+            ]
+          },
+          {
+            "title": "IU Southeast receives Samtec Cares grant for upgrade to STEM Learning Laboratory",
+            "outlet": "Krolak, S., IU Southeast",
+            "year": "July 2019",
+            "links": [
+              {
+                "text": "Archived copy",
+                "url": "https://web.archive.org/web/20190825231002/https://now.ius.edu/2019/08/iu-southeast-receives-samtec-cares-grant-for-upgrade-to-stem-learning-laboratory/"
+              }
+            ]
+          },
+          {
+            "title": "Grant for augmented reality boosts STEM teacher education at IU Southeast",
+            "outlet": "Krolak, S., IU Southeast",
+            "year": "July 2019",
+            "links": [
+              {
+                "text": "Archived copy",
+                "url": "https://web.archive.org/web/20190825223701/https://now.ius.edu/2019/07/grant-for-augmented-reality-boosts-stem-teacher-education-at-iu-southeast/"
+              }
+            ]
+          },
+          {
+            "title": "IU Southeast faculty members receive Trustees Teaching Awards",
+            "outlet": "Krolak, S., IU Southeast",
+            "year": "May 2019",
+            "links": [
+              {
+                "text": "Archived copy",
+                "url": "https://web.archive.org/web/20190826084834/https://now.ius.edu/2019/05/iu-southeast-faculty-members-receive-trustees-teaching-awards/"
+              }
+            ]
+          },
+          {
+            "title": "Dr. Sumreen Asim presentation shines at Clute International Conference on Education",
+            "outlet": "Krolak, S., IU Southeast",
+            "year": "January 2019",
+            "links": [
+              {
+                "text": "Archived copy",
+                "url": "https://web.archive.org/web/20190821002541/https://now.ius.edu/2019/01/dr-sumreen-asim-presentation-shines-at-clute-international-conference-on-education/"
+              }
+            ]
+          },
+          {
+            "title": "Sumreen Asim wins award for research addressing fear of science in teacher ed",
+            "outlet": "Krolak, S., IU Southeast",
+            "year": "April 2018",
+            "links": [
+              {
+                "text": "Archived copy",
+                "url": "https://web.archive.org/web/20190717185955/https://now.ius.edu/2018/04/sumreen-asim-wins-award-for-research-addressing-fear-of-science-in-teacher-ed/"
+              }
+            ]
+          },
+          {
+            "title": "School of Education receives grant to offer 12 free credit hours for Advance to Teaching and dual-credit candidates in STEM fields",
+            "outlet": "Krolak, S., IU Southeast",
+            "year": "January 2018",
+            "links": [
+              {
+                "text": "Archived copy",
+                "url": "https://web.archive.org/web/20190717182717/https://now.ius.edu/2018/01/school-of-education-receives-grant-to-offer-12-free-credit-hours-for-advance-to-teaching-and-dual-credit-candidates-in-stem-fields/"
+              }
+            ]
+          },
+          {
+            "title": "Retired Professor donated land to IUS",
+            "outlet": "Boyle, J., News and Tribune",
+            "year": "May 2017",
+            "links": [
+              {
+                "text": "Read the story",
+                "url": "https://www.newsandtribune.com/news/clark_county/retired-professor-donates-land-to-iu-southeast/article_d5e4e718-302c-11e7-88b0-7b9109beb4cb.html"
+              }
+            ]
+          },
+          {
+            "title": "Education faculty Sumreen Asim takes part in high-profile photo exhibit, “Americans.”",
+            "outlet": "Krolak, S., IU Southeast",
+            "year": "March 2017",
+            "links": [
+              {
+                "text": "Archived copy",
+                "url": "https://web.archive.org/web/20230514185005/https://now.ius.edu/2017/04/education-faculty-sumreen-asim-takes-part-in-high-profile-photo-exhibit-americans/"
+              }
+            ]
+          },
+          {
+            "title": "Recent COE doctoral grad earns scholar award from international organization",
+            "outlet": "UNT",
+            "year": "March 2016",
+            "links": [
+              {
+                "text": "Archived copy",
+                "url": "https://web.archive.org/web/20160820112141/http://www.coe.unt.edu/news/recent-coe-doctoral-grad-earns-scholar-award-international-organization"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -1336,23 +3197,23 @@
             "items": [
               {
                 "when": "2024 to present",
-                "title": "Professor",
-                "description": null
+                "title": "Full Professor, Science & Technology",
+                "description": "College of Education, Arts and Human Services"
               },
               {
-                "when": "2025",
+                "when": "Jan 2025 to Aug 2025",
                 "title": "IU Southeast Administrative Faculty Fellow",
                 "description": "Built innovation, programming, and outreach with community stakeholders, including industry partners."
               },
               {
                 "when": "2022 to 2024",
-                "title": "Associate Professor",
-                "description": null
+                "title": "Associate Professor, Science & Technology (Tenured)",
+                "description": "School of Education"
               },
               {
                 "when": "2016 to 2022",
-                "title": "Assistant Professor",
-                "description": "Taught science methods, technology integration, and math assessment; supervised clinical placements and advised students."
+                "title": "Assistant Professor, Science & Technology Education",
+                "description": "Taught science methods, technology integration, and math assessment; supervised clinical placements and advised students. Taught undergraduate and graduate science methods, educational technology, mathematics problem solving, travel-study/informal science, independent study, and student-teaching supervision. Designed and revised curriculum for preservice and in-service educators and integrated STEM, inquiry, educational technology, computer science, and culturally responsive practices."
               }
             ]
           },
@@ -1360,9 +3221,14 @@
             "title": "Service and consulting",
             "items": [
               {
+                "when": "2025 to present",
+                "title": "Advisory Board Member",
+                "description": "Indiana University Study of Global Change, Bloomington, IN"
+              },
+              {
                 "when": "2024 to present",
                 "title": "Advisory Board Member",
-                "description": "Wilson Education Service Center"
+                "description": "Wilson Education Service Center, Charlestown, IN"
               },
               {
                 "when": "2024 to 2025",
@@ -1380,29 +3246,120 @@
             "title": "Earlier career",
             "items": [
               {
-                "when": "2012 to 2016",
-                "title": "Adjunct Faculty and Graduate Teaching Assistant",
-                "description": "University of North Texas. Taught science methods, co-taught math methods and Professional Issues in Secondary Education, and worked with preservice middle and high school teachers at a UTeach replication site."
+                "when": "2014 to 2016",
+                "title": "Adjunct Faculty",
+                "description": "Teacher Education and Administration, University of North Texas, Denton, TX. Taught science methods, co-taught math methods and Professional Issues in Secondary Education. Iterated on and developed curriculum for Science in EC-6 Methods/Science in Middle School, Math in EC-6 Methods, and Professional Issues in Teaching."
               },
               {
-                "when": "2011 to 2013",
-                "title": "Certified Speaker and Board Member",
+                "when": "2013 to 2015",
+                "title": "Graduate Research Assistant",
+                "description": "AVATAR Program, North Texas P-16 Council, University of North Texas, Denton, TX. Supported project management, implementation, and grant-funded curriculum/module development.",
+                "links": [
+                  {
+                    "text": "AVATAR",
+                    "url": "http://www.untavatar.org/"
+                  }
+                ]
+              },
+              {
+                "when": "2012 to 2014",
+                "title": "Graduate Teaching Assistant",
+                "description": "Teach North Texas, University of North Texas, Denton, TX. Worked with preservice middle and high school teachers at a UTeach replication site. Collaboratively developed STEM curriculum for undergraduate STEP 1 & STEP 2. Student Mentor. Clinical Supervisor for Science Content."
+              },
+              {
+                "when": "2011 to 2016",
+                "title": "Board Member and Certified Speaker",
                 "description": "Islamic Speakers Bureau, DFW. Presented to educators on understanding Muslim students and building inclusive classrooms."
               },
               {
-                "when": "2005 to 2006",
-                "title": "Lecturer",
-                "description": "University of Phoenix. Environmental studies."
+                "when": "2004 to 2005",
+                "title": "Faculty",
+                "description": "AXIA College, University of Phoenix. Taught online: Environmental Science."
               },
               {
-                "when": "2003",
+                "when": "Spring 2003",
                 "title": "Adjunct Lecturer",
-                "description": "City University of New York"
+                "description": "CUNY Brooklyn College, Brooklyn, NY. Taught and supervised face-to-face: Elementary Science Methods and Clinical Experience."
               },
               {
-                "when": "2000 to 2002",
-                "title": "Science Cluster Teacher",
-                "description": "NYC Department of Education. Taught K–5 science with SCIS kits."
+                "when": "Spring 2003",
+                "title": "Educational Consultant",
+                "description": "CUNY Brooklyn College, Brooklyn, NY. Developed curriculum for Marine Science Education."
+              }
+            ]
+          },
+          {
+            "title": "K-12 professional experience",
+            "items": [
+              {
+                "when": "Dec 2003 to May 2012",
+                "title": "Tutor",
+                "description": "Keller, TX"
+              },
+              {
+                "when": "Dec 2000 to Sept 2002",
+                "title": "Teacher, Science Cluster",
+                "description": "PS-71, Queens, District 24, Ridgewood, NY. NYC Department of Education. Taught K–5 science with SCIS kits."
+              },
+              {
+                "when": "Sept 1999 to Nov 2000",
+                "title": "Teacher",
+                "description": "Al-Noor School, Brooklyn, NY"
+              },
+              {
+                "when": "July 1999 to Aug 1999",
+                "title": "Reading Teacher (Summer Academy)",
+                "description": "Westhampton Beach Elementary School, Westhampton, NY"
+              },
+              {
+                "when": "Jan 1999 to June 1999",
+                "title": "Substitute Teacher (K-7)",
+                "description": "Westhampton Beach Elementary School; Riverhead Central School District; South Manor School District, Long Island, NY"
+              },
+              {
+                "when": "Sept 1996 to May 1997",
+                "title": "Teacher Assistant",
+                "description": "Early-childhood Center at Brooklyn College, Brooklyn, NY"
+              }
+            ]
+          },
+          {
+            "title": "Retail and business experience",
+            "items": [
+              {
+                "when": "2005 to 2010",
+                "title": "Muslim Styles Clothing Business (Self-Employed)",
+                "description": "Keller, TX"
+              },
+              {
+                "when": "2005 to 2006",
+                "title": "Mary Kay Beauty Consultant (Self-Employed)",
+                "description": "Watauga, TX"
+              },
+              {
+                "when": "1997 to 1999",
+                "title": "CVS Floor Supervisor",
+                "description": "South Hampton Beach, NY"
+              },
+              {
+                "when": "1996 to 1997",
+                "title": "CVS Cashier and Floor Supervisor",
+                "description": "Central Islip, NY"
+              },
+              {
+                "when": "1994 to 1996",
+                "title": "Gap Factory Outlet Store Cashier",
+                "description": "Tanger Outlets, Calverton, NY"
+              },
+              {
+                "when": "1993 to 1994",
+                "title": "Warner Bros Studio Stores Cashier",
+                "description": "Smith Haven Mall, Lake Grove, NY"
+              },
+              {
+                "when": "1989 to 1993",
+                "title": "Centerport Pharmacy and Mini Mart Cashier",
+                "description": "Centerport, NY"
               }
             ]
           }
@@ -1413,28 +3370,28 @@
         "items": [
           {
             "when": "2025 to 2026",
-            "title": "Graduate Certificate in Business Management",
-            "description": "IU Kelley School of Business"
+            "title": "Business Management Certificate",
+            "description": "Indiana University Kelley School of Business, Bloomington, IN"
           },
           {
             "when": "2009 to 2016",
             "title": "Ph.D., Curriculum and Instruction",
-            "description": "University of North Texas. Teaching Fellow; Kappa Delta Pi."
+            "description": "University of North Texas, Denton, TX. Minor: Educational Technology. Teaching Fellow; Kappa Delta Pi."
           },
           {
             "when": "2001 to 2003",
-            "title": "M.S., Science and Environmental Science Education",
-            "description": "Brooklyn College"
+            "title": "M.S., Environmental Science Education",
+            "description": "CUNY Brooklyn College, Brooklyn, NY"
           },
           {
             "when": "1997 to 1999",
-            "title": "Master’s, Elementary Education and Teaching",
-            "description": "Long Island University (Southampton College)"
+            "title": "M.S., Elementary Education",
+            "description": "Long Island University/Southampton Campus, Southampton, NY"
           },
           {
             "when": "1993 to 1997",
-            "title": "B.A., Psychology",
-            "description": "Brooklyn College"
+            "title": "B.S., Psychology",
+            "description": "CUNY Brooklyn College, Brooklyn, NY"
           }
         ]
       },
@@ -1466,7 +3423,542 @@
             "description": "National Council for Mental Wellbeing, 2022"
           }
         ]
-      }
+      },
+      "records": [
+        {
+          "title": "Academic leadership profile",
+          "intro": "Full Professor and STEM teacher educator with a sustained record of academic leadership, externally funded research, PK-12 teacher professional development, program development, and university-community partnerships. Principal Investigator, Co-PI, and Project Director on more than $1.44 million in externally funded STEM initiatives, including National Science Foundation and Indiana Commission for Higher Education projects. Experienced in project direction, budgeting, personnel, grant implementation, compliance/reporting, curriculum and program development, professional learning, and collaboration across higher education, schools, educational service centers, professional organizations, and community partners.",
+          "plain": [
+            "STEM Center/Program Leadership: developed cross-curricular STEM initiatives, strengthened graduate and undergraduate recruitment/retention efforts, and led regional collaborations around STEM teacher preparation.",
+            "Sponsored Projects: more than $1.44M in external funding; NSF PI; Project Director for multi-year statewide STEM teacher recruitment initiatives; foundation-funded STEM learning lab and educational technology projects.",
+            "PK-20 Partnerships and Outreach: designed and facilitated professional development with school corporations, educational service centers, professional organizations, and community/industry partners.",
+            "Research and Scholarship: 30+ publications; active research program in integrated STEM teacher preparation, teacher self-efficacy, AI and educational technology, culturally responsive teaching, and professional learning.",
+            "Administrative Leadership: experience with budgeting, personnel, planning, compliance"
+          ]
+        },
+        {
+          "title": "Leadership experience",
+          "groups": [
+            {
+              "items": [
+                {
+                  "when": "Jan 2025 to Aug 2025",
+                  "title": "IUS Administrative Faculty Fellow",
+                  "description": "Lead initiative for innovation for an off-campus space. Created a survey and disseminated survey to stakeholders."
+                },
+                {
+                  "when": "2023 to 2025",
+                  "title": "Co-Chair, Association of Science Teacher Educators (ASTE) Local Conference Planning Committee",
+                  "description": "Coordinated the field trip to Griffin MSI for the conference. Assisted in securing and vetting a keynote. Created the social media hype video. Worked with Equity for Land Acknowledgement. To lead on swag for most participants on Whova app."
+                },
+                {
+                  "when": "2023 to 2025",
+                  "title": "Co-Chair, Faculty Academy on Excellence in Teaching (FACET) Leadership Institute",
+                  "description": "Lead initiative for innovation with using Artificial Intelligence across IU. Communicated to leadership teams across IU campuses. Moderated the final presentations during the FACET 2025 Retreat."
+                },
+                {
+                  "when": "2023 to 2024",
+                  "title": "Co-Chair, Faculty Academy on Excellence in Teaching (FACET) Retreat",
+                  "description": "Assisted in planning the annual retreat. Collaborated across IU campuses. Reviewed proposals and vetted keynote."
+                },
+                {
+                  "when": "2021 to 2022",
+                  "title": "Chair, Search Committee for SOE Elementary Math Position",
+                  "description": "Worked with Dean of School of Education. Worked with the Search Committee: job description, application screening, interview questions and scheduling. Communicated and coordinated with candidates."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "University and school leadership service",
+          "groups": [
+            {
+              "items": [
+                {
+                  "when": "2025 to present",
+                  "title": "Member, IUS Campus-Wide Research and Grants Committee"
+                },
+                {
+                  "when": "2024 to present",
+                  "title": "Quality Matters Peer Reviewer"
+                },
+                {
+                  "when": "2019 to present",
+                  "title": "Faculty Sponsor, IUS Muslim Student Association"
+                },
+                {
+                  "when": "2018 to present",
+                  "title": "Peer Review, IUS Institute of Learning and Teaching Excellence"
+                },
+                {
+                  "when": "2025 to present",
+                  "title": "Member, IUS SOE CAEP Quality Team 3 Committee"
+                },
+                {
+                  "when": "2024 to 2026",
+                  "title": "Member, IU Research Affairs Committee"
+                },
+                {
+                  "when": "2024 to 2025",
+                  "title": "Member, IUS Faculty Board of Review Committee"
+                },
+                {
+                  "when": "2016 to 2025",
+                  "title": "Member, IUS SOE CAEP Quality Team 4 Committee"
+                },
+                {
+                  "when": "2023 to 2025",
+                  "title": "FACET Faculty Leadership Institute Committee"
+                },
+                {
+                  "when": "Spring 2025",
+                  "title": "Peer Review, Completed for Biology Course"
+                },
+                {
+                  "when": "Spring 2025",
+                  "title": "Member, IUS Strategic Enrollment Planning (Transfer Students Focus)"
+                },
+                {
+                  "when": "Spring 2025",
+                  "title": "Search and Screen Member, IU Director of Research and Faculty Development Search Committee"
+                },
+                {
+                  "when": "Spring 2025",
+                  "title": "Search and Screen Member, IU AVP Research Development Search Committee"
+                },
+                {
+                  "when": "2024 to 2025",
+                  "title": "Member, IDEAL Conference Advisory Board"
+                },
+                {
+                  "when": "2023 to 2024",
+                  "title": "Member, FACET Retreat Conference Planning Committee"
+                },
+                {
+                  "when": "Fall 2024",
+                  "title": "Search and Screen Member, IUS Project Management Search Committee"
+                },
+                {
+                  "when": "Fall 2024",
+                  "title": "Search and Screen Member, IUS Grants and Contract Specialist Search Committee"
+                },
+                {
+                  "when": "Spring 2024",
+                  "title": "Search and Screen Member, IUS School of Business Search Committee"
+                },
+                {
+                  "when": "Fall 2023",
+                  "title": "Search and Screen Member, IUS Vice Chancellor of Finance Search Committee"
+                },
+                {
+                  "when": "2021 to 2022",
+                  "title": "Member (Substitute), IUS Campus-Wide Research and Grants Committee"
+                },
+                {
+                  "when": "2021 to 2022",
+                  "title": "Member (Volunteer), IUS Campus Climate & Resilience Committee"
+                },
+                {
+                  "when": "2017 to 2020",
+                  "title": "Admin, IUS SOE Event Historian and Facebook"
+                },
+                {
+                  "when": "2018 to 2020",
+                  "title": "Admin, IUS School of Education (SOE) GTST Historian and Twitter Account Admin"
+                },
+                {
+                  "when": "Fall 2021",
+                  "title": "Member, IUS Future-Focused Learning Committee"
+                },
+                {
+                  "when": "2019 to 2022",
+                  "title": "Member, IUS SOE Technology Committee Co-Chair"
+                },
+                {
+                  "when": "2021 to 2022",
+                  "title": "Search and Screen Chair, SOE Math Education Faculty (Elem) Search Committee"
+                },
+                {
+                  "when": "2021 to 2022",
+                  "title": "External Member, Dean of Social Science Search Committee"
+                },
+                {
+                  "when": "Spring 2021",
+                  "title": "Peer Review, Formative for Career Academic Planning Course"
+                },
+                {
+                  "when": "2020 to 2021",
+                  "title": "Ad-Hoc Committee, Diversity, Inclusion and Equity (DEI) SOE Statement Revision"
+                },
+                {
+                  "when": "2019",
+                  "title": "Member, IUS Garden Club"
+                },
+                {
+                  "when": "2018 to 2019",
+                  "title": "FACET Leadership Initiative Research Group"
+                },
+                {
+                  "when": "2019 to 2020",
+                  "title": "Member, IUS Chancellor’s Review Committee"
+                },
+                {
+                  "when": "2017 to 2023",
+                  "title": "Member, IUS Campus-Wide Research and Grants Committee"
+                },
+                {
+                  "when": "2017 to 2019",
+                  "title": "Member, IUS Campus-Wide Research and Grants Committee"
+                },
+                {
+                  "when": "Spring 2018",
+                  "title": "Peer Review, Summative for Field Biology Course"
+                },
+                {
+                  "when": "2012 to 2016",
+                  "title": "Member, University of North Texas (UNT) Diversity and Equity Committee"
+                },
+                {
+                  "when": "2013 to 2014",
+                  "title": "Member, Search Committee, UNT Department of Teacher Education and Administration."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Professional and academic organizations",
+          "groups": [
+            {
+              "title": "Conference planning, on-site volunteer",
+              "items": [
+                {
+                  "when": "2026",
+                  "title": "Association of Science Teacher Educators (ASTE) Local Conference Planning Committee"
+                },
+                {
+                  "when": "2023",
+                  "title": "Society for Information Technology in Teacher Education (SITE) Session Planner for the Call for Proposals"
+                },
+                {
+                  "when": "2023 to 2025",
+                  "title": "Steering Committee Elementary K-5 Sessions for INCSPDWeek"
+                },
+                {
+                  "when": "2023",
+                  "title": "International Conference on Education Mathematics, Science and Technology Education (ICEMST) Conference Session Moderator"
+                },
+                {
+                  "when": "2022",
+                  "title": "ASTE Registration Desk Assistance"
+                },
+                {
+                  "when": "2021",
+                  "title": "Society for Information Technology in Teacher Education (SITE) Conference Planning"
+                },
+                {
+                  "when": "2021",
+                  "title": "Association of Science Teacher Educators (ASTE) Session Moderator"
+                },
+                {
+                  "when": "2020",
+                  "title": "Association of Science Teacher Educators (ASTE) Session Moderator"
+                },
+                {
+                  "when": "2019",
+                  "title": "International Society for Teacher in Education (ISTE) STEM Playground Volunteer"
+                },
+                {
+                  "when": "2017",
+                  "title": "ASTE Registration Desk Assistance"
+                }
+              ]
+            },
+            {
+              "title": "Conference reviewer",
+              "items": [
+                {
+                  "when": "2023",
+                  "title": "School Science and Mathematics Association Research Sessions"
+                },
+                {
+                  "when": "2022",
+                  "title": "ASTE: Association of Science Teacher Educators"
+                },
+                {
+                  "when": "2021",
+                  "title": "SSMA: School Science and Mathematics Association"
+                },
+                {
+                  "when": "2020",
+                  "title": "ISTE: International Society for Teacher in Education"
+                },
+                {
+                  "when": "2019",
+                  "title": "ISTE: International Society for Teacher in Education"
+                },
+                {
+                  "when": "2018",
+                  "title": "ISTE: International Society for Teacher in Education"
+                },
+                {
+                  "when": "2018",
+                  "title": "IAFOR: International Academic Forum Conference on Education"
+                },
+                {
+                  "when": "2017",
+                  "title": "ISTE: International Society for Teacher in Education"
+                }
+              ]
+            },
+            {
+              "title": "Journal reviewer and editor",
+              "items": [
+                {
+                  "when": "2023 to present",
+                  "title": "CITE CAD Library- Science Curator for Objects We Think With",
+                  "links": [
+                    {
+                      "text": "CAD Library",
+                      "url": "https://cadlibrary.org/"
+                    }
+                  ]
+                },
+                {
+                  "when": "Spring 2025",
+                  "title": "Journal of Research in Science Teaching (SOP) Task Force"
+                },
+                {
+                  "when": "2023 to 2025",
+                  "title": "Contemporary Issues in Technology and Teacher Education- Science Co-Editor",
+                  "links": [
+                    {
+                      "text": "Archived copy",
+                      "url": "https://web.archive.org/web/20231130150136/https://citejournal.org/people/sumreen-asim/"
+                    }
+                  ]
+                },
+                {
+                  "when": "2020 to 2022",
+                  "title": "Contemporary Issues in Technology and Teacher Education- Science (Reviewer)"
+                },
+                {
+                  "when": "2017 to 2020",
+                  "title": "Contemporary Issues in Technology and Teacher Education- Science (Editorial Board)"
+                },
+                {
+                  "when": "2020 to present",
+                  "title": "Journal of Teaching and Learning (Reviewer)",
+                  "links": [
+                    {
+                      "text": "Journal",
+                      "url": "https://scholarworks.iu.edu/journals/index.php/jotlt"
+                    }
+                  ]
+                },
+                {
+                  "when": "2020 to present",
+                  "title": "School Science and Mathematics Association (Reviewer)"
+                },
+                {
+                  "when": "2019 to present",
+                  "title": "Multicultural Perspectives (Reviewer)"
+                },
+                {
+                  "when": "2019 to present",
+                  "title": "Journal of Research in Science Teaching (Reviewer)"
+                },
+                {
+                  "when": "2014 to present",
+                  "title": "Electronic Journal of Science and Mathematics Education (Reviewer)"
+                }
+              ]
+            },
+            {
+              "title": "Judge",
+              "items": [
+                {
+                  "when": "2023",
+                  "title": "Science Fair Judge for Nur Islamic School"
+                },
+                {
+                  "when": "2019",
+                  "title": "Presentation Judge: IUS Student Research Conference"
+                },
+                {
+                  "when": "2019",
+                  "title": "Session Judge: Science Olympiad hosted at North Oldham High School"
+                },
+                {
+                  "when": "2017",
+                  "title": "Poster Judge: Society for Information Technology & Teacher Education (SITE)"
+                },
+                {
+                  "when": "2015",
+                  "title": "Poster Judge: Society for Information Technology & Teacher Education (SITE)"
+                }
+              ]
+            },
+            {
+              "title": "Conference award reviewer and committee contribution",
+              "items": [
+                {
+                  "when": "2025",
+                  "title": "Society for Information Technology in Teacher Education (SITE) Emerging Leader NTLS award"
+                },
+                {
+                  "when": "2024",
+                  "title": "Society for Information Technology in Teacher Education (SITE) Emerging Leader NTLS award"
+                },
+                {
+                  "when": "2023",
+                  "title": "Society for Information Technology in Teacher Education (SITE) Emerging Leader NTLS award"
+                },
+                {
+                  "when": "2023",
+                  "title": "Association of Science Teacher Educators Workshop Sessions for PD Committee"
+                },
+                {
+                  "when": "2022",
+                  "title": "Society for Information Technology in Teacher Education (SITE) Interactive Frontier Technologies XR, AI, and Makerspace"
+                },
+                {
+                  "when": "2022",
+                  "title": "Society for Information Technology in Teacher Education (SITE) Culture and Climate Committee Member"
+                },
+                {
+                  "when": "2021",
+                  "title": "Society for Information Technology in Teacher Education (SITE) Emerging Leader NTLS Award"
+                },
+                {
+                  "when": "2021",
+                  "title": "ASTE: National Technology Leadership Initiative (NTLI) Award supported by the Society for Information Technology in Teacher Education (SITE)",
+                  "links": [
+                    {
+                      "text": "Facebook post",
+                      "url": "https://www.facebook.com/groups/118720101792939/permalink/1403305266667743"
+                    }
+                  ]
+                },
+                {
+                  "when": "2017",
+                  "title": "ASTE: NTLI Award supported by SITE"
+                },
+                {
+                  "when": "2016",
+                  "title": "ASTE: NTLI Award supported by SITE"
+                }
+              ]
+            },
+            {
+              "title": "Miscellaneous",
+              "items": [
+                {
+                  "when": "2023",
+                  "title": "Participant at the STEMM Opportunity Alliance (SOA) Summit in Chicago"
+                },
+                {
+                  "when": "2023",
+                  "title": "Participant of the National Educational Technology Listening Session"
+                },
+                {
+                  "when": "2023",
+                  "title": "Mentor for ATE Induction System for New Professor (ISNP)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Community service",
+          "groups": [
+            {
+              "items": [
+                {
+                  "when": "2025 to present",
+                  "title": "Advisory Board Member",
+                  "description": "Global Center"
+                },
+                {
+                  "when": "2025 to present",
+                  "title": "Data Science Summit",
+                  "description": "Steering Committee"
+                },
+                {
+                  "when": "2020 to present",
+                  "title": "Educational Technology Service Consulting"
+                },
+                {
+                  "when": "2024 to present",
+                  "title": "Advisory Board Member",
+                  "description": "Wilson Education Service Center"
+                },
+                {
+                  "when": "2023 to present",
+                  "title": "Elementary Steering Committee Member (Hands-on K-5 Track)",
+                  "description": "Nextech"
+                },
+                {
+                  "when": "2020 to 2023",
+                  "title": "NSF funded STEM VRCE Advisory Board Member",
+                  "description": "Augmented Reality Expert in STEM Education"
+                },
+                {
+                  "when": "2021 to 2022",
+                  "title": "National STEM Cell Foundation (NSCF)",
+                  "description": "STEM Expert for Professional Development"
+                },
+                {
+                  "when": "2017 to 2020",
+                  "title": "Grant Consultant & Curriculum Reviewer",
+                  "description": "Teach a Kid Make Individual Life (TAKMIL), Louisville, KY"
+                },
+                {
+                  "when": "2016 to 2019",
+                  "title": "Educational Consultant/Story-Time",
+                  "description": "Louisville Islamic Center of Compassion, Louisville, KY"
+                },
+                {
+                  "when": "2016 to 2017",
+                  "title": "School Board Decision Making (SBDM)",
+                  "description": "Lowe Elementary (Elected)"
+                },
+                {
+                  "when": "2013 to 2016",
+                  "title": "Educational Consultant",
+                  "description": "Islamic Association of Tarrant County, Fort Worth, TX; Islamic Association of Mid-Cities, Fort Worth, TX"
+                },
+                {
+                  "when": "2011 to 2016",
+                  "title": "Board Member and Certified Speaker",
+                  "description": "Islamic Speakers Bureau-DFW"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Professional affiliations, past and present",
+          "plain": [
+            "International Society for Teacher in Education",
+            "Society for Information Technology & Teacher Education",
+            "Association of Science Teacher Educators",
+            "School Science and Mathematics Association",
+            "National Science Teaching Association",
+            "American Education Research Association",
+            "Clute Institute",
+            "International Academic Forum Conference on Education",
+            "Mid-Western Education Research Association",
+            "National Association for Research in Science Teaching",
+            "Mixed Methods International Research Association",
+            "Texas Association for Bilingual Education",
+            "Bilingual/ESL Education Association of the Metroplex",
+            "Kappa Delta Pi",
+            "Phi Delta Kappa"
+          ]
+        }
+      ]
     }
   ]
 }

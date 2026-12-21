@@ -37,7 +37,10 @@ const STOPS = [...jcfg.realms, ...(jcfg.tail ? [{ ...jcfg.tail, id: null }] : []
 const cite = t => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/(https?:\/\/[^\s<]+)/g, u => `<a href="${u}" rel="noopener" target="_blank">${u}</a>`);
 const mail = `mailto:${email}`;
 const det = (title, inner, cls) => `<details class="fold${cls ? ' ' + cls : ''}"><summary>${esc(title)}</summary>${inner}</details>`;
-const timeline = xs => `<ol class="tl">${xs.map(x => `<li>${x.when ? `<span class="when">${esc(x.when)}</span>` : ''}<div><strong>${esc(x.title)}</strong>${p(x.description)}</div></li>`).join('')}</ol>`;
+const timeline = xs => `<ol class="tl">${xs.map(x => `<li>${x.when ? `<span class="when">${esc(x.when)}</span>` : ''}<div><strong>${esc(x.title)}</strong>${p(x.description)}${links(x.links)}</div></li>`).join('')}</ol>`;
+// CV records: each is one collapsed drop-down holding an intro, a plain list, a citation list, or dated groups
+const refList = xs => `<ol class="bib">${xs.map(x => `<li>${cite(x.text).replace(/\bAsim, S\./g, '<b>$&</b>')}${(x.links || []).map(l => ` <a class="pl" href="${esc(l.url)}" rel="noopener" target="_blank">${esc(l.text)}</a>`).join('')}</li>`).join('')}</ol>`;
+const records = rs => (rs || []).map(r => det(r.title, `${p(r.intro)}${r.plain ? `<ul class="plain">${r.plain.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${r.refs ? refList(r.refs) : ''}${(r.groups || []).map(g => `${g.title ? `<h4>${esc(g.title)}</h4>` : ''}${p(g.intro)}${timeline(g.items)}`).join('')}`)).join('\n');
 const page = (id, title, inner) => `<div class="doc-page" id="page-${id}" data-title="${esc(title)}">${inner}</div>`;
 const PAGES = [{ id: 'publications', title: S.publications.title }, { id: 'media', title: S.media.title }, { id: 'tools', title: S.tools.title }];
 
@@ -59,11 +62,12 @@ ${det(S.publications.most_cited.title, `<ul class="cited">${S.publications.most_
 <div class="pubsearch"><label>${esc(CL.search_label)}<input type="search" data-pubsearch autocomplete="off" placeholder="Search"></label><p class="count" data-pubcount aria-live="polite"></p></div>
 <div data-pubs>${CL.groups.map(g => det(`${g.title} (${g.items.length})`, `<ol class="bib">${g.items.map(pubItem).join('')}</ol>`, 'pubgroup')).join('')}</div>
 <p class="count" data-pubnone hidden>No publications match. Try a coauthor’s surname or a word like STEM.</p>
-<h4>${esc(S.publications.more_scholarship.title)}</h4>${links(S.publications.more_scholarship.links)}`);
+<h4>${esc(S.publications.more_scholarship.title)}</h4>${p(S.publications.about)}${links(S.publications.more_scholarship.links)}`);
 
 const mediaPage = () => page('media', S.media.title, `<h3>${esc(S.media.title)}</h3>${p(S.media.intro, 'lede')}<h4>${esc(S.media.podcasts.title)}</h4>${items(S.media.podcasts.items, m =>
     `<li><strong>${esc(m.title)}</strong><span class="meta">${esc([m.outlet, m.year].filter(Boolean).join(' · '))}</span>${p(m.description)}${links(m.links)}</li>`)}
 <h4>${esc(S.media.news.title)}</h4>${items(S.media.news.items, m => `<li><strong>${esc(m.title)}</strong><span class="meta">${esc([m.outlet, m.year].filter(Boolean).join(' · '))}</span>${links(m.links)}</li>`)}
+${det(S.media.more_news.title, items(S.media.more_news.items, m => `<li><strong>${esc(m.title)}</strong><span class="meta">${esc([m.outlet, m.year].filter(Boolean).join(' · '))}</span>${links(m.links)}</li>`))}
 <p>${esc(S.media.cta.text)} <a href="${esc(S.media.cta.link.url || mail)}">${esc(S.media.cta.link.text)}</a></p>`);
 
 const toolsPage = () => page('tools', S.tools.title, `<h3>${esc(S.tools.title)}</h3>${S.tools.subgroups.map(g => `<h4>${esc(g.title)}</h4>${p(g.intro)}${items(g.items, it => it.name
@@ -76,27 +80,32 @@ const DOC = {
 ${det(S.home.at_a_glance.title, `<ul class="ledger">${S.home.at_a_glance.items.map(x => `<li><b>${esc(x.value)}</b><span>${esc(x.label)}</span></li>`).join('')}</ul>`)}
 ${det(S.home.gallery.title, `<div class="gallery">${S.home.gallery.items.map(g => `<figure><a href="${esc(g.src)}" target="_blank" rel="noopener" aria-label="Open the full photo: ${esc(g.alt)}"><img src="${esc(g.src)}" width="${g.width}" height="${g.height}" alt="${esc(g.alt)}" loading="lazy" decoding="async"></a><figcaption>${esc(g.caption)}</figcaption></figure>`).join('')}</div>`)}`,
 
-  teaching: () => `<h2>${esc(S.teaching.title)}</h2>${p(S.teaching.intro, 'lede')}${blocks(S.teaching.blocks)}
+  teaching: () => `<h2>${esc(S.teaching.title)}</h2>${p(S.teaching.intro, 'lede')}${blocks(S.teaching.blocks).replace('listed in my CV.', `listed in my <a href="${esc(person.cv_url)}" rel="noopener" target="_blank">CV</a>.`)}
 ${det(S.teaching.areas_of_focus.title, `<ul class="plain">${S.teaching.areas_of_focus.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}
+${records(S.teaching.records)}
 ${toolsPage()}`,
 
   research: () => `<h2>${esc(S.research.title)}</h2>${p(S.research.intro, 'lede')}${blocks(S.research.blocks)}
 ${det(S.research.funding_roles.title, timeline(S.research.funding_roles.items))}
 ${det(S.research.conferences.title, `${p(S.research.conferences.intro)}<ul class="plain cols">${S.research.conferences.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}
+${records(S.research.records)}
 ${pubsPage()}`,
 
   stem: () => `<h2>${esc(S.presentations.title)}</h2>${p(S.presentations.intro, 'lede')}
 <h4>Featured topics</h4>${items(S.presentations.featured_topics, t => `<li><strong>${esc(t.title)}</strong>${p(t.description)}</li>`)}
+${records(S.presentations.records)}
+${links([{ text: 'CV', url: S.presentations.cv_url }])}
 ${mediaPage()}`,
 
   awards: () => `<h2>${esc(S.awards.title)}</h2>${p(S.awards.intro, 'lede')}${S.awards.groups.map(g => `<h3>${esc(g.title)}</h3>${items(g.items, x =>
     `<li><strong>${esc(x.name)}</strong><span class="meta">${esc([x.org, x.year].filter(Boolean).join(' · '))}</span>${p(x.note)}</li>`)}`).join('')}
-${det(S.awards.more_recognition.title, items(S.awards.more_recognition.items, x => `<li><strong>${esc(x.name)}</strong><span class="meta">${esc([x.org, x.year].filter(Boolean).join(' · '))}</span></li>`))}`,
+${det(S.awards.more_recognition.title, p(S.awards.more_recognition.intro) + items(S.awards.more_recognition.items, x => `<li><strong>${esc(x.name)}</strong><span class="meta">${esc([x.org, x.year].filter(Boolean).join(' · '))}</span>${links(x.links)}</li>`) + (S.awards.more_recognition.groups || []).map(g => `<h4>${esc(g.title)}</h4>${items(g.items, x => `<li><strong>${esc(x.name)}</strong><span class="meta">${esc([x.org, x.year].filter(Boolean).join(' · '))}</span>${links(x.links)}</li>`)}`).join(''))}`,
 
   leadership: () => `<h2>${esc(S.leadership.title)}</h2>${p(S.leadership.intro, 'lede')}${blocks(S.leadership.blocks)}
 ${det(S.leadership.career.title, S.leadership.career.groups.map(g => `<h4>${esc(g.title)}</h4>${timeline(g.items)}`).join(''))}
 ${det(S.leadership.degrees.title, timeline(S.leadership.degrees.items))}
 ${det(S.leadership.certifications.title, timeline(S.leadership.certifications.items))}
+${records(S.leadership.records)}
 ${links(person.profiles)}`,
 
   contact: () => `<h2>${esc(STOPS[STOPS.length - 1].label)}</h2><h3>${esc(S.consulting.title)}</h3>${p(S.consulting.intro, 'lede')}
@@ -189,7 +198,7 @@ ${stations}
 
 const ld = { '@context': 'https://schema.org', '@type': 'Person', name: person.name, jobTitle: person.title,
   affiliation: { '@type': 'CollegeOrUniversity', name: person.institution },
-  sameAs: (person.profiles || []).map(l => l.url).filter(Boolean), ...(email ? { email } : {}) };
+  sameAs: (person.profiles || []).map(l => l.url).filter(u => /^https?:/.test(u || '')), ...(email ? { email } : {}) };
 
 const html = `<!doctype html>
 <html lang="en" class="static">
