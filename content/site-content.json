@@ -45,7 +45,7 @@
         ]
       },
       "long_about": {
-        "title": "About Dr. Sumreen Asim",
+        "title": "About me",
         "paragraphs": [
           "I believe STEM learning should be meaningful and accessible to every learner. As a Professor of Science and Technology Education at Indiana University Southeast, I teach undergraduate and graduate students and work alongside educators to make STEM engaging, relevant, and connected to the world around us.",
           "My path to science education began long before I entered academia. The daughter of immigrants from Pakistan, I grew up on Long Island and began my teaching career in New York City, working in both private and public schools. While earning my doctorate at the University of North Texas, I worked with the UTeach program. Those experiences continue to shape how I teach: with curiosity, care for learners, and a belief that strong STEM instruction gives people many ways to enter the conversation.",
@@ -80,28 +80,28 @@
             "src": "content/gallery/podium.jpg",
             "width": 495,
             "height": 619,
-            "alt": "Dr. Asim speaking at an IU Southeast podium in the library",
+            "alt": "Speaking at an IU Southeast podium in the library",
             "caption": "Presenting at IU Southeast"
           },
           {
             "src": "content/gallery/regalia.jpg",
             "width": 680,
             "height": 451,
-            "alt": "Dr. Asim in doctoral regalia at the University of North Texas",
+            "alt": "In my doctoral regalia at the University of North Texas",
             "caption": "Ph.D., University of North Texas"
           },
           {
             "src": "content/gallery/welcome.jpg",
             "width": 553,
             "height": 553,
-            "alt": "Dr. Asim beside a whiteboard reading Welcome Dr. Sumreen Asim at the School of Education",
+            "alt": "Beside a whiteboard reading “Welcome Dr. Sumreen Asim” at the School of Education",
             "caption": "A welcome at the School of Education"
           },
           {
             "src": "content/gallery/award.jpg",
             "width": 620,
             "height": 494,
-            "alt": "Dr. Asim holding a framed Indiana University Southeast award certificate",
+            "alt": "Holding a framed Indiana University Southeast award certificate",
             "caption": "Receiving an IU Southeast award"
           }
         ]
@@ -188,7 +188,7 @@
       },
       "conferences": {
         "title": "Conferences",
-        "intro": "She presents at regional, national, and international conferences, including:",
+        "intro": "I present at regional, national, and international conferences, including:",
         "items": [
           "HASTI",
           "KySTE",

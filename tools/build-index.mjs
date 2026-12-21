@@ -102,7 +102,7 @@ ${links(person.profiles)}`,
   contact: () => `<h2>${esc(STOPS[STOPS.length - 1].label)}</h2><h3>${esc(S.consulting.title)}</h3>${p(S.consulting.intro, 'lede')}
 ${S.consulting.services.map(x => `<p class="svc"><strong>${esc(x.title)}</strong>${x.description ? ' ' + esc(x.description) : ''}</p>`).join('')}
 <blockquote><p>${esc(S.consulting.testimonial.quote)}</p><footer>${esc(S.consulting.testimonial.name)}, ${esc(S.consulting.testimonial.role)}, ${esc(S.consulting.testimonial.org)}</footer></blockquote>
-<h3>Contact</h3><p>For collaborations, speaking, professional learning, evaluation work, or questions, email is the best way to reach me.</p><p><a class="btn" href="${mail}">Email Dr. Asim</a></p><address><p><a href="${mail}">${esc(email)}</a></p></address>
+<h3>Contact</h3><p>For collaborations, speaking, professional learning, evaluation work, or questions, email is the best way to reach me.</p><p><a class="btn" href="${mail}">Email me</a></p><address><p><a href="${mail}">${esc(email)}</a></p></address>
 ${det(S.consulting.contact.more_ways.title, `<ul class="plain">${S.consulting.contact.more_ways.items.map(x => `<li>${esc(x.label)}: ${x.url ? `<a href="${esc(x.url)}" rel="noopener" target="_blank">${esc(x.text)}</a>` : esc(x.text)}</li>`).join('')}</ul>`)}`,
 };
 
@@ -261,10 +261,10 @@ const html = `<!doctype html>
 <a class="skip live-only" href="#home">Skip the introduction</a>
 ${tocHtml}
 
-<!-- LIVE: the Monet painting with Dr. Asim; its butterflies punch through into the journey -->
+<!-- LIVE: the Monet painting with me in front; its butterflies punch through into the journey -->
 <div id="hero-layer" class="live-only">
   <div id="lqip" aria-hidden="true"></div>
-  <canvas id="hero-canvas" role="img" aria-label="Claude Monet's The Water-Lily Pond, with Dr. Sumreen Asim in front"></canvas>
+  <canvas id="hero-canvas" role="img" aria-label="Claude Monet's The Water-Lily Pond, with me, Dr. Sumreen Asim, in front"></canvas>
   <header class="hero-text" id="hero-text">
     <h1 id="hero-name">${NAME}</h1>
     <p id="hero-title">${TITLE}</p>
