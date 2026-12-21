@@ -32,6 +32,7 @@
   const PROXY_W = LOWEND ? 288 : 512;                    // low-res stand-ins kept for every realm
 
   let cfg, content, realms = [], species = null;
+  let items = [], tail = null, tocOpen = false;   // items = the scenes + the text-only tail stop (Consulting / Contact) that follows the last scene
   let vh = innerHeight, lastW = innerWidth;
   let cw = 0, ch = 0, R = null;
   let variantId = null, useVideo = false, worker = null, ready = false;
@@ -71,8 +72,11 @@
     realms = cfg.realms.map((r, i) => ({ ...r, index: i, m: manifests[i], live: lives[i]?.json || null, liveBase: lives[i]?.base || '',
       frames: lives[i]?.json?.frames || manifests[i]?.frames || 0, holdStart: manifests[i]?.holdStart ?? 0.85,
       start: 0, len: 0, variant: null, plate: null, aux: null, theme: null, hero: null, loaded: false }));
+    tail = cfg.tail ? { ...cfg.tail, id: 'tail', index: realms.length, tail: true, textSide: cfg.tail.textSide || 'left', start: 0, len: 0, vis: -1 } : null;
+    items = tail ? [...realms, tail] : realms;
     buildPanels();
     buildTimeline();
+    buildToc();
     if (!EMBED && realms.some(r => r.m && r.m.placeholder)) $('#badge').hidden = false;
     if (DEBUG) $('#hud').hidden = false;
 
@@ -89,15 +93,15 @@
     // initial position
     if (params.get('at')) {                 // test hook: ?at=<realm>:<0..1> or <realm>:t<0..1> (tear progress), or ?at=loop:<0..1> (the way back into the hero)
       const [who, pp = '0.95'] = params.get('at').split(':');
-      const i = realms.findIndex((r, k) => r.id === who || r.section === who || String(k + 1) === who);
+      const i = items.findIndex((r, k) => r.id === who || r.section === who || String(k + 1) === who);
       if (i >= 0) {
-        const r = realms[i], off = i > 0 ? tearPx() : 0;
-        const y = pp[0] === 't' ? r.start + off * clamp(Number(pp.slice(1)), 0, 1) : pY(i, clamp(Number(pp), 0, 1));
+        const r = items[i], off = i > 0 ? tearPx() : 0;
+        const y = r.tail ? holdY(i) : pp[0] === 't' ? r.start + off * clamp(Number(pp.slice(1)), 0, 1) : pY(i, clamp(Number(pp), 0, 1));
         scrollTo(0, y + offY());
       } else if (who === 'loop') scrollTo(0, offY() + totalLen + loopPx() * clamp(Number(pp), 0, 1));
       else if (who === 'hero') scrollTo(0, offY() * clamp(Number(pp), 0, 1));
     } else if (location.hash) {
-      const i = realms.findIndex(r => r.section === location.hash.slice(1));
+      const i = items.findIndex(r => r.section === location.hash.slice(1));
       if (i >= 0) scrollTo(0, holdY(i) + offY());
     }
     targetY = shownY = curY();
@@ -119,7 +123,7 @@
     $('#top-link').addEventListener('click', e => { e.preventDefault(); jumpToDoc(0, 'Top of the page'); });
 
     window.__preloadExpected = true;
-    window.__journeyAPI = { moving: () => !!jumping || !!snap.spring || !!snap.coast, holdDoc: i => holdY(i) + offY(), loopDoc: () => offY() + totalLen, totalDoc: () => lastTotalDoc, backend: () => backend, live: () => [...liveSet], realms: () => realms.map(r => r.id) };   // test hooks
+    window.__journeyAPI = { moving: () => !!jumping || !!snap.spring || !!snap.coast, holdDoc: i => holdY(i) + offY(), loopDoc: () => offY() + totalLen, totalDoc: () => lastTotalDoc, backend: () => backend, live: () => [...liveSet], realms: () => realms.map(r => r.id), items: () => items.map(r => r.section), tocOpen: () => tocOpen };   // test hooks
     window.__journeyReady = () => revealed && (!loaderEl || loaderEl.hidden) && sceneReady(locate(shownY));
     requestAnimationFrame(loop);
     // Which backend carries which realm: LiveWorld (three.js) for every realm that has a built live realm, when the device
@@ -494,6 +498,7 @@
     const y0 = scrollY, frac = lastTotalDoc > 0 ? y0 / lastTotalDoc : 0;
     let acc = 0;
     for (const r of realms) { r.start = acc; r.len = r.lengthVh * vh / 100; acc += r.len; }
+    if (tail) { tail.start = acc; tail.len = tail.lengthVh * vh / 100; acc += tail.len; }     // the tail: the last scene stays frozen on its final frame while the text stop scrolls through
     totalLen = acc;
     lastTotalDoc = offY() + acc + loopPx();                 // the largest scrollY
     $('#spacer').style.height = `${lastTotalDoc + innerHeight}px`;
@@ -502,7 +507,8 @@
 
   // scroll position of progress p (0..1) of realm i's own frame range (after its tear)
   function pY(i, p) { const r = realms[i], off = i > 0 ? tearPx() : 0; return r.start + off + (r.len - off) * p; }
-  function holdY(i) { return pY(i, Math.min(0.96, realms[i].holdStart + TEXT_FADE + 0.04)); }
+  const TAIL_HOLD = 0.72;    // the tail stop's rest position, as a fraction of its length
+  function holdY(i) { const r = items[i]; return r.tail ? r.start + r.len * TAIL_HOLD : pY(i, Math.min(0.96, r.holdStart + TEXT_FADE + 0.04)); }
 
   function locate(y) {
     let i = realms.length - 1;
@@ -568,7 +574,7 @@
       if (nx && st.p > 0.7) win(nx, 0, 1, 6, 0);
       if (pv && st.p < 0.1) win(pv, pv.frames - 1, -1, 2, 3);
     }
-    if (jumpTarget != null && jumpTarget !== st.i) { const t = realms[jumpTarget]; win(t, 0.93 * (t.frames - 1), 1, 3, 3); }
+    if (jumpTarget != null && realms[jumpTarget] && jumpTarget !== st.i) { const t = realms[jumpTarget]; win(t, 0.93 * (t.frames - 1), 1, 3, 3); }
     const cap = [R.pools.plate.max, R.pools.aux.max];
     const uniq = (l, c) => [...new Set(l)].slice(0, c);
     const lp = uniq(listP, cap[0]), la = uniq(listA, cap[1]);
@@ -762,7 +768,7 @@
 
   const withUrl = (a, f) => (a || []).filter(f);
   function sectionText(id) {
-    const s = content?.sections?.find(x => x.id === id);
+    const s = content?.sections?.find(x => x.id === ({ stem: 'presentations', contact: 'consulting' }[id] || id));
     const person = content?.person;
     if (!s) return { title: id, body: 'Section text could not be loaded.' };
     const titles = a => (a || []).map(x => ({ text: x.title }));
@@ -770,17 +776,18 @@
       case 'home': return { eyebrow: person ? `${person.name}, ${person.title}` : null, title: s.hero.headline, body: sentences(s.hero.paragraphs[0], 3) };
       case 'teaching': return { title: s.title, body: s.intro, list: titles(s.blocks) };
       case 'research': return { title: s.title, body: sentences(s.intro, 2), list: titles(s.blocks) };
-      case 'consulting': return { title: s.title, body: s.intro, list: titles(s.services) };
+      case 'stem': return { title: s.title, body: s.intro, list: titles(s.featured_topics) };       // topic descriptions are empty: titles only
+      case 'contact': return { title: items[items.length - 1].label, body: s.intro, list: titles(s.services), contact: true };
       case 'awards': return { title: s.title, body: s.intro,
         list: (s.groups?.[0]?.items || []).slice(0, 2).map(it => ({ text: it.name, meta: [it.org, it.year].filter(Boolean).join(' · ') })) };
-      case 'leadership': return { title: s.title, body: sentences(s.intro, 2), links: withUrl(person?.profiles, l => l.url), contact: true };
+      case 'leadership': return { title: s.title, body: sentences(s.intro, 2), links: withUrl(person?.profiles, l => l.url) };
       default: return { title: s.title, body: s.intro };
     }
   }
 
   function buildPanels() {
     const host = $('#panels');
-    realms.forEach((r, i) => {
+    items.forEach((r, i) => {
       const t = sectionText(r.section);
       const sec = el('section', 'panel');
       sec.id = r.section;
@@ -814,7 +821,7 @@
         t.links.forEach(l => { const li = el('li'); const a = el('a', null, l.text); a.href = l.url; a.rel = 'noopener'; a.target = '_blank'; li.append(a); ul.append(li); });
         sec.append(ul);
       }
-      if (EMBED && i === realms.length - 1) {
+      if (EMBED && i === items.length - 1) {
         const re = el('a', 'panel__again', 'Back to the start'); re.href = '#restart'; sec.append(re);
       }
       sec.addEventListener('focusin', () => { if (textVis(i, shownY) < 0.5) jumpTo(i, null, true); });
@@ -825,35 +832,90 @@
   }
 
   /* "Read more": the full text of a station in a modal sheet (cloned from the static document, which is also what
-     search engines, screen readers without the journey and the no-WebGL / reduced-motion version show). */
+     search engines, screen readers without the journey and the no-WebGL / reduced-motion version show).
+     The secondary pages (Publications, Podcasts & Media, Favorite Tools) sit inside their station's document as .doc-page blocks:
+     the station sheet shows a button for each, and the page opens on its own (also from the Table of Contents). */
   function openSheet(id, label) {
-    const dlg = $('#sheet'), src = document.getElementById('doc-' + id);
+    const dlg = $('#sheet'), page = /^page-/.test(id), src = document.getElementById(page ? id : 'doc-' + id);
     if (!dlg || !src || !dlg.showModal) return;
     const body = dlg.querySelector('.sheet__body');
-    body.replaceChildren(...[...src.children].map(c => c.cloneNode(true)));
+    const clone = n => { const c = n.cloneNode(true); c.removeAttribute('id'); return c; };
+    const nodes = page ? [clone(src)] : [...src.children].map(c => {
+      if (!c.classList.contains('doc-page')) return c.cloneNode(true);
+      const p = el('p', 'pagelink'), b = el('button', 'btn', c.dataset.title || 'Open'); b.type = 'button'; b.dataset.page = c.id; p.append(b); return p;
+    });
+    body.replaceChildren(...nodes);
     dlg.setAttribute('aria-label', label);
     if (!dlg.open) dlg.showModal();
     body.scrollTop = 0; dlg.scrollTop = 0;
   }
   function initSheet() {
     const dlg = $('#sheet'); if (!dlg) return;
-    dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+    dlg.addEventListener('click', e => {
+      const b = e.target.closest('[data-page]'); if (b) { openSheet(b.dataset.page, b.textContent.trim()); return; }
+      if (e.target === dlg || e.target.closest('[data-close]')) dlg.close();
+    });
+  }
+
+  /* Table of Contents: a burger button (top left) with a drop-down of every page title. Sections jump to their station through the
+     same jumpTo as the timeline dots; the secondary pages open in the sheet. Esc / a click outside / choosing an entry closes it. While it is open the
+     syrup scroll is off and the wheel / touch scroll natively (see snapFree). The links are in index.html (plain anchors without this code). */
+  let toc = null;
+  function buildToc() {
+    const root = $('#toc'), btn = $('#toc-btn'), menu = $('#toc-menu');
+    if (!root || !btn || !menu) return;
+    const links = [...menu.querySelectorAll('a')];
+    const open = () => {
+      if (tocOpen) return;
+      tocOpen = true; menu.hidden = false; root.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true');
+      (links.find(a => a.classList.contains('is-current')) || links[0]).focus({ preventScroll: true });
+    };
+    const close = refocus => {
+      if (!tocOpen) return;
+      tocOpen = false; menu.hidden = true; root.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false');
+      if (refocus) btn.focus({ preventScroll: true });
+    };
+    btn.addEventListener('click', () => tocOpen ? close(true) : open());
+    menu.addEventListener('click', e => {
+      const a = e.target.closest('a'); if (!a) return;
+      e.preventDefault();
+      close(true);
+      if (a.dataset.page) { openSheet(a.dataset.page, a.dataset.title || a.textContent.trim()); return; }
+      const i = items.findIndex(r => r.section === a.dataset.section);
+      if (i >= 0) { jumpTo(i); setHash(i); }
+    });
+    root.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && tocOpen) { e.preventDefault(); e.stopPropagation(); close(true); return; }
+      if (!tocOpen || !menu.contains(e.target)) return;
+      const k = links.indexOf(document.activeElement), to = { ArrowDown: k + 1, ArrowUp: k - 1, Home: 0, End: links.length - 1 }[e.key];
+      if (to == null) return;
+      e.preventDefault(); links[clamp(to, 0, links.length - 1)].focus({ preventScroll: true });
+    });
+    root.addEventListener('focusout', e => { if (tocOpen && e.relatedTarget && !root.contains(e.relatedTarget)) close(false); });
+    document.addEventListener('pointerdown', e => { if (tocOpen && !root.contains(e.target)) close(false); }, true);
+    toc = { links, close };
+  }
+  function markToc(i) {
+    if (!toc) return;
+    toc.links.forEach(a => { const on = a.dataset.section === items[i].section; a.classList.toggle('is-current', on); if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
   }
 
   function textVis(j, y) {
-    const r = realms[j];
+    const r = items[j];
+    if (r.tail) return smooth(r.start + r.len * 0.30, r.start + r.len * 0.58, y);     // fades in as the leadership text fades out; stays until the way back to the hero
     const a = pY(j, r.holdStart);
     let v = smooth(a, a + r.len * TEXT_FADE, y);
     const next = realms[j + 1];
     if (next) v *= 1 - smooth(next.start - 0.02 * r.len, next.start + 0.3 * tearPx(), y);
+    else if (tail) v *= 1 - smooth(tail.start + tail.len * 0.08, tail.start + tail.len * 0.36, y);
     return v;
   }
 
   /* ============================== timeline ============================== */
   function buildTimeline() {
     const ol = $('#stations');
-    const n = realms.length;
-    realms.forEach((r, i) => {
+    const n = items.length;
+    items.forEach((r, i) => {
       const li = el('li', 'station');
       li.style.left = `${((i + 0.5) / n) * 100}%`;
       li.style.setProperty('--wing', r.dot.wing);
@@ -865,9 +927,9 @@
       b.type = 'button';
       b.setAttribute('aria-label', `${r.label}, station ${i + 1} of ${n}`);
       b.setAttribute('aria-controls', r.section);
-      b.title = r.tbd ? `${r.label}` : `${r.label} · ${r.butterfly}`;
+      b.title = r.tbd || r.tail ? `${r.label}` : `${r.label} · ${r.butterfly}`;
       const lab = el('span', 'station__label');
-      lab.append(el('span', 'station__num', pad2(i + 1)), el('span', 'station__name', r.label));
+      lab.append(el('span', 'station__num', pad2(i + 1)), el('span', 'station__name', r.short || r.label));
       b.append(el('span', 'station__dot'), lab);
       b.addEventListener('click', () => jumpTo(i));
       b.addEventListener('keydown', e => {
@@ -883,8 +945,8 @@
   }
 
   function fillFraction(y) {
-    const n = realms.length;
-    const pts = [[0, 0], ...realms.map((r, i) => [holdY(i), (i + 0.5) / n]), [realms[n - 1].start + realms[n - 1].len, 1]];
+    const n = items.length;
+    const pts = [[0, 0], ...items.map((r, i) => [holdY(i), (i + 0.5) / n]), [items[n - 1].start + items[n - 1].len, 1]];
     for (let k = 1; k < pts.length; k++) {
       if (y <= pts[k][0]) {
         const [y0, f0] = pts[k - 1], [y1, f1] = pts[k];
@@ -900,15 +962,16 @@
     if (fill !== lastFill) { $('#fill').style.width = fill; lastFill = fill; }
     if (i !== currentIdx) {
       currentIdx = i;
-      realms.forEach((r, j) => {
+      items.forEach((r, j) => {
         r.station.classList.toggle('is-current', j === i);
         r.station.classList.toggle('is-passed', j < i);
         const b = r.station.querySelector('button');
         if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
       });
-      const r = realms[i];
+      markToc(i);
+      const r = items[i];
       $('#fill').style.setProperty('--head', r.dot.spot || r.dot.half || r.dot.wing);
-      $('#now').replaceChildren(el('span', 'num', `${pad2(i + 1)} / ${pad2(realms.length)}`), document.createTextNode(r.label));
+      $('#now').replaceChildren(el('span', 'num', `${pad2(i + 1)} / ${pad2(items.length)}`), document.createTextNode(r.label));
     }
   }
 
@@ -923,7 +986,7 @@
     if (Math.abs(dist) < 2) { announce(); return; }
     jumping = { from, dist, dur: dur || clamp(700 + Math.abs(dist) / vh * 200, 900, 3000), ease, t0: performance.now(), announce };
   }
-  function jumpTo(i, y = null, instant = false) { jumpToDoc((y ?? holdY(i)) + offY(), realms[i].label, i, instant); }
+  function jumpTo(i, y = null, instant = false) { jumpToDoc((y ?? holdY(i)) + offY(), items[i].label, i, instant); }
 
   function stepJump(now) {
     const j = jumping;
@@ -1015,7 +1078,7 @@
       const id = a.getAttribute('href').slice(1);
       if (id === 'top') { e.preventDefault(); jumpToDoc(0, 'Top of the page'); }
       else if (id === 'restart') { e.preventDefault(); jumpToDoc(lastTotalDoc, 'Back to the start', null, false, () => setTimeout(wrapToTop, 350)); }
-      else { const i = realms.findIndex(r => r.section === id); if (i >= 0) { e.preventDefault(); jumpTo(i); try { history.replaceState(null, '', '#' + id); } catch {} } }
+      else { const i = items.findIndex(r => r.section === id); if (i >= 0) { e.preventDefault(); jumpTo(i); try { history.replaceState(null, '', '#' + id); } catch {} } }
     });
     initSheet();
     setupSnap();
@@ -1035,7 +1098,7 @@
   const KEY_GLIDE_MS = 900;       // PageDown / PageUp / Space / arrows: eased glide to the next / previous stop
   const snapEase = t => 0.5 - 0.5 * Math.cos(Math.PI * t);
   const snapActive = () => EMBED && revealed && !wrapping && !reduced() && !(window.SitePre && window.SitePre.active());
-  const stops = () => [0, ...realms.map((_, i) => holdY(i) + offY()), lastTotalDoc];
+  const stops = () => [0, ...items.map((_, i) => holdY(i) + offY()), lastTotalDoc];
   const zonePx = () => vh * SYRUP_ZONE_VH;
   function nearestStop(y) {
     let s = 0, d = Infinity;
@@ -1050,12 +1113,13 @@
   }
   function snapFree(el) {
     const dlg = $('#sheet'); if (dlg && dlg.open) return true;
+    if (tocOpen) return true;                       // Table of Contents open: no syrup anywhere, the wheel / touch scroll natively
     for (; el && el.nodeType === 1 && el !== document.body && el !== document.documentElement; el = el.parentElement) {
       if (/(auto|scroll)/.test(getComputedStyle(el).overflowY) && el.scrollHeight > el.clientHeight + 1) return true;
     }
     return false;
   }
-  function setHash(i) { try { history.replaceState(null, '', i == null ? location.pathname + location.search : '#' + realms[i].section); } catch {} }
+  function setHash(i) { try { history.replaceState(null, '', i == null ? location.pathname + location.search : '#' + items[i].section); } catch {} }
   // our own float position; re-read the page whenever something else (scrollbar, jump, wrap, hash) moved it
   function applyInput(px) {
     if (Math.abs(scrollY - snap.pos) > 2) snap.pos = scrollY;
@@ -1090,9 +1154,9 @@
     const near = S.findIndex(s => Math.abs(s - y) < tol);
     const to = near >= 0 ? S[near + dir] : (dir > 0 ? S.find(s => s > y) : [...S].reverse().find(s => s < y));
     if (to == null) { if (dir > 0 && y >= lastTotalDoc - 2) wrapToTop(); return; }
-    const k = S.indexOf(to), i = k >= 1 && k <= realms.length ? k - 1 : null;
+    const k = S.indexOf(to), i = k >= 1 && k <= items.length ? k - 1 : null;
     if (k === S.length - 1) jumpToDoc(to, 'Back to the start', null, false, () => { setHash(null); setTimeout(wrapToTop, 350); }, KEY_GLIDE_MS, snapEase);
-    else jumpToDoc(to, i == null ? 'Top of the page' : realms[i].label, i, false, () => setHash(i), KEY_GLIDE_MS, snapEase);
+    else jumpToDoc(to, i == null ? 'Top of the page' : items[i].label, i, false, () => setHash(i), KEY_GLIDE_MS, snapEase);
   }
   function setupSnap() {
     addEventListener('wheel', e => {
@@ -1134,7 +1198,7 @@
       if (!e.repeat && !jumping) snapMove(dir);
     });
     addEventListener('hashchange', () => {
-      const id = location.hash.slice(1), i = realms.findIndex(r => r.section === id);
+      const id = location.hash.slice(1), i = items.findIndex(r => r.section === id);
       if (i >= 0) jumpTo(i); else if (!id) jumpToDoc(0, 'Top of the page');
     });
   }
@@ -1144,7 +1208,7 @@
     const u = EMBED ? clamp((y - totalLen) / loopPx(), 0, 1) : 0;
     const chrome = EMBED ? smooth(-0.1 * offY(), 0, y) * (1 - smooth(0, 0.35, u)) : 1;     // journey UI: in when the painting is gone, out on the way back
     if (EMBED) { const c = chrome.toFixed(3); if (document.documentElement.dataset.chrome !== c) { document.documentElement.dataset.chrome = c; document.documentElement.style.setProperty('--chrome', c); document.documentElement.classList.toggle('chrome-off', chrome < 0.02); } }
-    realms.forEach((q, j) => {
+    items.forEach((q, j) => {
       const v = Math.round(textVis(j, y) * chrome * 1000) / 1000;
       if (v !== q.vis) {
         q.vis = v;
@@ -1158,10 +1222,11 @@
     const so = maxVis.toFixed(3);
     if (scrim.style.opacity !== so) scrim.style.opacity = so;
     if (scrim.dataset.side !== side) scrim.dataset.side = side;
-    const idx = st.tear && st.u < 0.5 ? st.i - 1 : st.i;
+    let idx = st.tear && st.u < 0.5 ? st.i - 1 : st.i;
+    if (tail && y >= tail.start + tail.len * 0.45) idx = tail.index;
     const arrived = maxVis > 0.6 ? idx : -1;
     if (arrived !== arrivedIdx) {
-      realms.forEach((q, j) => q.station.classList.toggle('is-arrived', j === arrived));
+      items.forEach((q, j) => q.station.classList.toggle('is-arrived', j === arrived));
       arrivedIdx = arrived;
     }
     const cue = ((1 - smooth(0, vh * 0.25, y)) * chrome).toFixed(2);

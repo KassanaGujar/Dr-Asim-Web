@@ -70,7 +70,7 @@ try {
       await scrollP(vh * 0.5); await sleep(900); await shot('01_hero_half');
       await scrollP(vh * 0.8); await sleep(900); await shot('02_hero_punch');
       for (let k = 0; k < 300 && !(await ev('!!window.__journeyAPI')); k++) await sleep(100);
-      const names = await ev('__journeyAPI.realms()'); R.live = await ev('__journeyAPI.live()');
+      const names = await ev('__journeyAPI.items()'); R.live = await ev('__journeyAPI.live()');
       R.stations = [];
       for (let i = 0; i < names.length; i++) {
         const y = await ev(`__journeyAPI.holdDoc(${i})`);

@@ -21,46 +21,98 @@ const links = ls => { const x = (ls || []).filter(l => l.url).map(a); return x.l
 const blocks = bs => (bs || []).map(b => `<h3>${esc(b.title)}</h3>${(b.paragraphs || []).map(t => p(t)).join('')}`).join('');
 const items = (xs, f) => xs && xs.length ? `<ul class="items">${xs.map(f).join('')}</ul>` : '';
 
-/* ---------- the six stations, each with its full text ---------- */
-const DOC = {
-  home: () => `<h2>${esc(S.home.hero.headline)}</h2>${S.home.hero.paragraphs.map((t, i) => p(t, i === 0 ? 'lede' : '')).join('')}
-<h3>${esc(S.home.long_about.title)}</h3>${S.home.long_about.paragraphs.map(t => p(t)).join('')}`,
+/* ---------- the seven stops (six scenes + the text-only Consulting / Contact tail), each with its full text ---------- */
+const STOPS = [...jcfg.realms, ...(jcfg.tail ? [{ ...jcfg.tail, id: null }] : [])];
+const cite = t => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/(https?:\/\/[^\s<]+)/g, u => `<a href="${u}" rel="noopener" target="_blank">${u}</a>`);
+const mail = `mailto:${email}`;
+const det = (title, inner, cls) => `<details class="fold${cls ? ' ' + cls : ''}"><summary>${esc(title)}</summary>${inner}</details>`;
+const timeline = xs => `<ol class="tl">${xs.map(x => `<li>${x.when ? `<span class="when">${esc(x.when)}</span>` : ''}<div><strong>${esc(x.title)}</strong>${p(x.description)}</div></li>`).join('')}</ol>`;
+const page = (id, title, inner) => `<div class="doc-page" id="page-${id}" data-title="${esc(title)}">${inner}</div>`;
+const PAGES = [{ id: 'publications', title: S.publications.title }, { id: 'media', title: S.media.title }, { id: 'tools', title: S.tools.title }];
 
-  teaching: () => `<h2>${esc(S.teaching.title)}</h2>${p(S.teaching.intro, 'lede')}${blocks(S.teaching.blocks)}
-<h3>${esc(S.tools.title)}</h3>${S.tools.subgroups.map(g => `<h4>${esc(g.title)}</h4>${p(g.intro)}${items(g.items, it => it.name
-    ? `<li><strong>${esc(it.name)}</strong>${p(it.description)}${links(it.links && it.links.length ? it.links : [{ text: 'Link', url: it.url }])}</li>`
-    : `<li><strong>${esc(it.title)}</strong>${it.area ? `<span class="meta">${esc(it.area)}</span>` : ''}${p(it.body)}</li>`)}`).join('')}`,
+const pubItem = it => {
+  const sel = it.use_selected != null ? S.publications.selected[it.use_selected] : null;
+  const dot = t => /[.?!]$/.test(t) ? t : t + '.';
+  const head = sel ? cite(sel.citation)
+    : `<span class="t">${esc(dot(it.title))}</span> <span class="a">${esc(dot(it.authors)).replace('S Asim', '<b>S Asim</b>')}</span> <span class="v">${esc(dot((it.venue ? it.venue + ', ' : '') + it.year))}</span>`;
+  const c = it.cited ? ` <span class="c">Cited ${it.cited} ${it.cited === 1 ? 'time' : 'times'}.</span>` : '';
+  const ls = (it.links && it.links.length ? it.links : sel && sel.links) || [];
+  return `<li>${head}${c}${ls.filter(l => l.url).map(l => ` <a class="pl" href="${esc(l.url)}" rel="noopener" target="_blank">${esc(l.text)}</a>`).join('')}</li>`;
+};
+const CL = S.publications.complete_list;
+const pubsPage = () => page('publications', S.publications.title, `<h3>${esc(S.publications.title)}</h3>${p(S.publications.intro, 'lede')}
+<h4>${esc(S.publications.selected_title)}</h4>${items(S.publications.selected, x =>
+    `<li><strong>${esc(x.title)}</strong><span class="meta">${esc(x.year)}</span>${p(x.summary)}<p class="cite">${cite(x.citation)}</p>${links(x.links)}</li>`)}
+${det(S.publications.most_cited.title, `<ul class="cited">${S.publications.most_cited.items.map(m => `<li><b>${m.citations}<small>citations</small></b><span>${esc(m.title)}</span><em>${esc(m.venue)}</em></li>`).join('')}</ul>`)}
+<h4>${esc(CL.title)}</h4>
+<div class="pubsearch"><label>${esc(CL.search_label)}<input type="search" data-pubsearch autocomplete="off" placeholder="Search"></label><p class="count" data-pubcount aria-live="polite"></p></div>
+<div data-pubs>${CL.groups.map(g => det(`${g.title} (${g.items.length})`, `<ol class="bib">${g.items.map(pubItem).join('')}</ol>`, 'pubgroup')).join('')}</div>
+<p class="count" data-pubnone hidden>No publications match. Try a coauthor’s surname or a word like STEM.</p>
+<h4>${esc(S.publications.more_scholarship.title)}</h4>${links(S.publications.more_scholarship.links)}`);
 
-  research: () => `<h2>${esc(S.research.title)}</h2>${p(S.research.intro, 'lede')}${blocks(S.research.blocks)}
-<h3>${esc(S.publications.title)}</h3><h4>${esc(S.publications.selected_title)}</h4>${items(S.publications.selected, x =>
-    `<li><strong>${esc(x.title)}</strong><span class="meta">${esc(x.year)}</span>${p(x.summary)}${p(x.citation, 'cite')}${links(x.links)}</li>`)}
-<h4>${esc(S.publications.more_scholarship.title)}</h4>${links(S.publications.more_scholarship.links)}`,
-
-  consulting: () => `<h2>${esc(S.consulting.title)}</h2>${p(S.consulting.intro, 'lede')}
-${S.consulting.services.map(x => `<h3>${esc(x.title)}</h3>${p(x.description)}`).join('')}
-<blockquote><p>${esc(S.consulting.testimonial.quote)}</p><footer>${esc(S.consulting.testimonial.name)}, ${esc(S.consulting.testimonial.role)}, ${esc(S.consulting.testimonial.org)}</footer></blockquote>
-<h3>${esc(S.presentations.title)}</h3>${p(S.presentations.intro)}<h4>Featured topics</h4>${items(S.presentations.featured_topics, t => `<li><strong>${esc(t.title)}</strong>${p(t.description)}</li>`)}
-<h3>${esc(S.media.title)}</h3>${p(S.media.intro)}<h4>${esc(S.media.podcasts.title)}</h4>${items(S.media.podcasts.items, m =>
+const mediaPage = () => page('media', S.media.title, `<h3>${esc(S.media.title)}</h3>${p(S.media.intro, 'lede')}<h4>${esc(S.media.podcasts.title)}</h4>${items(S.media.podcasts.items, m =>
     `<li><strong>${esc(m.title)}</strong><span class="meta">${esc([m.outlet, m.year].filter(Boolean).join(' · '))}</span>${p(m.description)}${links(m.links)}</li>`)}
 <h4>${esc(S.media.news.title)}</h4>${items(S.media.news.items, m => `<li><strong>${esc(m.title)}</strong><span class="meta">${esc([m.outlet, m.year].filter(Boolean).join(' · '))}</span>${links(m.links)}</li>`)}
-${p(S.media.cta.text)}${email ? `<p><a class="btn" href="mailto:${esc(email)}">Email Dr. Asim</a></p>` : ''}`,
+<p>${esc(S.media.cta.text)} <a href="${esc(S.media.cta.link.url || mail)}">${esc(S.media.cta.link.text)}</a></p>`);
+
+const toolsPage = () => page('tools', S.tools.title, `<h3>${esc(S.tools.title)}</h3>${S.tools.subgroups.map(g => `<h4>${esc(g.title)}</h4>${p(g.intro)}${items(g.items, it => it.name
+    ? `<li><strong>${esc(it.name)}</strong>${p(it.description)}${links(it.links && it.links.length ? it.links : [{ text: 'Link', url: it.url }])}</li>`
+    : `<li><strong>${esc(it.title)}</strong>${it.area ? `<span class="meta">${esc(it.area)}</span>` : ''}${p(it.body)}</li>`)}${p(g.closing)}`).join('')}`);
+
+const DOC = {
+  home: () => `<h2>${esc(S.home.hero.headline)}</h2>${S.home.hero.paragraphs.map((t, i) => p(t, i === 0 ? 'lede' : '')).join('')}
+<h3>${esc(S.home.long_about.title)}</h3>${S.home.long_about.paragraphs.map(t => p(t)).join('')}
+${det(S.home.at_a_glance.title, `<ul class="ledger">${S.home.at_a_glance.items.map(x => `<li><b>${esc(x.value)}</b><span>${esc(x.label)}</span></li>`).join('')}</ul>`)}
+${det(S.home.gallery.title, `<div class="gallery">${S.home.gallery.items.map(g => `<figure><img src="${esc(g.src)}" width="${g.width}" height="${g.height}" alt="${esc(g.alt)}" loading="lazy" decoding="async"><figcaption>${esc(g.caption)}</figcaption></figure>`).join('')}</div>`)}`,
+
+  teaching: () => `<h2>${esc(S.teaching.title)}</h2>${p(S.teaching.intro, 'lede')}${blocks(S.teaching.blocks)}
+${det(S.teaching.areas_of_focus.title, `<ul class="plain">${S.teaching.areas_of_focus.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}
+${toolsPage()}`,
+
+  research: () => `<h2>${esc(S.research.title)}</h2>${p(S.research.intro, 'lede')}${blocks(S.research.blocks)}
+${det(S.research.funding_roles.title, timeline(S.research.funding_roles.items))}
+${det(S.research.conferences.title, `${p(S.research.conferences.intro)}<ul class="plain cols">${S.research.conferences.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}
+${pubsPage()}`,
+
+  stem: () => `<h2>${esc(S.presentations.title)}</h2>${p(S.presentations.intro, 'lede')}
+<h4>Featured topics</h4>${items(S.presentations.featured_topics, t => `<li><strong>${esc(t.title)}</strong>${p(t.description)}</li>`)}
+${mediaPage()}`,
 
   awards: () => `<h2>${esc(S.awards.title)}</h2>${p(S.awards.intro, 'lede')}${S.awards.groups.map(g => `<h3>${esc(g.title)}</h3>${items(g.items, x =>
-    `<li><strong>${esc(x.name)}</strong><span class="meta">${esc([x.org, x.year].filter(Boolean).join(' · '))}</span>${p(x.note)}</li>`)}`).join('')}`,
+    `<li><strong>${esc(x.name)}</strong><span class="meta">${esc([x.org, x.year].filter(Boolean).join(' · '))}</span>${p(x.note)}</li>`)}`).join('')}
+${det(S.awards.more_recognition.title, items(S.awards.more_recognition.items, x => `<li><strong>${esc(x.name)}</strong><span class="meta">${esc([x.org, x.year].filter(Boolean).join(' · '))}</span></li>`))}`,
 
   leadership: () => `<h2>${esc(S.leadership.title)}</h2>${p(S.leadership.intro, 'lede')}${blocks(S.leadership.blocks)}
-<h3>Contact</h3>${email ? `<p>For collaborations, speaking, professional learning, evaluation work, or questions, email is the best way to reach me.</p><p><a class="btn" href="mailto:${esc(email)}">Email Dr. Asim</a></p><address><p><a href="mailto:${esc(email)}">${esc(email)}</a></p></address>` : ''}
+${det(S.leadership.career.title, S.leadership.career.groups.map(g => `<h4>${esc(g.title)}</h4>${timeline(g.items)}`).join(''))}
+${det(S.leadership.degrees.title, timeline(S.leadership.degrees.items))}
+${det(S.leadership.certifications.title, timeline(S.leadership.certifications.items))}
 ${links(person.profiles)}`,
+
+  contact: () => `<h2>${esc(STOPS[STOPS.length - 1].label)}</h2><h3>${esc(S.consulting.title)}</h3>${p(S.consulting.intro, 'lede')}
+${S.consulting.services.map(x => `<p class="svc"><strong>${esc(x.title)}</strong>${x.description ? ' ' + esc(x.description) : ''}</p>`).join('')}
+<blockquote><p>${esc(S.consulting.testimonial.quote)}</p><footer>${esc(S.consulting.testimonial.name)}, ${esc(S.consulting.testimonial.role)}, ${esc(S.consulting.testimonial.org)}</footer></blockquote>
+<h3>Contact</h3><p>For collaborations, speaking, professional learning, evaluation work, or questions, email is the best way to reach me.</p><p><a class="btn" href="${mail}">Email Dr. Asim</a></p><address><p><a href="${mail}">${esc(email)}</a></p></address>
+${det(S.consulting.contact.more_ways.title, `<ul class="plain">${S.consulting.contact.more_ways.items.map(x => `<li>${esc(x.label)}: ${x.url ? `<a href="${esc(x.url)}" rel="noopener" target="_blank">${esc(x.text)}</a>` : esc(x.text)}</li>`).join('')}</ul>`)}`,
 };
 
 const STAT_FRAME = 'f0029.webp';
-const stations = jcfg.realms.map((r, i) => {
+const stations = STOPS.map((r, i) => {
   const num = String(i + 1).padStart(2, '0');
-  return `<section class="st" id="st-${r.section}" aria-label="${esc(r.label)}">
-<figure><picture><source media="(max-aspect-ratio: 4/5)" srcset="journey/frames/${r.id}/fb/p/${STAT_FRAME}"><img src="journey/frames/${r.id}/fb/d/${STAT_FRAME}" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture><figcaption><b>${num}</b>${esc(r.label)}</figcaption></figure>
-<div class="doc" id="doc-${r.section}">${DOC[r.section]()}</div>
+  const fig = r.id ? `<figure><picture><source media="(max-aspect-ratio: 4/5)" srcset="journey/frames/${r.id}/fb/p/${STAT_FRAME}"><img src="journey/frames/${r.id}/fb/d/${STAT_FRAME}" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture><figcaption><b>${num}</b>${esc(r.label)}</figcaption></figure>` : '';
+  return `<section class="st${r.id ? '' : ' st--text'}" id="st-${r.section}" aria-label="${esc(r.label)}">
+${fig}<div class="doc" id="doc-${r.section}">${DOC[r.section]()}</div>
 </section>`;
 }).join('\n');
+
+/* Table of Contents (live): every stop, then the secondary pages. journey.js wires it up; without it these are plain anchors. */
+const tocHtml = `<div class="toc live-only" id="toc">
+  <button class="toc__btn" id="toc-btn" type="button" aria-expanded="false" aria-controls="toc-menu"><span class="toc__icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="toc__label">Table of Contents</span></button>
+  <nav class="toc__menu" id="toc-menu" aria-label="Table of Contents" hidden>
+    <ol>${STOPS.map((r, i) => `<li><a href="#${r.section}" data-section="${r.section}"><span class="toc__num">${String(i + 1).padStart(2, '0')}</span>${esc(r.label)}</a></li>`).join('')}</ol>
+    <p class="toc__sub">Pages</p>
+    <ol>${PAGES.map(g => `<li><a href="#page-${g.id}" data-page="page-${g.id}" data-title="${esc(g.title)}">${esc(g.title)}</a></li>`).join('')}</ol>
+  </nav>
+</div>`;
 
 /* ---------- the preloader's plan: every file the first pass needs, with its real size ([path, raw, wire]: raw = decoded bytes,
    wire = what the network carries, brotli for text / glb / bin, raw for media that is already compressed). Inlined in index.html,
@@ -112,7 +164,7 @@ const staticDoc = `<div id="static">
 <div class="st-hero__text">
 <h1>${NAME}</h1>
 <p>${TITLE}, ${INST}</p>
-<nav aria-label="Sections"><ul class="st-nav">${jcfg.realms.map(r => `<li><a href="#st-${r.section}">${esc(r.label)}</a></li>`).join('')}</ul></nav>
+<nav aria-label="Sections"><ul class="st-nav">${STOPS.map(r => `<li><a href="#st-${r.section}">${esc(r.label)}</a></li>`).join('')}${PAGES.map(g => `<li><a href="#page-${g.id}">${esc(g.title)}</a></li>`).join('')}</ul></nav>
 </div>
 </header>
 <main id="st-main">
@@ -142,11 +194,13 @@ const html = `<!doctype html>
 <link rel="canonical" href="/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${NAME}">
-<meta property="og:title" content="${NAME} | ${TITLE}">
+<meta property="og:title" content="${NAME}">
 <meta property="og:description" content="${esc(DESC)}">
 <meta property="og:image" content="/og-image.jpg">
 <meta property="og:image:alt" content="${NAME}">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="${NAME}">
+<meta name="twitter:description" content="${esc(DESC)}">
 <meta name="twitter:image" content="/og-image.jpg">
 <!-- seo:end -->
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -192,6 +246,7 @@ const html = `<!doctype html>
   </div>
 </div>
 <a class="skip live-only" href="#home">Skip the introduction</a>
+${tocHtml}
 
 <!-- LIVE: the Monet painting with Dr. Asim; its butterflies punch through into the journey -->
 <div id="hero-layer" class="live-only">

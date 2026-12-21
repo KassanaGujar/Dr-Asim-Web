@@ -2,17 +2,35 @@
   "_meta": {
     "source": "content/site-copy-raw.md (owner copy, 2026-12-15)",
     "rules": "Owner wording kept exactly. Only changes: utm_source=chatgpt.com removed from URLs, whitespace/line breaks inside citations normalised, markdown links turned into {text,url}, inline source-link labels moved out of summary/description text into links[]. Editorial notes to the owner are excluded and listed in CONTENT_NOTES.md, along with open issues.",
-    "order": ["home", "teaching", "research", "publications", "presentations", "awards", "consulting", "media", "tools", "leadership"]
+    "order": [
+      "home",
+      "teaching",
+      "research",
+      "presentations",
+      "awards",
+      "leadership",
+      "consulting",
+      "publications",
+      "media",
+      "tools"
+    ]
   },
   "person": {
     "name": "Dr. Sumreen Asim",
     "title": "Professor of Science and Technology Education",
     "institution": "Indiana University Southeast",
     "profiles": [
-      { "text": "Google Scholar", "url": "https://scholar.google.com/citations?user=AXK8_OcAAAAJ&hl=en" },
-      { "text": "ORCID", "url": "https://orcid.org/0000-0003-1652-3976" }
+      {
+        "text": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=AXK8_OcAAAAJ&hl=en"
+      },
+      {
+        "text": "ORCID",
+        "url": "https://orcid.org/0000-0003-1652-3976"
+      }
     ],
-    "cv_url": null
+    "cv_url": null,
+    "email": "sumreenasimphd@gmail.com"
   },
   "sections": [
     {
@@ -32,9 +50,60 @@
           "I believe STEM learning should be meaningful and accessible to every learner. As a Professor of Science and Technology Education at Indiana University Southeast, I teach undergraduate and graduate students and work alongside educators to make STEM engaging, relevant, and connected to the world around us.",
           "My path to science education began long before I entered academia. The daughter of immigrants from Pakistan, I grew up on Long Island and began my teaching career in New York City, working in both private and public schools. While earning my doctorate at the University of North Texas, I worked with the UTeach program. Those experiences continue to shape how I teach: with curiosity, care for learners, and a belief that strong STEM instruction gives people many ways to enter the conversation.",
           "Picture books are one of my favorite ways to open that conversation. The World Is Not a Rectangle, about architect Zaha Hadid, can lead to discussions about women in STEM, how close observation of nature inspires design, and how buildings reflect the materials and contexts of different places. Students can compare structures, consider their histories, and graph their heights. A story becomes a starting point for connecting literacy, engineering, mathematics, and global perspectives.",
-          "I also love helping educators bring new ideas into their own classrooms. In workshops, I’ve modeled lessons such as “Glitter Germ” and “Oh Deer,” and shared tools and resources including Explore.org, the Curiscope T-shirt, and Story Time From Space’s Notable Notebooks. One of the best parts of this work is hearing that students and teachers have adapted and used these ideas themselves.",
-          "Through a subcontract with Guardians of Honor (GOH), I led professional development for NASA Glenn Research Center’s Engineering Design Challenge. I have also facilitated sessions during Indiana Computer Science Professional Development Week. These opportunities have allowed me to support educators beyond my university and contribute to the broader STEM education community. In addition, I have served as PI, co-PI, and project director on externally funded STEM initiatives totaling more than $1.44 million. I bring that experience in teaching, educator development, and program leadership to partnerships with schools, universities, and organizations.",
+          "I also love helping educators bring new ideas into their own classrooms. In workshops, I’ve modeled lessons such as “Glitter Germ” and “Oh Deer,” and shared tools and resources including Explore.org, the Curiscope Virtuali-Tee, and Story Time From Space’s Notable Notebooks. One of the best parts of this work is hearing that students and teachers have adapted and used these ideas themselves.",
+          "Through a subcontract with Guardians of Honor (GOH), I led professional development for NASA Glenn Research Center’s Engineering Design Challenge. I have also facilitated sessions during Indiana Computer Science Professional Development Week. These opportunities have allowed me to support educators beyond my university and contribute to the broader STEM education community. In addition, I have served as PI, Co-PI, and Project Director on externally funded STEM initiatives totaling more than $1.44 million. I bring that experience in teaching, educator development, and program leadership to partnerships with schools, universities, and organizations.",
           "I’m always learning, happy to share a good laugh, and—when I’m away from work—usually ready to travel or explore a new coffee shop."
+        ]
+      },
+      "at_a_glance": {
+        "title": "At a glance",
+        "items": [
+          {
+            "value": "45",
+            "label": "publications"
+          },
+          {
+            "value": "293",
+            "label": "citations"
+          },
+          {
+            "value": "2016",
+            "label": "joined IU Southeast"
+          }
+        ],
+        "source": "previous one-page site (a5233e5)"
+      },
+      "gallery": {
+        "title": "Around campus and beyond",
+        "items": [
+          {
+            "src": "content/gallery/podium.jpg",
+            "width": 495,
+            "height": 619,
+            "alt": "Dr. Asim speaking at an IU Southeast podium in the library",
+            "caption": "Presenting at IU Southeast"
+          },
+          {
+            "src": "content/gallery/regalia.jpg",
+            "width": 680,
+            "height": 451,
+            "alt": "Dr. Asim in doctoral regalia at the University of North Texas",
+            "caption": "Ph.D., University of North Texas"
+          },
+          {
+            "src": "content/gallery/welcome.jpg",
+            "width": 553,
+            "height": 553,
+            "alt": "Dr. Asim beside a whiteboard reading Welcome Dr. Sumreen Asim at the School of Education",
+            "caption": "A welcome at the School of Education"
+          },
+          {
+            "src": "content/gallery/award.jpg",
+            "width": 620,
+            "height": 494,
+            "alt": "Dr. Asim holding a framed Indiana University Southeast award certificate",
+            "caption": "Receiving an IU Southeast award"
+          }
         ]
       }
     },
@@ -60,15 +129,25 @@
         {
           "title": "Teaching Recognition",
           "paragraphs": [
-            "I have been selected to receive two 2027 Association of Science Teacher Educators (ASTE) awards: Outstanding Science Teacher Educator of the Year and Innovation in Teaching Science Teachers. The latter recognizes the coauthored article “AI in Elementary Integrated STEM Teaching: Insights from a Professional Learning Program.”",
+            "I received two 2027 Association of Science Teacher Educators (ASTE) awards: Outstanding Science Teacher Educator of the Year and Innovation in Teaching Science Teachers. The latter recognizes the coauthored article “AI in Elementary Integrated STEM Teaching: Insights from a Professional Learning Program.”",
             "Previous teaching recognition includes the 2021 IU Southeast Distinguished Teaching Award, IU Trustees Teaching Awards in 2019 and 2021, the 2020 HASTI Innovative College Science Teaching Award, and the 2020 IU Southeast Faculty Innovator Award. The full award record can be listed in my CV."
           ]
         }
-      ]
+      ],
+      "areas_of_focus": {
+        "title": "Areas of focus",
+        "items": [
+          "Science and STEM education",
+          "Informal science education",
+          "Educational technology",
+          "Culturally responsive teaching",
+          "Professional development"
+        ]
+      }
     },
     {
       "id": "research",
-      "nav_label": "Research",
+      "nav_label": "Research and Grants",
       "title": "Research and Grants",
       "intro": "My research focuses on how teacher preparation and professional learning can help educators make integrated STEM teaching meaningful and engaging. I study how future and practicing teachers develop the knowledge and confidence to teach STEM, and how inquiry-based learning, children’s literature, global role models, and educational technology can support that work. I aim to connect research with classroom practice by developing and studying approaches educators can adapt to their own students and settings.",
       "blocks": [
@@ -77,7 +156,7 @@
           "paragraphs": [
             "As part of the collaborative NSF NOYCE RISE project, I work with colleagues across four universities to design and study online professional learning for elementary educators. I take particular pride in this work because it connects educators across locations and gives them opportunities to learn together, explore model lessons, and develop ideas they can adapt for their classrooms.",
             "Our professional learning has explored integrated STEM through children’s literature and artificial intelligence. In the AI-focused study, participating teachers reported greater familiarity with AI tools and developed more nuanced views of how AI might support—and where it might complicate—elementary STEM teaching.",
-            "The 2026 article “AI in Elementary Integrated STEM Teaching: Insights from a Professional Learning Program” was selected to receive the 2027 ASTE Award IV: Innovation in Teaching Science Teachers. The award will be presented at the ASTE conference on January 9, 2027."
+            "The 2026 article “AI in Elementary Integrated STEM Teaching: Insights from a Professional Learning Program” received the 2027 ASTE Innovation in Teaching Science Teachers award."
           ]
         },
         {
@@ -93,7 +172,35 @@
             "One model within this work was PD in PJs, a collaborative online approach shaped by STEM educators’ needs. Teachers shared practical strategies in brief peer-led presentations and took part in interactive sessions that also addressed topics such as educator well-being and student anxiety. Participants described feeling supported and reassured, and their feedback informed additional sessions. The model reflects my approach to professional learning: begin with educators’ needs and build on the expertise they bring."
           ]
         }
-      ]
+      ],
+      "funding_roles": {
+        "title": "Funding and roles",
+        "items": [
+          {
+            "title": "NSF principal investigator",
+            "description": "Collaborative Research: Integrated STEM self-efficacy among elementary preservice teachers, including Noyce Scholars."
+          },
+          {
+            "title": "Science Curator, CAD library",
+            "description": "Also connected with the Critical Theory in Teaching and Technology SIG."
+          }
+        ]
+      },
+      "conferences": {
+        "title": "Conferences",
+        "intro": "She presents at regional, national, and international conferences, including:",
+        "items": [
+          "HASTI",
+          "KySTE",
+          "NSTA",
+          "AERA",
+          "ASTE",
+          "NARST",
+          "SITE",
+          "SSMA",
+          "ISTE"
+        ]
+      }
     },
     {
       "id": "publications",
@@ -105,72 +212,593 @@
           "title": "AI in Elementary Integrated STEM Teaching: Insights from a Professional Learning Program",
           "year": 2026,
           "summary": "This study examines an online professional learning program that helped elementary educators explore AI in integrated STEM teaching. It traces how teachers’ familiarity with AI and their perspectives on its possibilities and limitations developed through the program.",
-          "citation": "Asim, S., Wieselmann, J. R., Menon, D., & Haines, S. (2026). AI in Elementary Integrated STEM Teaching: Insights from a Professional Learning Program. Innovations in Science Teacher Education, 11(4), 1-19.",
-          "links": []
+          "citation": "Asim, S., Wieselmann, J. R., Menon, D., & Haines, S. (2026). AI in elementary integrated STEM teaching: Insights from a professional learning program. *Innovations in Science Teacher Education, 11*(4), 1–19.",
+          "links": [
+            {
+              "text": "innovations.theaste.org",
+              "url": "https://innovations.theaste.org/index.php/iste/article/view/470"
+            }
+          ]
         },
         {
           "title": "Developing Global Competency Skills Among Preservice Childhood Educators Using Diverse Children’s Storybooks",
           "year": 2026,
           "summary": "This study explores how diverse children’s storybooks can support global competency development in future childhood educators. In inquiry-based STEM lessons, the books helped participants connect science learning with cultural perspectives, empathy, and the experiences of families and communities.",
-          "citation": "Kalenda, P., & Asim, S. (2026). Developing global competency skills among preservice educators childhood educators using diverse children’s storybooks. Electronic Journal for Research in Science & Mathematics Education, 30(3), 1-27.",
+          "citation": "Kalenda, P., & Asim, S. (2026). Developing global competency skills among preservice childhood educators using diverse children’s storybooks. *Electronic Journal for Research in Science & Mathematics Education, 30*(3), 1–27. https://ejrsme.icrsme.com/article/view/23896",
           "links": [
-            { "text": "ejrsme.icrsme.com", "url": "https://ejrsme.icrsme.com/article/view/23896" }
+            {
+              "text": "ejrsme.icrsme.com",
+              "url": "https://ejrsme.icrsme.com/article/view/23896"
+            }
           ]
         },
         {
           "title": "Collaborative Global Learning Within an Integrated STEM Professional Development Using Children’s Literature",
           "year": 2025,
           "summary": "This article describes an integrated STEM professional learning model that uses children’s literature to bring global perspectives into engineering and STEM activities. It highlights how educators can use stories to plan collaborative lessons and introduce learners to STEM role models from around the world.",
-          "citation": "Asim, S., Haines, S., Wieselmann, J., & Menon, D., (2025) Collaborative Global Learning within an Integrated STEM Professional Development using Children’s Literature. School Science and Mathematics, 1-9, https://doi.org/10.1111/ssm.18328",
+          "citation": "Asim, S., Haines, S., Wieselmann, J., & Menon, D. (2025). Collaborative global learning within an integrated STEM professional development using children’s literature. *School Science and Mathematics, 125*(6), 644–652. https://doi.org/10.1111/ssm.18328",
           "links": [
-            { "text": "onlinelibrary.wiley.com", "url": "https://onlinelibrary.wiley.com/doi/10.1111/ssm.18328" },
-            { "text": "https://doi.org/10.1111/ssm.18328", "url": "https://doi.org/10.1111/ssm.18328" }
+            {
+              "text": "onlinelibrary.wiley.com",
+              "url": "https://onlinelibrary.wiley.com/doi/10.1111/ssm.18328"
+            },
+            {
+              "text": "https://doi.org/10.1111/ssm.18328",
+              "url": "https://doi.org/10.1111/ssm.18328"
+            }
           ]
         },
         {
-          "title": "Teaching Justice-Oriented Technology Pedagogy: An Inquiry-Based Approach for Teacher Educators to Critically Address Edtech",
+          "title": "Teaching Justice-Oriented Technology Pedagogy: An Inquiry-Based Approach for Teacher Educators to Critically Address EdTech",
           "year": 2024,
           "summary": "This article offers an inquiry-based approach to help educators examine how educational technology shapes teaching and learning. It includes a practical learning-cycle example for exploring technology’s effects on equity, power, and the experiences of students and communities.",
-          "citation": "Asim, S., Heath, M., Milman, N. & Henderson, J. (2024) Teaching Justice-Technology Integration: An Inquiry Based Approach for Teacher Educators to Address Edtech Critically. Contemporary Issues in Technology and Teacher Education, 24 (4), https://citejournal.org/volume-24/issue-4-24/general/teaching-justice-oriented-technology-pedagogy-an-inquiry-based-approach-for-teacher-educators-to-critically-address-edtech/.",
+          "citation": "Asim, S., Heath, M., Milman, N., & Henderson, J. (2024). Teaching justice-oriented technology pedagogy: An inquiry-based approach for teacher educators to critically address EdTech. *Contemporary Issues in Technology and Teacher Education, 24*(4). https://citejournal.org/volume-24/issue-4-24/general/teaching-justice-oriented-technology-pedagogy-an-inquiry-based-approach-for-teacher-educators-to-critically-address-edtech/",
           "links": [
-            { "text": "CITE Journal", "url": "https://citejournal.org/volume-24/issue-4-24/general/teaching-justice-oriented-technology-pedagogy-an-inquiry-based-approach-for-teacher-educators-to-critically-address-edtech/" }
+            {
+              "text": "CITE Journal",
+              "url": "https://citejournal.org/volume-24/issue-4-24/general/teaching-justice-oriented-technology-pedagogy-an-inquiry-based-approach-for-teacher-educators-to-critically-address-edtech/"
+            }
           ]
         },
         {
           "title": "Bookending STEM Lessons: Co-teaching Elementary Teacher Candidates with an Education Librarian for Picture-Perfect Success",
           "year": 2024,
-          "summary": "This article presents a co-teaching approach that brings an education librarian and elementary teacher candidates together to use children’s literature in STEM lesson planning. It reflects your interest in using picture books as an inviting entry point for meaningful, inquiry-based STEM learning.",
-          "citation": "Asim, S. & Hughes, M. (2024) Bookending STEM Lessons: Co-teaching Elementary Teacher Candidates with an Education Librarian for Picture-Perfect Success. Science and Children, 61(1), 89-94. https://doi.org/10.1080/00368148.2023.2292396",
+          "summary": "This article presents a co-teaching approach that brings an education librarian and elementary teacher candidates together to use children’s literature in STEM lesson planning. It reflects my interest in using picture books as an inviting entry point for meaningful, inquiry-based STEM learning.",
+          "citation": "Asim, S., & Hughes, M. (2024). Bookending STEM lessons: Co-teaching elementary teacher candidates with an education librarian for picture-perfect success. *Science and Children, 61*(1), 89–94. https://doi.org/10.1080/00368148.2023.2292396",
           "links": [
-            { "text": "https://doi.org/10.1080/00368148.2023.2292396", "url": "https://doi.org/10.1080/00368148.2023.2292396" }
+            {
+              "text": "https://doi.org/10.1080/00368148.2023.2292396",
+              "url": "https://doi.org/10.1080/00368148.2023.2292396"
+            }
           ]
         }
       ],
       "complete_list": {
         "title": "Complete publication list",
-        "groups": [],
-        "status": "missing: owner has not supplied the remaining publications (see CONTENT_NOTES.md)"
+        "groups": [
+          {
+            "id": "articles",
+            "title": "Peer-reviewed articles",
+            "items": [
+              {
+                "year": 2026,
+                "title": "AI in Elementary Integrated STEM Teaching: Insights from a Professional Learning Program",
+                "authors": "S Asim, JR Wieselmann, D Menon, S Haines",
+                "venue": null,
+                "cited": 0,
+                "use_selected": 0
+              },
+              {
+                "year": 2026,
+                "title": "Developing Global Competency Skills Among Preservice Childhood Educators Using Diverse Children’s Storybooks",
+                "authors": "P Kalenda, S Asim",
+                "venue": null,
+                "cited": 0,
+                "use_selected": 1
+              },
+              {
+                "year": 2025,
+                "title": "What is STEM? Preservice elementary teachers' conceptions of integrated STEM education",
+                "authors": "JR Wieselmann, D Menon, BC Price, A Johnson, S Asim, S Haines, et al.",
+                "venue": "Teaching and Teacher Education 165, 105108",
+                "cited": 16,
+                "links": [
+                  {
+                    "text": "DOI",
+                    "url": "https://doi.org/10.1016/j.tate.2025.105108"
+                  }
+                ]
+              },
+              {
+                "year": 2025,
+                "title": "Preservice elementary teachers' integrated STEM teaching self-efficacy: Contributing sources within STEM education courses",
+                "authors": "D Menon, JR Wieselmann, S Haines, S Asim, A Koch, D Cox",
+                "venue": "AERA Open 11",
+                "cited": 11,
+                "links": [
+                  {
+                    "text": "DOI",
+                    "url": "https://doi.org/10.1177/23328584251321472"
+                  }
+                ]
+              },
+              {
+                "year": 2025,
+                "title": "Collaborative global learning within an integrated STEM professional development using children's literature",
+                "authors": "S Asim, S Haines, J Wieselmann, D Menon",
+                "venue": "School Science and Mathematics 125(6), 644–652",
+                "cited": 2,
+                "use_selected": 2
+              },
+              {
+                "year": 2025,
+                "title": "Applying a technology integration model to guide literacy lesson planning: A focus on teaching critical literacy skills using multicultural literature and digital tools",
+                "authors": "KS Howe, S Asim, R Christensen",
+                "venue": "Literacy Practice & Research 49(2)",
+                "cited": 1
+              },
+              {
+                "year": 2025,
+                "title": "Supporting teacher self-efficacy for integrated STEM instruction: Insights from a multi-year project",
+                "authors": "J Wieselmann, S Asim, D Menon, S Haines",
+                "venue": "Innovations in Science Teacher Education 10(3)",
+                "cited": 0
+              },
+              {
+                "year": 2024,
+                "title": "A meta-synthesis of the literature on science & engineering teaching self-efficacy: Current gaps and future research directions",
+                "authors": "D Menon, JR Wieselmann, S Haines, S Asim",
+                "venue": "Journal of Science Teacher Education 35(5), 480–503",
+                "cited": 26,
+                "links": [
+                  {
+                    "text": "DOI",
+                    "url": "https://doi.org/10.1080/1046560x.2023.2297499"
+                  }
+                ]
+              },
+              {
+                "year": 2024,
+                "title": "Teaching justice-oriented technology pedagogy: An inquiry-based approach for teacher educators to critically address edtech",
+                "authors": "S Asim, J Henderson, M Heath, N Milman",
+                "venue": "Contemporary Issues in Technology and Teacher Education 24(4), 612–632",
+                "cited": 3,
+                "use_selected": 3
+              },
+              {
+                "year": 2024,
+                "title": "Female pre-service elementary teachers' conceptualizations of engineers and engineering: A critical consciousness perspective",
+                "authors": "K Subramaniam, N Khan, CS Long, MR Librea-Carden, S Asim",
+                "venue": "Journal of Science Teacher Education 35(6), 594–613",
+                "cited": 1,
+                "links": [
+                  {
+                    "text": "DOI",
+                    "url": "https://doi.org/10.1080/1046560x.2024.2320526"
+                  }
+                ]
+              },
+              {
+                "year": 2024,
+                "title": "First glances toward the 2024 total solar eclipse: Looking down with pinhole projectors can engage young scientists as much as donning eclipse glasses to look up",
+                "authors": "S Asim, G Knezek, R Christensen, T Tyler-Wood",
+                "venue": "Contemporary Issues in Technology and Teacher Education 24(1), 1–10",
+                "cited": 1,
+                "links": [
+                  {
+                    "text": "DOI",
+                    "url": "https://doi.org/10.70725/089937bsmtrm"
+                  }
+                ]
+              },
+              {
+                "year": 2023,
+                "title": "\"PD in PJs\": Building a sustainable, collaborative professional development approach to address teachers' affective and technological needs",
+                "authors": "S Asim, L Hoffman, S Ramachandran, A Zollman, K Book, B Stewart, et al.",
+                "venue": "SRATE Journal 32(1)",
+                "cited": 6
+              },
+              {
+                "year": 2023,
+                "title": "Elementary science teacher educators learning together: Catalyzing change with educative curriculum materials and vignette writing",
+                "authors": "S Asim, J Davis, M Kinskey, H Lavender, J Murray, A Obery, et al.",
+                "venue": "Innovations in Science Teacher Education 8(3)",
+                "cited": 3
+              },
+              {
+                "year": 2023,
+                "title": "Metadata standards for educational objects",
+                "authors": "G Bull, S Greenstein, J Ellis, S Asim, R Novitski, E Whitewolf, S Lake",
+                "venue": "Contemporary Issues in Technology and Teacher Education 23(3), 508–517",
+                "cited": 1
+              },
+              {
+                "year": 2023,
+                "title": "NTLS/SITE Emerging Leaders Program: A path to more inclusive leadership",
+                "authors": "S Asim, JD Cohen, S Dunn, Y Jin, SS Budhai",
+                "venue": "Contemporary Issues in Technology and Teacher Education 23(4), 552–557",
+                "cited": 0
+              },
+              {
+                "year": 2022,
+                "title": "Confronting tools of the oppressor: Framing just technology integration in educational technology and teacher education",
+                "authors": "M Heath, S Asim, N Milman, J Henderson",
+                "venue": "Contemporary Issues in Technology and Teacher Education 22(4), 754–777",
+                "cited": 48,
+                "links": [
+                  {
+                    "text": "Article",
+                    "url": "https://citejournal.org/volume-22/issue-4-22/current-practice/confronting-tools-of-the-oppressor-framing-just-technology-integration-in-educational-technology-and-teacher-education"
+                  }
+                ]
+              },
+              {
+                "year": 2022,
+                "title": "Three domains for technology integration in science teacher education",
+                "authors": "S Asim, J Ellis, J Trumble, D Slykhuis",
+                "venue": "Contemporary Issues in Technology and Teacher Education (Science)",
+                "cited": 14
+              },
+              {
+                "year": 2022,
+                "title": "Confronting tools of the oppressor: Exploring justice in educational technology and teacher education",
+                "authors": "M Heath, S Asim, N Milman, J Henderson",
+                "venue": "Contemporary Issues in Technology and Teacher Education (General)",
+                "cited": 0
+              },
+              {
+                "year": 2021,
+                "title": "Touchstone: Activating 3D artifacts in the classroom",
+                "authors": "CB Griggs, S Asim, ME Hughes",
+                "venue": "Oregon Journal of the Social Studies 9(1), 61–72",
+                "cited": 0
+              },
+              {
+                "year": 2020,
+                "title": "Differentiating instruction for middle school students in virtual learning environments",
+                "authors": "S Asim, PJ Ponners, C Bartlett, A Parker, R Star",
+                "venue": "Delta Kappa Gamma Bulletin 86(3)",
+                "cited": 64
+              },
+              {
+                "year": 2018,
+                "title": "Student teachers’ images of science instruction in informal settings: A focus on field trip pedagogy",
+                "authors": "K Subramaniam, S Asim, EY Lee, Y Koo",
+                "venue": "Journal of Science Teacher Education 29(4), 307–325",
+                "cited": 49,
+                "links": [
+                  {
+                    "text": "DOI",
+                    "url": "https://doi.org/10.1080/1046560x.2018.1452531"
+                  }
+                ]
+              },
+              {
+                "year": 2016,
+                "title": "Beyond the classroom walls: Technology infusion advancing science education",
+                "authors": "P Ponners, S Asim",
+                "venue": "Delta Kappa Gamma Bulletin 83(1)",
+                "cited": 6
+              }
+            ]
+          },
+          {
+            "id": "books",
+            "title": "Books and chapters",
+            "items": [
+              {
+                "year": 2026,
+                "title": "Leveraging augmented reality (AR)",
+                "authors": "S Asim, JD Mendez",
+                "venue": "Quick Hits for Creativity in the Classroom, Indiana University Press",
+                "cited": 0
+              },
+              {
+                "year": 2026,
+                "title": "Quick Hits for Creativity in the Classroom: Successful Strategies from Award-Winning Teachers",
+                "authors": "S Asim, C Barwick, K Behling, AL Bhandary, K Blewett, M Bryant, et al.",
+                "venue": "Indiana University Press",
+                "cited": 0
+              },
+              {
+                "year": 2024,
+                "title": "Digital ethics and equity in K-12 blended and online learning",
+                "authors": "J Darling-Aduana, MK Heath, A Stewart, S Viano, S Asim, A Garcia, et al.",
+                "venue": "Handbook of Children and Screens, 535–540",
+                "cited": 7,
+                "links": [
+                  {
+                    "text": "DOI",
+                    "url": "https://doi.org/10.1007/978-3-031-69362-5_73"
+                  }
+                ]
+              },
+              {
+                "year": 2024,
+                "title": "Integrated STEM professional development: Utilizing best practices in an online format",
+                "authors": "S Asim, A Johnson, D Menon, J Wieselmann, S Haines",
+                "venue": "Filodiritto Publisher",
+                "cited": 0
+              },
+              {
+                "year": 2024,
+                "title": "Researching teacher self-efficacy: Linking self-efficacy to teacher effectiveness, persistence and retention",
+                "authors": "S Haines, D Menon, JR Wieselmann, S Asim",
+                "venue": null,
+                "cited": 0
+              },
+              {
+                "year": 2023,
+                "title": "Reframing elementary science methods courses using literature to bring in a global perspective",
+                "authors": "S Asim, J McDonald",
+                "venue": "Internationalizing Rural Science Teacher Preparation, 61–78",
+                "cited": 4,
+                "links": [
+                  {
+                    "text": "DOI",
+                    "url": "https://doi.org/10.1007/978-3-031-46073-9_5"
+                  }
+                ]
+              },
+              {
+                "year": 2021,
+                "title": "Lessons learned from facilitating inquiry-based science online teaching: Challenges and opportunities to enhance student experiences",
+                "authors": "S Asim, J Hollenbeck",
+                "venue": "Science Education during the COVID-19 Pandemic, 5–34",
+                "cited": 3
+              },
+              {
+                "year": 2020,
+                "title": "It's about how to pivot: Teacher educators, teacher candidates and Twitter",
+                "authors": "S Asim, S Poyo, S Fecich",
+                "venue": "Teaching, Technology, and Teacher Education during the COVID-19 Pandemic",
+                "cited": 9
+              },
+              {
+                "year": 2016,
+                "title": "How science teacher educators of color conceptualize and operationalize their pedagogy in science methods courses",
+                "authors": "K Subramaniam, S Asim, EY Lee, KS Rideaux",
+                "venue": "Enhancing Professional Knowledge of Pre-Service Science Teacher Education",
+                "cited": 3,
+                "links": [
+                  {
+                    "text": "DOI",
+                    "url": "https://doi.org/10.1007/978-3-319-32447-0_10"
+                  }
+                ]
+              },
+              {
+                "year": 2016,
+                "title": "Teaching beyond the walls: A mixed method study of prospective elementary teachers' belief systems about science instruction",
+                "authors": "S Asim",
+                "venue": "Doctoral dissertation, University of North Texas",
+                "cited": 1,
+                "links": [
+                  {
+                    "text": "DOI",
+                    "url": "https://doi.org/10.12794/metadc849671"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "practitioner",
+            "title": "Practitioner publications",
+            "items": [
+              {
+                "year": 2024,
+                "title": "Bookending STEM lessons: Co-teaching with an education librarian for elementary picture-perfect success",
+                "authors": "S Asim, M Hughes",
+                "venue": "Science and Children 61(1), 89–94",
+                "cited": 1,
+                "use_selected": 4
+              },
+              {
+                "year": 2023,
+                "title": "Why isn't technology and teacher education talking more about justice and technology?",
+                "authors": "MK Heath, S Asim, N Milman, J Henderson",
+                "venue": "Civics of Technology (blog)",
+                "cited": 1
+              },
+              {
+                "year": 2020,
+                "title": "\"Hello! Is anybody out there?\" Amplifying a social media network within a science methods course during COVID-19",
+                "authors": "S Asim",
+                "venue": "The Hoosier Science Teacher 43(2), 1–7",
+                "cited": 1
+              }
+            ]
+          },
+          {
+            "id": "proceedings",
+            "title": "Conference proceedings and presentations",
+            "items": [
+              {
+                "year": 2026,
+                "title": "Integrating augmented reality and artificial intelligence to enhance elementary teacher candidates' STEM teaching",
+                "authors": "S Asim",
+                "venue": "EdMedia, 538–542",
+                "cited": 0
+              },
+              {
+                "year": 2023,
+                "title": "Modeling innovative technology use in teacher education and professional development, part 2",
+                "authors": "Y Jin, M McVey, R Christensen, S Asim, K Howe, J Cheon, D Rutledge, et al.",
+                "venue": "SITE International Conference",
+                "cited": 1
+              },
+              {
+                "year": 2023,
+                "title": "Teaching the E in STEM: A synthesis of the engineering teaching self-efficacy literature",
+                "authors": "S Haines, D Menon, J Wieselmann, S Asim",
+                "venue": "Association for Science Teacher Education",
+                "cited": 1
+              },
+              {
+                "year": 2023,
+                "title": "Insights from a computer science K-6 professional development: What our elementary teachers need",
+                "authors": "S Hettiarachchi, S Asim",
+                "venue": "SITE International Conference",
+                "cited": 0
+              },
+              {
+                "year": 2023,
+                "title": "Science education in the digital age: Theoretical and practical suggestions",
+                "authors": "D Slykhuis, S Asim, J Ellis, J Trumble",
+                "venue": "SITE International Conference",
+                "cited": 0
+              },
+              {
+                "year": 2021,
+                "title": "Exploring the complexities of just technology integration: The power, privilege, and prejudice of technology",
+                "authors": "M Heath, S Asim, N Milman, J Henderson",
+                "venue": "SITE International Conference",
+                "cited": 2
+              },
+              {
+                "year": 2020,
+                "title": "How can we advance just technology integration?",
+                "authors": "S Asim, MK Heath, DG Krutka, J Lee, NB Milman, J Henderson",
+                "venue": "SITE Interactive Conference, 102–105",
+                "cited": 2,
+                "links": [
+                  {
+                    "text": "Article",
+                    "url": "https://www.learntechlib.org/primary/p/218126/"
+                  }
+                ]
+              },
+              {
+                "year": 2019,
+                "title": "My students rather use technology anyways! Increasing digital pedagogy of teacher candidates",
+                "authors": "S Asim",
+                "venue": "ICERI2019 Proceedings, 8780–8783",
+                "cited": 0,
+                "links": [
+                  {
+                    "text": "DOI",
+                    "url": "https://doi.org/10.21125/iceri.2019.2096"
+                  }
+                ]
+              },
+              {
+                "year": 2019,
+                "title": "Emphasizing the \"T\" in STEAM in science instructional practices of elementary teacher candidates: Developing 21st century practice",
+                "authors": "S Asim",
+                "venue": "ICERI2019 Proceedings, 8775–8779",
+                "cited": 0,
+                "links": [
+                  {
+                    "text": "DOI",
+                    "url": "https://doi.org/10.21125/iceri.2019.2093"
+                  }
+                ]
+              },
+              {
+                "year": 2018,
+                "title": "Exploring the changes of elementary teacher candidates' beliefs enrolled in a technology infused science methods course",
+                "authors": "S Asim",
+                "venue": "SITE International Conference",
+                "cited": 4
+              },
+              {
+                "year": 2015,
+                "title": "Using Wordles as the visual data to explore prospective elementary teachers' conceptions of informal science education",
+                "authors": "S Asim",
+                "venue": "SITE International Conference",
+                "cited": 1,
+                "links": [
+                  {
+                    "text": "Article",
+                    "url": "https://www.learntechlib.org/p/150387/"
+                  }
+                ]
+              },
+              {
+                "year": 2014,
+                "title": "STEM transmedia book",
+                "authors": "P Ponners, S Asim, T Tyler-Wood",
+                "venue": "SITE International Conference",
+                "cited": 0,
+                "links": [
+                  {
+                    "text": "Article",
+                    "url": "https://www.learntechlib.org/p/130735/"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "search_label": "Search by title, coauthor, or journal",
+        "grouping_note": "Grouped by type by the site builder from each venue (not supplied by the owner); items marked use_selected show the citation from the selected list."
       },
       "more_scholarship": {
         "title": "More scholarship",
         "links": [
-          { "text": "Google Scholar", "url": "https://scholar.google.com/citations?user=AXK8_OcAAAAJ&hl=en" },
-          { "text": "ORCID", "url": "https://orcid.org/0000-0003-1652-3976" },
-          { "text": "CV", "url": null }
+          {
+            "text": "Google Scholar",
+            "url": "https://scholar.google.com/citations?user=AXK8_OcAAAAJ&hl=en"
+          },
+          {
+            "text": "ORCID",
+            "url": "https://orcid.org/0000-0003-1652-3976"
+          },
+          {
+            "text": "CV",
+            "url": null
+          }
+        ]
+      },
+      "intro": "45 articles, chapters, books, and proceedings, cited 293 times according to Google Scholar.",
+      "most_cited": {
+        "title": "Most cited",
+        "items": [
+          {
+            "citations": 64,
+            "title": "Differentiating instruction for middle school students in virtual learning environments",
+            "venue": "Delta Kappa Gamma Bulletin, 2020"
+          },
+          {
+            "citations": 49,
+            "title": "Student teachers’ images of science instruction in informal settings: A focus on field trip pedagogy",
+            "venue": "Journal of Science Teacher Education, 2018"
+          },
+          {
+            "citations": 48,
+            "title": "Confronting tools of the oppressor: Framing just technology integration in educational technology and teacher education",
+            "venue": "CITE Journal, 2022"
+          }
         ]
       }
     },
     {
       "id": "presentations",
-      "nav_label": "Presentations",
-      "title": "Presentations",
+      "nav_label": "STEM Education",
+      "title": "STEM Education",
       "intro": "I design and facilitate keynotes, interactive workshops, and conference sessions that help educators make STEM meaningful and engaging for every learner. Drawing on my work in STEM teacher education and professional learning, I connect inquiry-based instruction, children’s literature, hands-on investigations, and educational technology—including AI—to classroom practice. I work with P–12 educators, teacher candidates, and higher education colleagues, tailoring each session to participants’ goals and teaching contexts. I welcome opportunities to collaborate with schools, conferences, and organizations.",
       "featured_topics": [
-        { "title": "Picture Books as an Entry Point to Integrated STEM", "description": null },
-        { "title": "Inquiry-Based STEM and Productive Struggle", "description": null },
-        { "title": "AI in Elementary STEM: Practical and Ethical Approaches", "description": null },
-        { "title": "Designing Responsive Online Professional Learning for STEM Educators", "description": null },
-        { "title": "Global STEM Role Models and Representation", "description": null }
+        {
+          "title": "Picture Books as an Entry Point to Integrated STEM",
+          "description": null
+        },
+        {
+          "title": "Inquiry-Based STEM and Productive Struggle",
+          "description": null
+        },
+        {
+          "title": "AI in Elementary STEM: Practical and Ethical Approaches",
+          "description": null
+        },
+        {
+          "title": "Designing Responsive Online Professional Learning for STEM Educators",
+          "description": null
+        },
+        {
+          "title": "Global STEM Role Models and Representation",
+          "description": null
+        }
       ],
       "featured_topics_status": "titles taken from the owner's planning list; descriptions not yet written (see CONTENT_NOTES.md)",
       "recent_presentations": [],
@@ -185,44 +813,121 @@
         {
           "title": "Featured Recognition",
           "items": [
-            { "name": "2027 ASTE Award I: Outstanding Science Teacher Educator of the Year", "org": "Association of Science Teacher Educators", "year": "2027", "note": "Selected recipient; recognition scheduled for January 2027." },
-            { "name": "2027 ASTE Award IV: Innovation in Teaching Science Teachers", "org": "Association of Science Teacher Educators", "year": "2027", "note": "Selected for the coauthored article “AI in Elementary Integrated STEM Teaching: Insights from a Professional Learning Program”; recognition scheduled for January 2027." }
+            {
+              "name": "Outstanding Science Teacher Educator of the Year",
+              "org": "Association of Science Teacher Educators",
+              "year": "2027",
+              "note": null
+            },
+            {
+              "name": "Innovation in Teaching Science Teachers",
+              "org": "Association of Science Teacher Educators",
+              "year": "2027",
+              "note": "Selected for the coauthored article “AI in Elementary Integrated STEM Teaching: Insights from a Professional Learning Program”."
+            }
           ]
         },
         {
           "title": "Teaching",
           "items": [
-            { "name": "IU Southeast Distinguished Teaching Award", "org": null, "year": "2021", "note": null },
-            { "name": "IU Trustees Teaching Award", "org": null, "year": "2019, 2021", "note": null },
-            { "name": "HASTI Innovative College Science Teaching Award", "org": null, "year": "2020", "note": null },
-            { "name": "IU Southeast Faculty Innovator Award", "org": null, "year": "2020", "note": null }
+            {
+              "name": "IU Southeast Distinguished Teaching Award",
+              "org": null,
+              "year": "2021",
+              "note": null
+            },
+            {
+              "name": "IU Trustees Teaching Award",
+              "org": null,
+              "year": "2019, 2021",
+              "note": null
+            },
+            {
+              "name": "HASTI Innovative College Science Teaching Award",
+              "org": null,
+              "year": "2020",
+              "note": null
+            },
+            {
+              "name": "IU Southeast Faculty Innovator Award",
+              "org": null,
+              "year": "2020",
+              "note": null
+            }
           ]
         },
         {
           "title": "Research and Scholarship",
           "items": [
-            { "name": "AERA SIG-TACTL Best Paper Award", "org": null, "year": "2023", "note": "For the coauthored paper “A Literature Synthesis Examining Critical Educational Technology Teacher Education Research.”" },
-            { "name": "IU Southeast Research and Creativity Award, Senior Faculty", "org": null, "year": "2024", "note": null },
-            { "name": "IU Southeast Research and Creativity Award, Junior Faculty", "org": null, "year": "2020", "note": null },
-            { "name": "Best Paper Presentation Award, Clute Conference", "org": null, "year": "2019", "note": null }
+            {
+              "name": "AERA SIG-TACTL Best Paper Award",
+              "org": null,
+              "year": "2023",
+              "note": "For the coauthored paper “A Literature Synthesis Examining Critical Educational Technology Teacher Education Research.”"
+            },
+            {
+              "name": "IU Southeast Research and Creativity Award, Senior Faculty",
+              "org": null,
+              "year": "2024",
+              "note": null
+            },
+            {
+              "name": "IU Southeast Research and Creativity Award, Junior Faculty",
+              "org": null,
+              "year": "2020",
+              "note": null
+            },
+            {
+              "name": "Best Paper Presentation Award, Clute Conference",
+              "org": null,
+              "year": "2019",
+              "note": null
+            }
           ]
         },
         {
           "title": "Service and Community Engagement",
           "items": [
-            { "name": "IU MLK Building Bridges Award", "org": null, "year": "2024", "note": null },
-            { "name": "IU Southeast Chancellor’s Diversity Award", "org": null, "year": "2019", "note": null }
+            {
+              "name": "IU MLK Building Bridges Award",
+              "org": null,
+              "year": "2024",
+              "note": null
+            },
+            {
+              "name": "IU Southeast Chancellor’s Diversity Award",
+              "org": null,
+              "year": "2019",
+              "note": null
+            }
           ]
         }
-      ]
+      ],
+      "more_recognition": {
+        "title": "More recognition",
+        "items": [
+          {
+            "name": "STEM Trailblazer",
+            "org": "STEM Crew Magazine",
+            "year": "2025",
+            "note": null
+          },
+          {
+            "name": "Inductee, Faculty Academy on Excellence in Teaching",
+            "org": "Indiana University",
+            "year": "class of 2023",
+            "note": null
+          }
+        ]
+      }
     },
     {
       "id": "consulting",
-      "nav_label": "Consulting",
+      "nav_label": "Consulting / Contact",
       "title": "STEM Education Consulting & Evaluation",
       "intro": "I partner with schools, science centers, nonprofits, and universities to strengthen STEM programs through external evaluation, program design, and practical professional learning shaped by educators’ needs.",
       "testimonial": {
-        "quote": "Working with Dr. Asim was a great experience! Her professionalism, thoroughness, thoughtfulness, and dedication were instrumental in helping our organization better understand and evaluate the impact of our educational programs. Dr. Asim took the time to meet with my team I on multiple occasions to prepare an evaluation plan aligned with our goals and designed to produce the most useful and actionable information. The presentation of the findings and recommendations provided really helped guidance for our program and provided great pathways to meet the needs of our future partners. I would highly recommend Dr. Asim as an external evaluator for your organization!",
+        "quote": "Working with Dr. Asim was a great experience! Her professionalism, thoroughness, thoughtfulness, and dedication were instrumental in helping our organization better understand and evaluate the impact of our educational programs. Dr. Asim took the time to meet with my team [and me] on multiple occasions to prepare an evaluation plan aligned with our goals and designed to produce the most useful and actionable information. The presentation of the findings and recommendations provided really help[ful] guidance for our program and provided great pathways to meet the needs of our future partners. I would highly recommend Dr. Asim as an external evaluator for your organization!",
         "name": "Justin Magaw",
         "role": "Director of Education Collaboration",
         "org": "Kentucky Science Center"
@@ -230,7 +935,7 @@
       "services": [
         {
           "title": "Professional learning",
-          "description": "I design professional learning around the needs and experiences of the educators in the room. My sessions invite participants to explore STEM and computer science resources, try hands-on activities, collaborate on classroom applications, and leave with ideas they can adapt for their students. Feedback from CSPD Week sessions highlights the value of practical resources, active learning, and a welcoming environment."
+          "description": "I design professional learning around the needs and experiences of the educators in the room. My sessions invite participants to explore STEM and computer science resources, try hands-on activities, collaborate on classroom applications, and leave with ideas they can adapt for their students. Feedback from Indiana Computer Science Professional Development (CSPD) Week sessions highlights the value of practical resources, active learning, and a welcoming environment."
         },
         {
           "title": "Program and curriculum design for schools, science centers, and community organizations",
@@ -240,7 +945,30 @@
           "title": "External evaluation and assessment",
           "description": "I help STEM education teams clarify evaluation questions, develop or refine data-collection tools, observe implementation, analyze feedback, and turn findings into practical recommendations for program improvement."
         }
-      ]
+      ],
+      "contact": {
+        "email": "sumreenasimphd@gmail.com",
+        "more_ways": {
+          "title": "More ways to connect",
+          "items": [
+            {
+              "label": "Office",
+              "text": "LF-247, IU Southeast",
+              "url": null
+            },
+            {
+              "label": "LinkedIn",
+              "text": "drsumreenstem",
+              "url": "https://www.linkedin.com/in/drsumreenstem/"
+            },
+            {
+              "label": "University profile",
+              "text": "IU Profiles",
+              "url": "https://profiles.iu.edu/southeast/asim-sumreen.html"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "media",
@@ -250,25 +978,91 @@
       "podcasts": {
         "title": "Podcasts and Conversations",
         "items": [
-          { "title": "Teaching Pedagogy", "outlet": "Transformative Teaching at IU FACET podcast", "year": "2024", "description": "A conversation about teaching and pedagogy.", "links": [] },
-          { "title": "Confronting the Tools of the Oppressor", "outlet": "In Conversation with Stephen Hurley", "year": "2023", "description": "A discussion of educational technology, power, and equity.", "links": [] },
-          { "title": "Teacher Preparation and Professional Development", "outlet": "EdGenius, recorded at ISTELive", "year": "2021", "description": null, "links": [] },
-          { "title": "Getting Started with STEM in the Online Space", "outlet": "Edumagic", "year": "2020", "description": null, "links": [ { "text": "Watch on YouTube", "url": "https://www.youtube.com/watch?v=jGQWQY7-DnE" } ] }
+          {
+            "title": "Teaching Pedagogy",
+            "outlet": "Transformative Teaching at IU FACET podcast",
+            "year": "2024",
+            "description": "A conversation about teaching and pedagogy.",
+            "links": []
+          },
+          {
+            "title": "Confronting the Tools of the Oppressor",
+            "outlet": "In Conversation with Stephen Hurley",
+            "year": "2023",
+            "description": "A discussion of educational technology, power, and equity.",
+            "links": [
+              {
+                "text": "Listen",
+                "url": "https://www.spreaker.com/episode/confronting-the-tools-of-the-oppressor-with-drs-marie-heath-natalie-milman-and-sumreen-asim--53604358"
+              }
+            ]
+          },
+          {
+            "title": "Teacher Preparation and Professional Development",
+            "outlet": "EdGenius, recorded at ISTELive",
+            "year": "2021",
+            "description": null,
+            "links": []
+          },
+          {
+            "title": "Getting Started with STEM in the Online Space",
+            "outlet": "Edumagic",
+            "year": "2020",
+            "description": null,
+            "links": [
+              {
+                "text": "Watch on YouTube",
+                "url": "https://www.youtube.com/watch?v=jGQWQY7-DnE"
+              },
+              {
+                "text": "Podpage",
+                "url": "https://www.podpage.com/network/teach-better-podcast-network/show/edumagic-future-teacher-podcast-1/getting-started-with-stem-in-the-online-space-featuring-dr-sumreen-asim-e104"
+              }
+            ]
+          }
         ]
       },
       "news": {
         "title": "News and Features",
         "items": [
-          { "title": "Trail Blazer", "outlet": "STEM Crew Magazine", "year": "2025", "links": [] },
-          { "title": "IU Southeast Trains Indiana Teachers on STEM Concepts", "outlet": "IU Southeast", "year": "2023", "links": [] },
-          { "title": "Sumreen Asim Is PI on NSF NOYCE Track 4 Research Grant", "outlet": "IU Southeast", "year": "2022", "links": [] },
-          { "title": "Growing Tomorrow’s STEM Educators Program Welcomes New Participants", "outlet": "IU Southeast", "year": "2020", "links": [] },
-          { "title": "Read It Right Radio Show collaboration", "outlet": "IU Southeast Media", "year": "2026", "links": [] }
+          {
+            "title": "Read It Right Radio Show collaboration",
+            "outlet": "IU Southeast Media",
+            "year": "2026",
+            "links": []
+          },
+          {
+            "title": "Trail Blazer",
+            "outlet": "STEM Crew Magazine",
+            "year": "2025",
+            "links": []
+          },
+          {
+            "title": "IU Southeast Trains Indiana Teachers on STEM Concepts",
+            "outlet": "IU Southeast",
+            "year": "2023",
+            "links": []
+          },
+          {
+            "title": "Sumreen Asim Is PI on NSF NOYCE Track 4 Research Grant",
+            "outlet": "IU Southeast",
+            "year": "2022",
+            "links": []
+          },
+          {
+            "title": "Growing Tomorrow’s STEM Teachers Program Welcomes New Participants",
+            "outlet": "IU Southeast",
+            "year": "2020",
+            "links": []
+          }
         ]
       },
       "cta": {
         "text": "Interested in having me join a podcast, contribute to a story, or speak about STEM education and teacher learning?",
-        "link": { "text": "Contact me.", "url": null }
+        "link": {
+          "text": "Contact me.",
+          "url": "mailto:sumreenasimphd@gmail.com"
+        }
       }
     },
     {
@@ -287,8 +1081,14 @@
               "url": "https://www.hellohistory.ai/",
               "description": "I use Hello History in my classes and professional development to spark conversation with AI-generated historical figures. It gives learners a way to ask questions and consider different perspectives, opening up discussion that can connect history with science, technology, and other fields.",
               "links": [
-                { "text": "App Store", "url": "https://apps.apple.com/us/app/hello-history-ai-chat/id1659654111" },
-                { "text": "https://www.hellohistory.ai/", "url": "https://www.hellohistory.ai/" }
+                {
+                  "text": "App Store",
+                  "url": "https://apps.apple.com/us/app/hello-history-ai-chat/id1659654111"
+                },
+                {
+                  "text": "https://www.hellohistory.ai/",
+                  "url": "https://www.hellohistory.ai/"
+                }
               ]
             },
             {
@@ -296,8 +1096,14 @@
               "url": "https://curiscope.com/",
               "description": "Curiscope’s Virtuali-Tee uses augmented reality to make the human body visible in a new way. I use it to help learners explore body systems and make abstract science concepts more concrete.",
               "links": [
-                { "text": "Bring Learning To Life", "url": "https://curiscope.com/education/" },
-                { "text": "https://curiscope.com/", "url": "https://curiscope.com/" }
+                {
+                  "text": "Bring Learning To Life",
+                  "url": "https://curiscope.com/education/"
+                },
+                {
+                  "text": "https://curiscope.com/",
+                  "url": "https://curiscope.com/"
+                }
               ]
             },
             {
@@ -305,7 +1111,10 @@
               "url": "https://www.zacharyrichter.com/wonderscope",
               "description": "Wonderscope brings stories into the space around the reader through augmented reality, movement, and reading aloud. I enjoy using it to show educators how technology can make storytelling more immersive and invite children to participate in a story.",
               "links": [
-                { "text": "https://www.zacharyrichter.com/wonderscope", "url": "https://www.zacharyrichter.com/wonderscope" }
+                {
+                  "text": "https://www.zacharyrichter.com/wonderscope",
+                  "url": "https://www.zacharyrichter.com/wonderscope"
+                }
               ]
             }
           ]
@@ -347,19 +1156,34 @@
               "name": "The World Is Not a Rectangle: A Portrait of Architect Zaha Hadid",
               "url": "https://www.amazon.com/dp/1481446693",
               "description": "I love how Zaha Hadid’s story connects architecture, observation, and imagination. I use the book to explore how nature can inspire design, compare structures from around the world, and consider how a building’s location shapes its form. Learners can also use building facts, such as height, to create and interpret graphs. Hadid’s story opens conversations about women in STEM and persistence, too.",
-              "links": [ { "text": "Simon & Schuster", "url": "https://parents.simonandschuster.com/9781481446693" } ]
+              "links": [
+                {
+                  "text": "Simon & Schuster",
+                  "url": "https://parents.simonandschuster.com/9781481446693"
+                }
+              ]
             },
             {
               "name": "Tu Youyou’s Discovery: Finding a Cure for Malaria",
               "url": "https://www.amazon.com/dp/0807581119",
               "description": "Tu Youyou’s story offers a way into scientific investigation through the work of a scientist searching for a malaria treatment. It can prompt learners to think about how scientists ask questions, pursue evidence, and build knowledge over time.",
-              "links": [ { "text": "AW Kids' Books", "url": "https://www.albertwhitman.com/book/tu-youyous-discovery/" } ]
+              "links": [
+                {
+                  "text": "AW Kids' Books",
+                  "url": "https://www.albertwhitman.com/book/tu-youyous-discovery/"
+                }
+              ]
             },
             {
               "name": "Beatrix Potter, Scientist",
               "url": "https://www.amazon.com/dp/0807551759",
               "description": "This book introduces readers to Beatrix Potter’s scientific interests alongside her better-known work as an author and artist. Her careful observations of nature offer a starting point for activities such as nature journaling, looking closely at specimens, and recording evidence.",
-              "links": [ { "text": "AW Kids' Books", "url": "https://www.albertwhitman.com/book/beatrix-potter-scientist/" } ]
+              "links": [
+                {
+                  "text": "AW Kids' Books",
+                  "url": "https://www.albertwhitman.com/book/beatrix-potter-scientist/"
+                }
+              ]
             },
             {
               "name": "One Plastic Bag: Isatou Ceesay and the Recycling Women of the Gambia",
@@ -384,13 +1208,23 @@
               "name": "Sphero indi Student Kit",
               "url": "https://sphero.com/products/indi-student-kit",
               "description": "Indi introduces coding through movement and color-coded tiles, so learners can plan a route, test it, and adjust their sequence without starting at a screen. When they’re ready, they can explore block-based coding in the Sphero Edu Jr app. I like how it offers an accessible way to explore sequencing, problem-solving, and computational thinking.",
-              "links": [ { "text": "sphero.com", "url": "https://sphero.com/products/indi-student-kit" } ]
+              "links": [
+                {
+                  "text": "sphero.com",
+                  "url": "https://sphero.com/products/indi-student-kit"
+                }
+              ]
             },
             {
               "name": "Steve Spangler’s Energy Stick",
               "url": "https://www.amazon.com/dp/B07RHWJP4R",
               "description": "The Energy Stick makes circuits visible through lights and sound. Learners can investigate what happens when they complete or break a circuit, then test different materials to explore conductors and insulators. It’s a simple, memorable prompt for asking, “What do we think will happen, and what evidence will help us explain it?”",
-              "links": [ { "text": "Testing Conductors and Insulators", "url": "https://stevespangler.com/experiments/human-circuit/" } ]
+              "links": [
+                {
+                  "text": "Testing Conductors and Insulators",
+                  "url": "https://stevespangler.com/experiments/human-circuit/"
+                }
+              ]
             },
             {
               "name": "Far Out! Solar System Mapping Tool",
@@ -409,25 +1243,45 @@
               "name": "Away Softside Carry-On in Coast Blue",
               "url": "https://www.awaytravel.com/products/softside-carry-on-coast-blue",
               "description": "I like the easy-access front pockets for items I may need quickly, along with the flexible packing space. It’s designed for short trips and has an expandable section when I need a little more room.",
-              "links": [ { "text": "Away", "url": "https://www.awaytravel.com/products/softside-carry-on-coast-blue" } ]
+              "links": [
+                {
+                  "text": "Away",
+                  "url": "https://www.awaytravel.com/products/softside-carry-on-coast-blue"
+                }
+              ]
             },
             {
               "name": "Kipling Seoul XL Backpack",
               "url": "https://us.kipling.com/products/seoul-xl-kpki3864u3a",
               "description": "This roomy backpack has a padded sleeve for a 17-inch laptop, organizational pockets, and a water-bottle pocket. It’s a useful option for keeping work and travel essentials together.",
-              "links": [ { "text": "us.kipling.com", "url": "https://us.kipling.com/products/seoul-xl-kpki3864u3a?variant=43775968510088" } ]
+              "links": [
+                {
+                  "text": "us.kipling.com",
+                  "url": "https://us.kipling.com/products/seoul-xl-kpki3864u3a?variant=43775968510088"
+                }
+              ]
             },
             {
               "name": "Topo Designs Global Pro Tech Case",
               "url": "https://topodesigns.com/products/global-pro-tech-case-black",
               "description": "A compact organizer for the small tech essentials that can otherwise get tangled or lost in a bag. Its two compartments make it easy to keep chargers, cables, and accessories together.",
-              "links": [ { "text": "Topo Designs", "url": "https://topodesigns.com/products/global-pro-tech-case-black" } ]
+              "links": [
+                {
+                  "text": "Topo Designs",
+                  "url": "https://topodesigns.com/products/global-pro-tech-case-black"
+                }
+              ]
             },
             {
               "name": "The Ultimate Iris Crossbody",
               "url": "https://irisandrainbow.com/products/the-ultimate-iris",
               "description": "This multi-pocket bag can be worn as a crossbody or waist pack, keeping everyday essentials close while I’m out exploring. It has four zippered compartments and internal mesh pockets for organization.",
-              "links": [ { "text": "Iris & Rainbow", "url": "https://irisandrainbow.com/products/the-ultimate-iris" } ]
+              "links": [
+                {
+                  "text": "Iris & Rainbow",
+                  "url": "https://irisandrainbow.com/products/the-ultimate-iris"
+                }
+              ]
             },
             {
               "name": "SAS Viva Slip-On Walking Shoe",
@@ -441,7 +1295,7 @@
     },
     {
       "id": "leadership",
-      "nav_label": "Leadership",
+      "nav_label": "Academic Leadership",
       "title": "Academic Leadership",
       "intro": "I see academic leadership as collaborative work: bringing people, ideas, and resources together to strengthen STEM education. As a Professor of Science and Technology Education at Indiana University Southeast, I have led grant-funded initiatives, supported faculty and educator development, and built partnerships across schools, universities, and community organizations.",
       "blocks": [
@@ -455,7 +1309,7 @@
         {
           "title": "Advancing Faculty and Institutional Learning",
           "paragraphs": [
-            "In 2025, I served as an IUS Administrative Faculty Fellow, leading an initiative to explore innovation in an off-campus space and gathering stakeholder input to inform the work.",
+            "In 2025, I served as an IU Southeast Administrative Faculty Fellow, leading an initiative to explore innovation in an off-campus space and gathering stakeholder input to inform the work.",
             "I also co-chaired the IU Faculty Academy on Excellence in Teaching Leadership Institute from 2023 to 2025. In that role, I led an initiative focused on artificial intelligence across IU, worked with leadership teams across campuses, and helped facilitate faculty learning and discussion. I have also co-chaired FACET retreats and chaired a School of Education faculty search committee."
           ]
         },
@@ -473,7 +1327,146 @@
             "I welcome conversations about STEM program leadership, educator development, institutional innovation, and community partnerships."
           ]
         }
-      ]
+      ],
+      "career": {
+        "title": "Career history",
+        "groups": [
+          {
+            "title": "Indiana University Southeast, New Albany",
+            "items": [
+              {
+                "when": "2024 to present",
+                "title": "Professor",
+                "description": null
+              },
+              {
+                "when": "2025",
+                "title": "IU Southeast Administrative Faculty Fellow",
+                "description": "Built innovation, programming, and outreach with community stakeholders, including industry partners."
+              },
+              {
+                "when": "2022 to 2024",
+                "title": "Associate Professor",
+                "description": null
+              },
+              {
+                "when": "2016 to 2022",
+                "title": "Assistant Professor",
+                "description": "Taught science methods, technology integration, and math assessment; supervised clinical placements and advised students."
+              }
+            ]
+          },
+          {
+            "title": "Service and consulting",
+            "items": [
+              {
+                "when": "2024 to present",
+                "title": "Advisory Board Member",
+                "description": "Wilson Education Service Center"
+              },
+              {
+                "when": "2024 to 2025",
+                "title": "Educational Consultant, NASA GRC Engineering Design Challenge",
+                "description": "Guardians of Honor, LLC. Led NASA engineering design challenges for out-of-school educators across several states through the 21st CCLC program."
+              },
+              {
+                "when": "2023 to 2024",
+                "title": "Subject Matter Expert",
+                "description": "Central Indiana Educational Service Center. Future-Focused Learning Series on STEM education and Universal Supports for All Learners."
+              }
+            ]
+          },
+          {
+            "title": "Earlier career",
+            "items": [
+              {
+                "when": "2012 to 2016",
+                "title": "Adjunct Faculty and Graduate Teaching Assistant",
+                "description": "University of North Texas. Taught science methods, co-taught math methods and Professional Issues in Secondary Education, and worked with preservice middle and high school teachers at a UTeach replication site."
+              },
+              {
+                "when": "2011 to 2013",
+                "title": "Certified Speaker and Board Member",
+                "description": "Islamic Speakers Bureau, DFW. Presented to educators on understanding Muslim students and building inclusive classrooms."
+              },
+              {
+                "when": "2005 to 2006",
+                "title": "Lecturer",
+                "description": "University of Phoenix. Environmental studies."
+              },
+              {
+                "when": "2003",
+                "title": "Adjunct Lecturer",
+                "description": "City University of New York"
+              },
+              {
+                "when": "2000 to 2002",
+                "title": "Science Cluster Teacher",
+                "description": "NYC Department of Education. Taught K–5 science with SCIS kits."
+              }
+            ]
+          }
+        ]
+      },
+      "degrees": {
+        "title": "Education",
+        "items": [
+          {
+            "when": "2025 to 2026",
+            "title": "Graduate Certificate in Business Management",
+            "description": "IU Kelley School of Business"
+          },
+          {
+            "when": "2009 to 2016",
+            "title": "Ph.D., Curriculum and Instruction",
+            "description": "University of North Texas. Teaching Fellow; Kappa Delta Pi."
+          },
+          {
+            "when": "2001 to 2003",
+            "title": "M.S., Science and Environmental Science Education",
+            "description": "Brooklyn College"
+          },
+          {
+            "when": "1997 to 1999",
+            "title": "Master’s, Elementary Education and Teaching",
+            "description": "Long Island University (Southampton College)"
+          },
+          {
+            "when": "1993 to 1997",
+            "title": "B.A., Psychology",
+            "description": "Brooklyn College"
+          }
+        ]
+      },
+      "certifications": {
+        "title": "Certifications",
+        "items": [
+          {
+            "title": "New York State teaching certification",
+            "description": "Elementary N–6, General Science 7–8, Biology 9–12"
+          },
+          {
+            "title": "Apple Learning Coach",
+            "description": "2022; Apple Teacher, 2019"
+          },
+          {
+            "title": "Quality Matters Peer Reviewer",
+            "description": "2024; Applying the QM Rubric, 2019"
+          },
+          {
+            "title": "Techbridge Girls: Cultivating STEM Equity in Educational Systems",
+            "description": "2025"
+          },
+          {
+            "title": "Adobe Education Institute",
+            "description": "2023"
+          },
+          {
+            "title": "Mental Health First Aid",
+            "description": "National Council for Mental Wellbeing, 2022"
+          }
+        ]
+      }
     }
   ]
 }

@@ -28,7 +28,8 @@
     {
       "id": "delphinium",
       "section": "research",
-      "label": "Research & Grants",
+      "label": "Research and Grants",
+      "short": "Research & Grants",
       "lengthVh": 380,
       "textSide": "left",
       "butterfly": "Crimson Rosewing",
@@ -39,8 +40,8 @@
     },
     {
       "id": "sunset",
-      "section": "consulting",
-      "label": "Work with me",
+      "section": "stem",
+      "label": "STEM Education",
       "lengthVh": 400,
       "textSide": "left",
       "butterfly": "Ember Wanderer",
@@ -63,7 +64,8 @@
     {
       "id": "finale",
       "section": "leadership",
-      "label": "Leadership & Contact",
+      "label": "Academic Leadership",
+      "short": "Leadership",
       "lengthVh": 360,
       "textSide": "left",
       "butterfly": "to be decided",
@@ -73,8 +75,18 @@
       "tbd": true
     }
   ],
+  "tail": {
+    "section": "contact",
+    "label": "Consulting / Contact",
+    "short": "Contact",
+    "lengthVh": 140,
+    "textSide": "left",
+    "dot": {
+      "wing": "#F6F1E6"
+    }
+  },
   "contact": {
-    "email": "sasim@iu.edu",
+    "email": "sumreenasimphd@gmail.com",
     "label": "Email Dr. Asim"
   },
   "version": "3c4ca52e"

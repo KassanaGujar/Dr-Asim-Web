@@ -1,3 +1,18 @@
+/* Publications page: the search box filters the complete list (works in the static page and in the sheet's cloned copy). Groups with matches open. */
+document.addEventListener('input', function (e) {
+  var inp = e.target; if (!inp.matches || !inp.matches('[data-pubsearch]')) return;
+  var page = inp.closest('.doc-page') || inp.closest('.doc') || document, term = inp.value.trim().toLowerCase();
+  var groups = page.querySelectorAll('[data-pubs] details'), shown = 0, total = 0;
+  groups.forEach(function (g) {
+    var n = 0;
+    g.querySelectorAll('li').forEach(function (li) { total++; var ok = !term || li.textContent.toLowerCase().indexOf(term) >= 0; li.hidden = !ok; if (ok) n++; });
+    g.hidden = n === 0; shown += n;
+    g.open = !!term && n > 0;
+  });
+  var c = page.querySelector('[data-pubcount]'), none = page.querySelector('[data-pubnone]');
+  if (c) c.textContent = term ? (shown + ' of ' + total + ' match "' + inp.value.trim() + '"') : '';
+  if (none) none.hidden = !(term && shown === 0);
+});
 /* Site boot. The head script in index.html has already chosen the mode (html.live or html.static).
    static: nothing to load (the page is plain HTML/CSS: still frames + all text).
    live: the Monet hero first; once its painting is on screen and the browser is idle, the journey scripts load. */
