@@ -7,6 +7,7 @@
   --text: "Libre Caslon Text", "Iowan Old Style", Georgia, serif;
   --ui: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --bar-h: 92px;
+  --panel-top: 72px; /* room for the Table of Contents button and the name */
   --gutter: clamp(20px, 5.5vw, 96px);
 }
 
@@ -81,6 +82,18 @@ body.is-loading { overflow: hidden; }
   opacity: 0; pointer-events: none; will-change: opacity, transform;
   text-shadow: 0 1px 18px rgba(0, 0, 0, .35);
 }
+@media (min-width: 761px) { /* centred in the space between the top marks and the timeline bar, never under the bar */
+  .panel { top: calc(var(--panel-top) + (100% - var(--bar-h) - var(--panel-top)) / 2); }
+}
+/* A panel too tall for a short screen is trimmed step by step (fitPanels in journey.js); the full text stays in "Read more". */
+.panel.fit-1 .panel__list li:nth-child(n+3) { display: none; }
+.panel.fit-1 .panel__list { margin-top: 1rem; gap: .55rem; }
+.panel.fit-1 .panel__title { margin-bottom: .9rem; }
+.panel.fit-1 .panel__actions { margin-top: 1rem; }
+.panel.fit-2 .panel__list { display: none; }
+.panel.fit-3 .panel__title { font-size: clamp(1.9rem, 3.4vw, 3rem); }
+.panel.fit-3 .panel__kicker { margin-bottom: .7rem; }
+.panel.fit-3 .panel__body { font-size: .95rem; line-height: 1.55; }
 .panel[data-side="right"] { left: auto; right: var(--gutter); }
 .panel.is-live { pointer-events: auto; }
 .panel__kicker {

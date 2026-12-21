@@ -75,6 +75,7 @@
     tail = cfg.tail ? { ...cfg.tail, id: 'tail', index: realms.length, tail: true, textSide: cfg.tail.textSide || 'left', start: 0, len: 0, vis: -1 } : null;
     items = tail ? [...realms, tail] : realms;
     buildPanels();
+    fitPanels();
     buildTimeline();
     buildToc();
     if (!EMBED && realms.some(r => r.m && r.m.placeholder)) $('#badge').hidden = false;
@@ -108,7 +109,7 @@
     startRealm = locate(shownY).i;
 
     addEventListener('scroll', () => { targetY = curY(); }, { passive: true });
-    addEventListener('resize', () => resize(false));
+    addEventListener('resize', () => { resize(false); fitPanels(); });
     ['wheel', 'touchstart', 'keydown'].forEach(t => addEventListener(t, e => {
       if (jumping && !(e.type === 'keydown' && e.target.closest?.('.timeline'))) { jumping = null; jumpTarget = null; }   // a snap move is not interrupted by the momentum of the gesture that started it
     }, { passive: true }));
@@ -828,6 +829,19 @@
       host.append(sec);
       r.panel = sec;
       r.vis = -1;
+    });
+  }
+
+  /* Keep every panel (and its Read more button) clear of the timeline bar and the top marks: a panel too tall for the screen
+     drops list items, then the list, then shrinks its type (classes in journey.css). The full text is always in the sheet. */
+  function fitPanels() {
+    const cs = getComputedStyle(document.documentElement);
+    const bar = parseFloat(cs.getPropertyValue('--bar-h')) || 92, top = innerWidth > 760 ? (parseFloat(cs.getPropertyValue('--panel-top')) || 72) : 64;
+    const room = innerHeight - bar - top - 24;
+    items.forEach(r => {
+      const p = r.panel; if (!p) return;
+      p.classList.remove('fit-1', 'fit-2', 'fit-3');
+      for (const c of ['fit-1', 'fit-2', 'fit-3']) { if (p.offsetHeight <= room) break; p.classList.add(c); }
     });
   }
 
