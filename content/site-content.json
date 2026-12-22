@@ -374,6 +374,7 @@
         },
         {
           "title": "Internal university funding",
+          "fold_groups": true,
           "intro": "I have established an outstanding record in applying for grants to best meet the needs of our students, state initiatives, and the community.",
           "groups": [
             {

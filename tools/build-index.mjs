@@ -40,7 +40,7 @@ const det = (title, inner, cls) => `<details class="fold${cls ? ' ' + cls : ''}"
 const timeline = xs => `<ol class="tl">${xs.map(x => `<li>${x.when ? `<span class="when">${esc(x.when)}</span>` : ''}<div><strong>${esc(x.title)}</strong>${p(x.description)}${links(x.links)}</div></li>`).join('')}</ol>`;
 // CV records: each is one collapsed drop-down holding an intro, a plain list, a citation list, or dated groups
 const refList = xs => `<ol class="bib">${xs.map(x => `<li>${cite(x.text).replace(/\bAsim, S\./g, '<b>$&</b>')}${(x.links || []).map(l => ` <a class="pl" href="${esc(l.url)}" rel="noopener" target="_blank">${esc(l.text)}</a>`).join('')}</li>`).join('')}</ol>`;
-const records = (rs, list = refList) => (rs || []).map(r => det(r.title, `${p(r.intro)}${r.plain ? `<ul class="plain">${r.plain.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${r.refs ? list(r.refs) : ''}${(r.groups || []).map(g => `${g.title ? `<h4>${esc(g.title)}</h4>` : ''}${p(g.intro)}${timeline(g.items)}`).join('')}`)).join('\n');
+const records = (rs, list = refList) => (rs || []).map(r => det(r.title, `${p(r.intro)}${r.plain ? `<ul class="plain">${r.plain.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${r.refs ? list(r.refs) : ''}${(r.groups || []).map(g => r.fold_groups && g.title ? det(`${g.title} (${g.items.length})`, p(g.intro) + timeline(g.items), 'pubgroup') : `${g.title ? `<h4>${esc(g.title)}</h4>` : ''}${p(g.intro)}${timeline(g.items)}`).join('')}`)).join('\n');
 // STEM Education records: the same lists, split into one collapsed drop-down per year (newest first, undated last)
 const refYear = x => (x.text.match(/\((?:[A-Za-z]+ )?((?:19|20)\d{2})\b/) || [])[1] || 'Other';
 const byYear = xs => {
