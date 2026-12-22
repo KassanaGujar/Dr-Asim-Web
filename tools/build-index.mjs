@@ -40,7 +40,14 @@ const det = (title, inner, cls) => `<details class="fold${cls ? ' ' + cls : ''}"
 const timeline = xs => `<ol class="tl">${xs.map(x => `<li>${x.when ? `<span class="when">${esc(x.when)}</span>` : ''}<div><strong>${esc(x.title)}</strong>${p(x.description)}${links(x.links)}</div></li>`).join('')}</ol>`;
 // CV records: each is one collapsed drop-down holding an intro, a plain list, a citation list, or dated groups
 const refList = xs => `<ol class="bib">${xs.map(x => `<li>${cite(x.text).replace(/\bAsim, S\./g, '<b>$&</b>')}${(x.links || []).map(l => ` <a class="pl" href="${esc(l.url)}" rel="noopener" target="_blank">${esc(l.text)}</a>`).join('')}</li>`).join('')}</ol>`;
-const records = rs => (rs || []).map(r => det(r.title, `${p(r.intro)}${r.plain ? `<ul class="plain">${r.plain.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${r.refs ? refList(r.refs) : ''}${(r.groups || []).map(g => `${g.title ? `<h4>${esc(g.title)}</h4>` : ''}${p(g.intro)}${timeline(g.items)}`).join('')}`)).join('\n');
+const records = (rs, list = refList) => (rs || []).map(r => det(r.title, `${p(r.intro)}${r.plain ? `<ul class="plain">${r.plain.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${r.refs ? list(r.refs) : ''}${(r.groups || []).map(g => `${g.title ? `<h4>${esc(g.title)}</h4>` : ''}${p(g.intro)}${timeline(g.items)}`).join('')}`)).join('\n');
+// STEM Education records: the same lists, split into one collapsed drop-down per year (newest first, undated last)
+const refYear = x => (x.text.match(/\((?:[A-Za-z]+ )?((?:19|20)\d{2})\b/) || [])[1] || 'Other';
+const byYear = xs => {
+  const g = new Map();
+  for (const x of xs) { const y = refYear(x); g.set(y, [...(g.get(y) || []), x]); }
+  return [...g].sort(([m], [n]) => (m === 'Other') - (n === 'Other') || n - m).map(([y, v]) => det(`${y} (${v.length})`, refList(v), 'pubgroup')).join('');
+};
 const page = (id, title, inner) => `<div class="doc-page" id="page-${id}" data-title="${esc(title)}">${inner}</div>`;
 const PAGES = [{ id: 'publications', title: S.publications.title }, { id: 'media', title: S.media.title }, { id: 'tools', title: S.tools.title }];
 
@@ -54,9 +61,14 @@ const pubItem = it => {
   return `<li>${head}${c}${ls.filter(l => l.url).map(l => ` <a class="pl" href="${esc(l.url)}" rel="noopener" target="_blank">${esc(l.text)}</a>`).join('')}</li>`;
 };
 const CL = S.publications.complete_list;
+// Selected Publications show the description only; a link that sat in the citation goes on the description
+const selSummary = x => {
+  const u = (String(x.citation).match(/https?:\/\/[^\s<]+/) || [])[0];
+  return u ? `<p><a href="${esc(u)}" rel="noopener" target="_blank">${esc(x.summary)}</a></p>` : p(x.summary);
+};
 const pubsPage = () => page('publications', S.publications.title, `<h3>${esc(S.publications.title)}</h3>${p(S.publications.intro, 'lede')}
 <h4>${esc(S.publications.selected_title)}</h4>${items(S.publications.selected, x =>
-    `<li><strong>${esc(x.title)}</strong><span class="meta">${esc(x.year)}</span>${p(x.summary)}<p class="cite">${cite(x.citation)}</p>${links((x.links || []).filter(l => !String(x.citation).includes(l.url)))}</li>`)}
+    `<li><strong>${esc(x.title)}</strong><span class="meta">${esc(x.year)}</span>${selSummary(x)}${links((x.links || []).filter(l => !String(x.citation).includes(l.url)))}</li>`)}
 ${det(S.publications.most_cited.title, `<ul class="cited">${S.publications.most_cited.items.map(m => `<li><b>${m.citations}<small>citations</small></b><span>${esc(m.title)}</span><em>${esc(m.venue)}</em></li>`).join('')}</ul>`)}
 <h4>${esc(CL.title)}</h4>
 <div class="pubsearch"><label>${esc(CL.search_label)}<input type="search" data-pubsearch autocomplete="off" placeholder="Search"></label><p class="count" data-pubcount aria-live="polite"></p></div>
@@ -93,7 +105,7 @@ ${pubsPage()}`,
 
   stem: () => `<h2>${esc(S.presentations.title)}</h2>${p(S.presentations.intro, 'lede')}
 <h4>Featured topics</h4>${items(S.presentations.featured_topics, t => `<li><strong>${esc(t.title)}</strong>${p(t.description)}</li>`)}
-${records(S.presentations.records)}
+${records(S.presentations.records, byYear)}
 ${links([{ text: 'CV', url: S.presentations.cv_url }])}
 ${mediaPage()}`,
 
