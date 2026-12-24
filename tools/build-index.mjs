@@ -329,6 +329,11 @@ ${staticDoc}
 <noscript><style>.live-only{display:none!important}#static{display:block!important}</style></noscript>
 <script src="site.js"></script>
 <script src="sw-register.js" defer></script>
+<!-- Vercel Web Analytics (page views, no cookies). Served by Vercel only, so skipped on localhost. -->
+<script>
+window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+if(!/^(localhost|127\\.|\\[::1\\])/.test(location.hostname))document.head.appendChild(Object.assign(document.createElement('script'),{defer:true,src:'/_vercel/insights/script.js'}));
+</script>
 </body>
 </html>
 `;
