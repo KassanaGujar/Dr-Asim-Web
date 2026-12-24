@@ -17,7 +17,7 @@ One command rewrites every place that needs an absolute URL (the `<!-- seo:begin
 
     node tools/set-domain.mjs www.drsumreenasim.com
 
-Until it is run, `index.html` uses relative values (valid on any domain), and `sitemap.xml` / `robots.txt` contain the placeholder `YOUR-DOMAIN`. If `tools/build-index.mjs` is re-run, run `set-domain` again afterwards. Then submit `https://<domain>/sitemap.xml` in Google Search Console.
+Until it is run, `index.html` uses relative values (valid on any domain), and `sitemap.xml` / `robots.txt` contain the placeholder `YOUR-DOMAIN`. `tools/build-index.mjs` keeps the domain (currently www.sumreenasim.com) when it is re-run. Then submit `https://<domain>/sitemap.xml` in Google Search Console.
 The contact e-mail lives in `_lab/journey/journey.json` (`contact`) and flows into `journey/journey.json` and the page via the build steps below.
 
 ## 3. What ships

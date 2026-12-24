@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Set the real domain here (or run: node tools/set-domain.mjs your-domain.com). See DEPLOY.md.
-Sitemap: https://YOUR-DOMAIN/sitemap.xml
+Sitemap: https://www.sumreenasim.com/sitemap.xml

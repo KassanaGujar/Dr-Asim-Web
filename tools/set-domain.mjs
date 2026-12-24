@@ -9,10 +9,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (process.argv[2] || '').replace(/^https?:\/\//, '').replace(/\/.*$/, '');
 const origin = arg ? `https://${arg}` : '';
 let html = readFileSync(join(ROOT, 'index.html'), 'utf8');
-html = html.replace(/(<!-- seo:begin[^>]*-->)([\s\S]*?)(<!-- seo:end -->)/, (_, a, body, b) => {
-  body = body.replace(/<meta property="og:url"[^>]*>\n?/, '').replace(/(<link rel="canonical" href=")[^"]*(">)/, `$1${origin}/$2`)
+html = html.replace(/(<!-- seo:begin[\s\S]*?-->)([\s\S]*?)(<!-- seo:end -->)/, (_, a, body, b) => {
+  body = body.replace(/<meta property="og:url"[^>]*>\r?\n?/, '').replace(/(<link rel="canonical" href=")[^"]*(">)/, `$1${origin}/$2`)
     .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(">)/g, `$1${origin}/og-image.jpg$2`);
-  if (origin) body = body.replace(/(<link rel="canonical"[^>]*>\n)/, `$1<meta property="og:url" content="${origin}/">\n`);
+  if (origin) body = body.replace(/(<link rel="canonical"[^>]*>\r?\n)/, `$1<meta property="og:url" content="${origin}/">\n`);
   return a + body + b;
 });
 writeFileSync(join(ROOT, 'index.html'), html);

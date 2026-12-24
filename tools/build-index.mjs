@@ -3,6 +3,7 @@
 // from content/site-content.json. Run after tools/assemble.mjs:   node tools/build-index.mjs
 // The static document is what search engines, no-JS / no-WebGL2 / reduced-motion visitors, print, and the "Read more" sheets show.
 // Never edits content/site-copy-raw.md.
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { brotliCompressSync, constants as zc } from 'node:zlib';
 import { dirname, join } from 'node:path';
@@ -338,4 +339,7 @@ if(!/^(localhost|127\\.|\\[::1\\])/.test(location.hostname))document.head.append
 </html>
 `;
 writeFileSync(join(ROOT, 'index.html'), html);
+// keep the canonical domain across rebuilds (robots.txt holds the one set by tools/set-domain.mjs)
+const domain = (readFileSync(join(ROOT, 'robots.txt'), 'utf8').match(/Sitemap: https:\/\/([^/\s]+)/) || [])[1];
+if (domain && domain !== 'YOUR-DOMAIN') execFileSync(process.execPath, [join(ROOT, 'tools/set-domain.mjs'), domain], { stdio: 'inherit' });
 console.log('index.html written,', (html.length / 1024).toFixed(1), 'KB');
