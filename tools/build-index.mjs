@@ -189,7 +189,7 @@ const PRE_JS = readFileSync(join(ROOT, 'tools/preloader.inline.js'), 'utf8');
 const PRE_CSS = readFileSync(join(ROOT, 'tools/preloader.inline.css'), 'utf8');
 
 const NAME = esc(person.name), TITLE = esc(person.title), INST = esc(person.institution);
-const DESC = `${person.name}, ${person.title} at ${person.institution}. Making STEM meaningful for every learner: teaching, research and grants, professional learning, evaluation, awards and leadership.`;
+const DESC = `Official website of ${person.name}, ${person.title} at ${person.institution}. Making STEM meaningful for every learner: biography, CV, publications, grants, awards and consulting.`;
 
 const staticDoc = `<div id="static">
 <header class="st-hero">
@@ -209,9 +209,71 @@ ${stations}
 </footer>
 </div>`;
 
-const ld = { '@context': 'https://schema.org', '@type': 'Person', name: person.name, jobTitle: person.title,
-  affiliation: { '@type': 'CollegeOrUniversity', name: person.institution },
-  sameAs: (person.profiles || []).map(l => l.url).filter(u => /^https?:/.test(u || '')), ...(email ? { email } : {}) };
+/* ---------- structured data + the files for search engines and AI assistants (sitemap.xml, llms.txt). All facts come from site-content.json. ---------- */
+// the domain lives in robots.txt (set by tools/set-domain.mjs)
+const domain = (readFileSync(join(ROOT, 'robots.txt'), 'utf8').match(/Sitemap: https:\/\/([^/\s]+)/) || [])[1];
+const SITE = domain && domain !== 'YOUR-DOMAIN' ? `https://${domain}` : '';
+const abs = u => /^https?:/.test(u) ? u : `${SITE}/${u.replace(/^\//, '')}`;
+const plainName = person.name.replace(/^Dr\. /, '');
+const more = S.consulting.contact.more_ways.items;
+// only profiles that are hers (there is another Dr. Sumreen Asim, a chemist): the site's own links
+const sameAs = [...(person.profiles || []), ...more].map(l => l.url).filter(u => /^https?:/.test(u || ''));
+const awards = S.awards.groups.flatMap(g => g.items).map(x => `${x.name}${x.org ? ', ' + x.org : ''} (${x.year})`);
+const degrees = S.leadership.degrees.items;
+const TOPICS = ['STEM education', 'Science education', 'Elementary science teacher preparation', 'Educational technology', 'Culturally responsive teaching', 'Inquiry-based learning', 'Teacher professional development'];
+const gallery = S.home.gallery.items;
+const PERSON = {
+  '@type': 'Person', '@id': `${SITE}/#person`, name: plainName, alternateName: [person.name, `${plainName}, Ph.D.`, 'S. Asim'],
+  givenName: plainName.split(' ')[0], familyName: plainName.split(' ').slice(1).join(' '), honorificPrefix: 'Dr.', honorificSuffix: 'Ph.D.',
+  jobTitle: person.title, description: `${person.title} at ${person.institution} in New Albany, Indiana, working in STEM education, elementary teacher preparation and educational technology.`,
+  disambiguatingDescription: `STEM education professor at ${person.institution}, USA`,
+  url: `${SITE}/`, image: abs('og-image.jpg'), ...(email ? { email } : {}),
+  worksFor: { '@type': 'CollegeOrUniversity', name: person.institution, url: 'https://southeast.iu.edu/', address: { '@type': 'PostalAddress', addressLocality: 'New Albany', addressRegion: 'IN', addressCountry: 'US' } },
+  alumniOf: [...new Set(degrees.filter(d => /^(Ph\.D|M\.S|B\.S)/.test(d.title)).map(d => d.description.split(',')[0]))].map(name => ({ '@type': 'CollegeOrUniversity', name })),
+  award: awards, knowsAbout: TOPICS, sameAs,
+};
+const ld = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: person.name, alternateName: [plainName, ...(domain ? [domain.replace(/^www\./, '')] : [])], inLanguage: 'en-US', publisher: { '@id': `${SITE}/#person` } },
+  { '@type': 'ProfilePage', '@id': `${SITE}/#profilepage`, url: `${SITE}/`, name: `${person.name} | ${person.title}`, isPartOf: { '@id': `${SITE}/#website` }, mainEntity: { '@id': `${SITE}/#person` }, primaryImageOfPage: abs('og-image.jpg'), inLanguage: 'en-US' },
+  PERSON,
+] };
+
+const glance = Object.fromEntries(S.home.at_a_glance.items.map(x => [x.label, x.value]));
+const llms = `# ${person.name}
+
+> Official website of ${person.name}, Ph.D., ${person.title} at ${person.institution} in New Albany, Indiana, USA. STEM education, elementary science teacher preparation, educational technology, grants, publications, and consulting.
+
+Not to be confused with the chemistry researcher of the same name in Pakistan.
+
+## Key facts
+
+- Name: ${plainName}, Ph.D.
+- Position: ${person.title}, ${person.institution} (since ${glance['joined IU Southeast']})
+- Fields: ${TOPICS.join(', ')}
+- Publications: ${glance.publications}, with ${glance.citations} citations
+- Contact: ${email}
+
+## Education
+
+${degrees.map(d => `- ${d.title}, ${d.description} (${d.when})`).join('\n')}
+
+## Awards
+
+${awards.map(x => `- ${x}`).join('\n')}
+
+## Selected publications
+
+${S.publications.selected.map(x => `- ${x.citation.replace(/\*/g, '')}`).join('\n')}
+
+## Pages
+
+- [Website](${SITE}/): biography, teaching, research and grants, publications, awards, academic leadership, consulting
+- [Full CV (PDF)](${abs(person.cv_url)})
+
+## Profiles
+
+${[...(person.profiles || []), ...more].filter(l => /^https?:/.test(l.url)).map(l => `- [${l.label || l.text}](${l.url})`).join('\n')}
+`;
 
 const html = `<!doctype html>
 <html lang="en" class="static">
@@ -220,6 +282,8 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${NAME} | ${TITLE}</title>
 <meta name="description" content="${esc(DESC)}">
+<meta name="author" content="${NAME}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#0b0c0e">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -227,7 +291,7 @@ const html = `<!doctype html>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- seo:begin (tools/set-domain.mjs <domain> rewrites this block with absolute URLs once the custom domain is known; relative values work on any domain) -->
 <link rel="canonical" href="/">
-<meta property="og:type" content="website">
+<meta property="og:type" content="profile">
 <meta property="og:site_name" content="${NAME}">
 <meta property="og:title" content="${NAME}">
 <meta property="og:description" content="${esc(DESC)}">
@@ -238,7 +302,7 @@ const html = `<!doctype html>
 <meta name="twitter:description" content="${esc(DESC)}">
 <meta name="twitter:image" content="/og-image.jpg">
 <!-- seo:end -->
-<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- the web font never blocks first paint: loaded as print, switched to all when it arrives (system serif until then) -->
@@ -249,6 +313,7 @@ const html = `<!doctype html>
   var d = document.documentElement, live = false, q = location.search;
   try {
     var ok = !/[?&]static\\b/.test(q), g = null;
+    if (/(^|[^u])bot|crawl|spider|slurp|Google-InspectionTool/i.test(navigator.userAgent) && !/[?&]motion/.test(q)) ok = false;   // search engines read the readable page (same content), as any visitor without WebGL2 does
     if (ok) { var c = document.createElement('canvas'); g = c.getContext('webgl2'); if (g) { var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } else ok = false; }
     if (ok && !/[?&]motion\\b/.test(q)) {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) ok = false;
@@ -338,8 +403,25 @@ if(!/^(localhost|127\\.|\\[::1\\])/.test(location.hostname))document.head.append
 </body>
 </html>
 `;
+const before = existsSync(join(ROOT, 'index.html')) ? readFileSync(join(ROOT, 'index.html'), 'utf8') : '';
 writeFileSync(join(ROOT, 'index.html'), html);
-// keep the canonical domain across rebuilds (robots.txt holds the one set by tools/set-domain.mjs)
-const domain = (readFileSync(join(ROOT, 'robots.txt'), 'utf8').match(/Sitemap: https:\/\/([^/\s]+)/) || [])[1];
-if (domain && domain !== 'YOUR-DOMAIN') execFileSync(process.execPath, [join(ROOT, 'tools/set-domain.mjs'), domain], { stdio: 'inherit' });
+if (domain && domain !== 'YOUR-DOMAIN') execFileSync(process.execPath, [join(ROOT, 'tools/set-domain.mjs'), domain], { stdio: 'inherit' });   // absolute canonical / share tags
+writeFileSync(join(ROOT, 'llms.txt'), llms);
+// sitemap: the date moves only when the page really changed
+const today = new Date().toISOString().slice(0, 10), smOld = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
+const lastmod = before.replace(/\r\n/g, '\n') === readFileSync(join(ROOT, 'index.html'), 'utf8').replace(/\r\n/g, '\n') ? (smOld.match(/<lastmod>([^<]+)/) || [])[1] || today : today;
+const imgs = ['og-image.jpg', ...gallery.map(g => g.src)];
+writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<!-- Written by tools/build-index.mjs -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>${SITE || 'https://YOUR-DOMAIN'}/</loc>
+    <lastmod>${lastmod}</lastmod>
+${imgs.map(u => `    <image:image><image:loc>${SITE || 'https://YOUR-DOMAIN'}/${esc(u)}</image:loc></image:image>`).join('\n')}
+  </url>
+  <url>
+    <loc>${SITE || 'https://YOUR-DOMAIN'}/${esc(person.cv_url)}</loc>
+  </url>
+</urlset>
+`);
 console.log('index.html written,', (html.length / 1024).toFixed(1), 'KB');

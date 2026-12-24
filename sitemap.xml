@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Placeholder domain: replace YOUR-DOMAIN with the custom domain (node tools/set-domain.mjs your-domain.com does it for index.html, robots.txt and this file). -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.sumreenasim.com/</loc></url>
+<!-- Written by tools/build-index.mjs -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.sumreenasim.com/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://www.sumreenasim.com/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.sumreenasim.com/content/gallery/podium.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.sumreenasim.com/content/gallery/regalia.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.sumreenasim.com/content/gallery/welcome.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.sumreenasim.com/content/gallery/award.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.sumreenasim.com/2026_Dec_SumreenAsim_CV_ForWebsite.pdf</loc>
+  </url>
 </urlset>

@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# Set the real domain here (or run: node tools/set-domain.mjs your-domain.com). See DEPLOY.md.
+# Search engines and AI assistants are welcome. The domain below is set by tools/set-domain.mjs (see DEPLOY.md).
 Sitemap: https://www.sumreenasim.com/sitemap.xml

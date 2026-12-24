@@ -17,5 +17,5 @@ html = html.replace(/(<!-- seo:begin[\s\S]*?-->)([\s\S]*?)(<!-- seo:end -->)/, (
 });
 writeFileSync(join(ROOT, 'index.html'), html);
 const host = arg || 'YOUR-DOMAIN';
-for (const f of ['robots.txt', 'sitemap.xml']) writeFileSync(join(ROOT, f), readFileSync(join(ROOT, f), 'utf8').replace(/https:\/\/[A-Za-z0-9.-]+(?=\/(sitemap\.xml)?<|\/sitemap\.xml|\/<)/g, `https://${host}`));
+for (const f of ['robots.txt', 'sitemap.xml']) writeFileSync(join(ROOT, f), readFileSync(join(ROOT, f), 'utf8').replace(/https:\/\/[A-Za-z0-9.-]+(?=\/)/g, `https://${host}`));
 console.log(origin ? `domain set to ${origin}` : 'reset to relative tags / placeholder');
