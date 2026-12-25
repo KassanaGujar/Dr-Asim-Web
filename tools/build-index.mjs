@@ -236,7 +236,7 @@ const PERSON = {
 };
 const ld = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: person.name, alternateName: [plainName, ...(domain ? [domain.replace(/^www\./, '')] : [])], inLanguage: 'en-US', publisher: { '@id': `${SITE}/#person` } },
-  { '@type': 'ProfilePage', '@id': `${SITE}/#profilepage`, url: `${SITE}/`, name: PAGE_TITLE, isPartOf: { '@id': `${SITE}/#website` }, mainEntity: { '@id': `${SITE}/#person` }, primaryImageOfPage: abs('og-image.jpg'), inLanguage: 'en-US' },
+  { '@type': 'ProfilePage', '@id': `${SITE}/#profilepage`, url: `${SITE}/`, name: PAGE_TITLE, isPartOf: { '@id': `${SITE}/#website` }, mainEntity: { '@id': `${SITE}/#person` }, primaryImageOfPage: abs('og-image.jpg'), inLanguage: 'en-US', dateCreated: '2026-09-16', dateModified: 'PAGE-MODIFIED' },
   PERSON,
 ] };
 
@@ -288,8 +288,9 @@ const html = `<!doctype html>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#0b0c0e">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- seo:begin (tools/set-domain.mjs <domain> rewrites this block with absolute URLs once the custom domain is known; relative values work on any domain) -->
 <link rel="canonical" href="/">
@@ -310,12 +311,12 @@ const html = `<!doctype html>
 <!-- the web font never blocks first paint: loaded as print, switched to all when it arrives (system serif until then) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
 <script>
+/* Search engines are never detected by name: Googlebot has no WebGL, so it gets the readable page the same way any such visitor does. */
 /* Mode: "live" = WebGL2 + motion allowed + not data-saver; otherwise the readable static page (still frames + all text). ?static forces static, ?motion forces live. */
 (function () {
   var d = document.documentElement, live = false, q = location.search;
   try {
     var ok = !/[?&]static\\b/.test(q), g = null;
-    if (/(^|[^u])bot|crawl|spider|slurp|Google-InspectionTool/i.test(navigator.userAgent) && !/[?&]motion/.test(q)) ok = false;   // search engines read the readable page (same content), as any visitor without WebGL2 does
     if (ok) { var c = document.createElement('canvas'); g = c.getContext('webgl2'); if (g) { var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } else ok = false; }
     if (ok && !/[?&]motion\\b/.test(q)) {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) ok = false;
@@ -406,12 +407,17 @@ if(!/^(localhost|127\\.|\\[::1\\])/.test(location.hostname))document.head.append
 </html>
 `;
 const before = existsSync(join(ROOT, 'index.html')) ? readFileSync(join(ROOT, 'index.html'), 'utf8') : '';
-writeFileSync(join(ROOT, 'index.html'), html);
-if (domain && domain !== 'YOUR-DOMAIN') execFileSync(process.execPath, [join(ROOT, 'tools/set-domain.mjs'), domain], { stdio: 'inherit' });   // absolute canonical / share tags
+// The modified date (profile data and sitemap) moves only when the page really changed.
+const today = new Date().toISOString().slice(0, 10), oldDate = (before.match(/"dateModified":"([^"]+)"/) || [])[1] || today;
+const same = t => t.replace(/\r\n/g, '\n');
+const writePage = date => {
+  writeFileSync(join(ROOT, 'index.html'), html.replace('PAGE-MODIFIED', date));
+  if (domain && domain !== 'YOUR-DOMAIN') execFileSync(process.execPath, [join(ROOT, 'tools/set-domain.mjs'), domain], { stdio: 'inherit' });   // absolute canonical / share tags
+  return readFileSync(join(ROOT, 'index.html'), 'utf8');
+};
+let lastmod = oldDate;
+if (same(writePage(oldDate)) !== same(before) && oldDate !== today) writePage(lastmod = today);
 writeFileSync(join(ROOT, 'llms.txt'), llms);
-// sitemap: the date moves only when the page really changed
-const today = new Date().toISOString().slice(0, 10), smOld = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
-const lastmod = before.replace(/\r\n/g, '\n') === readFileSync(join(ROOT, 'index.html'), 'utf8').replace(/\r\n/g, '\n') ? (smOld.match(/<lastmod>([^<]+)/) || [])[1] || today : today;
 const imgs = ['og-image.jpg', ...gallery.map(g => g.src)];
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/build-index.mjs -->
