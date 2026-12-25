@@ -189,6 +189,8 @@ const PRE_JS = readFileSync(join(ROOT, 'tools/preloader.inline.js'), 'utf8');
 const PRE_CSS = readFileSync(join(ROOT, 'tools/preloader.inline.css'), 'utf8');
 
 const NAME = esc(person.name), TITLE = esc(person.title), INST = esc(person.institution);
+// The browser-tab and search-result title. Her official job title stays in the description and the page text.
+const PAGE_TITLE = `${person.name} | STEM Education Professor, IU Southeast`;
 const DESC = `Official website of ${person.name}, ${person.title} at ${person.institution}. Making STEM meaningful for every learner: biography, CV, publications, grants, awards and consulting.`;
 
 const staticDoc = `<div id="static">
@@ -234,7 +236,7 @@ const PERSON = {
 };
 const ld = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: person.name, alternateName: [plainName, ...(domain ? [domain.replace(/^www\./, '')] : [])], inLanguage: 'en-US', publisher: { '@id': `${SITE}/#person` } },
-  { '@type': 'ProfilePage', '@id': `${SITE}/#profilepage`, url: `${SITE}/`, name: `${person.name} | ${person.title}`, isPartOf: { '@id': `${SITE}/#website` }, mainEntity: { '@id': `${SITE}/#person` }, primaryImageOfPage: abs('og-image.jpg'), inLanguage: 'en-US' },
+  { '@type': 'ProfilePage', '@id': `${SITE}/#profilepage`, url: `${SITE}/`, name: PAGE_TITLE, isPartOf: { '@id': `${SITE}/#website` }, mainEntity: { '@id': `${SITE}/#person` }, primaryImageOfPage: abs('og-image.jpg'), inLanguage: 'en-US' },
   PERSON,
 ] };
 
@@ -280,7 +282,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${NAME} | ${TITLE}</title>
+<title>${esc(PAGE_TITLE)}</title>
 <meta name="description" content="${esc(DESC)}">
 <meta name="author" content="${NAME}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
